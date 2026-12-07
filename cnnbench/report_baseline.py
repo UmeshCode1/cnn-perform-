@@ -41,9 +41,14 @@ def report(source, output):
         )
 
     test = result["test"]
+    selected_epoch = result.get("test_checkpoint_epoch", config["epochs"])
+    selected = history[selected_epoch - 1]["validation"]["accuracy"]
+    recipe = config.get("recipe", "scratch")
     lines = [f'# {config["model"]} on {config["dataset"]}', "",
              f'Run with seed {config["seed"]} for {config["epochs"]} epochs on '
              f'{config.get("gpu") or config["device"]}. Source revision `{config["revision"]}`.',
+             f'Training recipe: {recipe}. Test checkpoint: epoch {selected_epoch}. '
+             f'Validation accuracy at that checkpoint: {selected:.2%}.',
              "", "| Held-out accuracy | Test examples | Serialized weights |",
              "|---:|---:|---:|",
              f'| {test["accuracy"]:.2%} | {test["examples"]:,} | '
@@ -84,6 +89,11 @@ def report(source, output):
                     available = True
             axis.set(xlabel="Epoch", ylabel=label, xlim=(0.75, max(epochs) + 0.25))
             axis.grid(axis="y", alpha=0.2)
+            if key == "accuracy" and recipe == "imagenet-transfer":
+                axis.axhline(90, color="#475569", linestyle="--", linewidth=0.9,
+                             label="90% target")
+                axis.axvline(selected_epoch, color="#94a3b8", linestyle=":", linewidth=0.9,
+                             label="Selected epoch")
             if available:
                 axis.legend(frameon=False)
             else:

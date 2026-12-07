@@ -1,13 +1,18 @@
 {
-  "all-datasets-five-tables.csv": "c05990c637cb9702bfdfd54f67beec0431619ca4265dd715623a63dbd31f556f",
+  "all-datasets-five-tables.csv": "052950a9c691a0d1046f06e100921fb77e06e467088e1aa06c310b68ab258007",
   "guided35-mixed-checksums.json": "66aac40ab2da81bf0da595078ee3d31b6dabd374eda15f858d6c4792de6152b7",
   "guided35-mixed-result.json": "23d8fb2833cfc8c2481db50ca3bbba3a7cdd8260487f5e5df22c1543eca6e73c",
+  "mnist-simplecnn-checksums.json": "d2f077254f772550354faf4d3179267f4e94a2fd8605c91e53b904dfcf53c152",
+  "mnist-simplecnn-config.json": "02914bd040768d4ef779eb632f69a8391576a674fec1c2d007342c3c8bc77bd3",
+  "mnist-simplecnn-metrics.csv": "24f161dac6e7f784af17061d0428ae650db63359270e47d6f6604494c1f956c5",
+  "mnist-simplecnn-result.json": "8e8e9cb88102bd47fbb13e6cb8ffad80bff5eabdf64115cd44e8dd6b48e1a9ac",
   "structured30-fp32-source-checksums.json": "0c56ec269694af17cba6657d7ceb8209ae36249703ead1eb08441dc1f7e1c521",
   "structured30-fp32.json": "326b1135295aabf8be6c1c776080a8889797d4fbb053f71ff87344af7c63d6e5",
   "structured30-int8-source-checksums.json": "d772b3bbb71f09d558ae6afabad77cbc7e83b61bace9eb212da14806d07dfa00",
   "structured30-int8.json": "98ff5b109ef55c9f1081d192cabe942d8d41c9b4afe27bd5ea97d19d89461f1a",
   "structured50-int8-source-checksums.json": "8e45e576b108fb80aa3bd3b7d4310647cecb818906332c659e470beacf706d53",
   "structured50-int8.json": "8b8e370de3f39d88f5f9dd621ee26a8a6d9a7917ecc85397d4215f8e247b16dd",
-  "verified-five-tables.pdf": "6b3d196c018c4611969cbaf02195d047d2c194fe80dba633f088a4fbd0f57a2f",
+  "verified-five-tables.pdf": "e23c794dfe2f287452fe909e85cf2d36c7c16d5147640c64308467d6ddb81768",
+  "verified-results-with-mnist.xlsx": "f31626ccf4e68074cb8133b156af815d285c5e7c996c0ba8f8cac63e6a6341d5",
   "verified-results.xlsx": "82210f93e4ff5e2d371f311b251d1c39eb1a487639ef5c8b34a0a1842ce44a20"
 }

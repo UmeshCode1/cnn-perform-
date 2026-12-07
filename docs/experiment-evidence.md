@@ -77,4 +77,8 @@ Table 5 used validation-derived sensitivity ranks to allocate a 35% expansion-ch
 
     python -m cnnbench.guided_mixed runs/kaggle-pilot-913ac4f/baseline results/mobilenetv2-layerwise data runs/pdf-table-guided35-mixed --revision <commit>
 
-The [Excel workbook](../results/verified-five-tables/verified-results.xlsx) includes the eight dataset sheets and measured accuracy and model-size charts.
+The [Excel workbook](../results/verified-five-tables/verified-results-with-mnist.xlsx) includes the eight dataset sheets and measured accuracy and model-size charts.
+
+## Independent MNIST baseline
+
+The [executed results notebook](../results/simplecnn-mnist-cpu-baseline/executed-results.ipynb) contains the 20-epoch scratch SimpleCNN run, raw epoch metrics, CPU latency and serialized model size. The final epoch checkpoint achieved 88.31% on all 10,000 official MNIST test images. Training and validation used 54,001 and 5,999 official training images, respectively. The validation curve fluctuated substantially during training, and the final test result uses the fixed final-epoch rule.

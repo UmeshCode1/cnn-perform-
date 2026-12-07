@@ -1,0 +1,18 @@
+{
+  "model": "simple_cnn",
+  "dataset": "mnist",
+  "device": "cpu",
+  "epochs": 20,
+  "seed": 3407,
+  "image_size": 32,
+  "batch_size": 128,
+  "lr": 0.001,
+  "revision": "3d4daf9a4f7a3e41692b6362c8e1107dbdcf8315",
+  "split_sha256": "965c8cfa8f87234fcc33ebabe9a502fc7446b5bb98b5f3ab92002f225bb8081f",
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "cuda": null,
+  "gpu": null
+}

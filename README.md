@@ -51,9 +51,9 @@ Use the official [Kaggle CLI authentication guide](https://github.com/Kaggle/kag
 
 ## Five-table report across eight datasets
 
-[Excel results and charts](results/verified-five-tables/verified-results.xlsx) | [PDF](results/verified-five-tables/verified-five-tables.pdf) | [Executed notebook](notebooks/verified-five-tables.ipynb) | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv)
+[Excel results and charts](results/verified-five-tables/verified-results-with-mnist.xlsx) | [PDF](results/verified-five-tables/verified-five-tables.pdf) | [Executed notebook](notebooks/verified-five-tables.ipynb) | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv)
 
-The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, including five measured MobileNetV2/CIFAR-10 rows. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
+The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, including five measured MobileNetV2/CIFAR-10 rows and the verified SimpleCNN/MNIST baseline. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
 
 
 ## Above-90% accuracy experiment

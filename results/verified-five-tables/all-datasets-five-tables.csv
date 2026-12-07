@@ -33,7 +33,7 @@ MNIST,1,MobileNetV2,Dense baseline,0,FP32,,,,,,,Pending,
 MNIST,1,ResNet-18,Dense baseline,0,FP32,,,,,,,Pending,
 MNIST,1,ShuffleNetV2,Dense baseline,0,FP32,,,,,,,Pending,
 MNIST,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
-MNIST,1,SimpleCNN,Dense baseline,0,FP32,,,,,,,Pending,
+MNIST,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.8831,10000,86835,,Measured,mnist-simplecnn-result.json
 MNIST,1,EfficientNet-B0,Dense baseline,0,FP32,,,,,,,Pending,
 MNIST,2,MobileNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
 MNIST,2,ResNet-18,Structured channel pruning,30,FP32,,,,,,,Pending,

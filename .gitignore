@@ -5,3 +5,4 @@ runs/
 kaggle.json
 .access_token
 .env
+~$*.xlsx

@@ -1,0 +1,15 @@
+{
+  "config.json": "02914bd040768d4ef779eb632f69a8391576a674fec1c2d007342c3c8bc77bd3",
+  "cpu-inference.json": "c14b4f0a2791e5312279dfdb0dc74a6db2005e7e1055caed3a8e7d8f5be94086",
+  "cpu-latency.png": "75107e6503b9a311d7c429c34e300bf7c1f65a9c99d17992f2562a242cdfd2ff",
+  "cpu-latency.svg": "4ffb2f15effce4f1a9d978fa193627e499d90cae9a08a64afabceba501ec0cc3",
+  "epoch-metrics.csv": "24f161dac6e7f784af17061d0428ae650db63359270e47d6f6604494c1f956c5",
+  "executed-results.ipynb": "fa891a06762680d655fd01620e00c034a3a89a3fc5f10d83e0692d28ef0d3251",
+  "learning-curves.png": "b4fa2e879aac6158babfae2119eafcf0358770496ce4a25f6747d7b12ce220e9",
+  "learning-curves.svg": "922df862cb3a2c67c580e61eac6e89fd3bfeea8ebb49a84c11b8ad0a2fc52e37",
+  "resources.png": "668d31427d7298e50418a896186b47ab9e6e87db752395747ef0e168e7f4f4a9",
+  "resources.svg": "0bae1d1316f53ecc3e5bdfa6519165014ff55cf76603773c6fa85a8f509954ac",
+  "result.json": "8e8e9cb88102bd47fbb13e6cb8ffad80bff5eabdf64115cd44e8dd6b48e1a9ac",
+  "results.md": "3d984a2f35ad00f7c6023c73e65f5ec2956cee0450b761e22cd5ab189d49e209",
+  "source-checksums.json": "d2f077254f772550354faf4d3179267f4e94a2fd8605c91e53b904dfcf53c152"
+}
