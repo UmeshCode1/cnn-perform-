@@ -1,0 +1,107 @@
+"""Magnitude pruning primitives for the MobileNetV2 compression matrix."""
+from collections.abc import Mapping
+from copy import deepcopy
+from math import isfinite
+
+import torch
+from torch import nn
+from torch.nn.utils import prune
+from torchvision.models.mobilenetv2 import InvertedResidual, MobileNetV2
+
+
+def unstructured(model, fraction):
+    """Keep masks attached during fine-tuning and materialize them for export."""
+    eligible = [(m, "weight") for m in model.modules()
+                if isinstance(m, (nn.Conv2d, nn.Linear))]
+    prune.global_unstructured(eligible, pruning_method=prune.L1Unstructured, amount=fraction)
+    kept = sum(int(m.weight_mask.sum().item()) for m, _ in eligible)
+    total = sum(m.weight_mask.numel() for m, _ in eligible)
+    return eligible, 1 - kept / total
+
+
+def materialize_masks(eligible):
+    for module, parameter in eligible:
+        prune.remove(module, parameter)
+
+
+def narrow_conv(conv, keep, axis):
+    weights = conv.weight.index_select(axis, keep)
+    depthwise = conv.groups == conv.in_channels == conv.out_channels
+    if depthwise:
+        conv.in_channels = conv.out_channels = conv.groups = len(keep)
+    elif axis == 0:
+        conv.out_channels = len(keep)
+    else:
+        conv.in_channels = len(keep)
+    conv.weight = nn.Parameter(weights.detach().clone(), requires_grad=conv.weight.requires_grad)
+    if axis == 0 and conv.bias is not None:
+        conv.bias = nn.Parameter(conv.bias.index_select(0, keep).detach().clone(),
+                                 requires_grad=conv.bias.requires_grad)
+
+
+def narrow_batch_norm(norm, keep):
+    norm.num_features = len(keep)
+    for name in ("weight", "bias"):
+        parameter = getattr(norm, name)
+        setattr(norm, name, nn.Parameter(parameter.index_select(0, keep).detach().clone(),
+                                         requires_grad=parameter.requires_grad))
+    norm.running_mean = norm.running_mean.index_select(0, keep)
+    norm.running_var = norm.running_var.index_select(0, keep)
+
+
+def valid_fraction(fraction):
+    return isfinite(fraction) and 0 <= fraction < 1
+
+
+def structured(model, fraction):
+    """Remove coupled expansion channels inside inverted residual blocks."""
+    removed, eligible = 0, 0
+    blocks = {f"features.{index}": block for index, block in enumerate(model.features)
+              if isinstance(block, InvertedResidual) and len(block.conv) == 4}
+    adaptive = isinstance(fraction, Mapping)
+    if adaptive and (set(fraction) - blocks.keys()
+                     or not all(valid_fraction(value) for value in fraction.values())):
+        raise ValueError("Invalid expansion block or pruning fraction in layer plan")
+    per_block = {}
+    for name, block in blocks.items():
+        target = fraction.get(name, 0) if adaptive else fraction
+        expand, depthwise, project, _ = block.conv
+        channels = expand[0].out_channels
+        count = min(round(channels * target), channels - 1)
+        score = expand[0].weight.detach().abs().flatten(1).sum(dim=1)
+        keep = score.argsort(descending=True, stable=True)[:channels - count].sort().values
+        narrow_conv(expand[0], keep, axis=0)
+        narrow_batch_norm(expand[1], keep)
+        narrow_conv(depthwise[0], keep, axis=0)
+        narrow_batch_norm(depthwise[1], keep)
+        narrow_conv(project, keep, axis=1)
+        per_block[name] = dict(target_fraction=target, original_channels=channels,
+                               retained_channels=len(keep), achieved_fraction=count / channels)
+        removed += count
+        eligible += channels
+    if not eligible:
+        raise ValueError("No eligible MobileNetV2 expansion channels")
+    return removed / eligible, per_block
+
+
+def prune_mobilenet(model, method, fraction):
+    """Return an independent trainable variant, its masks and realized pruning fraction."""
+    if not isinstance(model, MobileNetV2):
+        raise TypeError("Expected a torchvision MobileNetV2")
+    if method not in {"structured", "unstructured"} or not valid_fraction(fraction):
+        raise ValueError("Invalid pruning method or pruning fraction")
+    variant = deepcopy(model)
+    if method == "structured":
+        achieved, _ = structured(variant, fraction)
+        return variant, [], achieved
+    masks, achieved_fraction = unstructured(variant, fraction)
+    return variant, masks, achieved_fraction
+
+
+def apply_channel_plan(model, fractions):
+    """Apply individually selected eligible expansion-block ratios and report retention."""
+    if not isinstance(model, MobileNetV2):
+        raise TypeError("Expected a torchvision MobileNetV2")
+    variant = deepcopy(model)
+    achieved, per_block = structured(variant, fractions)
+    return variant, {"achieved_fraction": achieved, "blocks": per_block}
