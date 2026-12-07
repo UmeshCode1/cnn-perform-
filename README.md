@@ -58,3 +58,5 @@ To generate the same report from collected artifacts:
 For the run links, provenance rules and executed notebook export, see [Experiment evidence and reproducibility](docs/experiment-evidence.md).
 
 The [full factorial protocol](docs/factorial-benchmark.md) covers the expanded dataset, architecture, precision, pruning and optimizer axes.
+
+Open the [executed research results notebook](notebooks/verified-research-results.ipynb) for the verified MobileNetV2 test results, hardware profiles, compression pilot, and ten-optimizer screening figures in one place.
