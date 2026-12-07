@@ -54,3 +54,9 @@ Recomputed checksums for all three published bundles and compared the published 
 For both executed notebooks, verified the notebook schema, execution counts, test value agreement with the raw CSV, and byte-for-byte agreement between embedded PNGs and published figures. The INT8 pilot records the verified dense parent's bundle digest. Its saved state contains 52 signed INT8 tensors. Runtime operator-by-operator coverage has not been profiled.
 
 The published results comprise one CPU diagnostic, one GPU baseline, and one compression pilot. They do not establish optimizer rankings, reproducibility across seeds, a causal compression speedup, physical-edge performance, or a life-cycle carbon total. The expanded matrix contains 56,160 unique primary and 5,616 unique supplementary specifications.
+
+## Layer-wise and architecture results
+
+The [executed layer and ablation notebook](../notebooks/layerwise-and-ablation-results.ipynb) uses the verified Kaggle MobileNetV2 checkpoint and its 5,000-image validation split. The [published tables](../results/mobilenetv2-layerwise) include 16 single-block measurements, the matched pruning controls, and the six-architecture official-test coverage table.
+
+Each single-block probe removes approximately 20% of its expansion channels and records the percentage-point change in validation accuracy. Fixed and sensitivity-guided FP32 variants each remove 1,420 expansion channels. Parameter totals differ because expansion channels in different blocks couple to different weight shapes. The guided allocation uses the same validation split as its sensitivity measurements, so independent test evaluation is pending. The SCA comparator is exploratory. Its manual setting was chosen after screening and lacks a predefined deployment ceiling or measured energy objective.

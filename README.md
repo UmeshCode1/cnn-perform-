@@ -1,62 +1,50 @@
-# CNN Optimization Benchmark and Life-Cycle Carbon Assessment
+# CNN Optimization Benchmark
 
-The manifest enumerates 480 primary architecture, dataset and algorithm combinations and 32 separate compression configurations. All entries are pending until experiments produce validated artifacts.
+Reproducible experiments for CNN training, pruning, quantization, optimizer screening, and hardware profiling. The current measured study uses MobileNetV2 and CIFAR-10. The expanded protocol documents the planned cross-dataset and cross-architecture matrix.
 
-## Pilot protocol
+## Executed notebooks
 
-The baseline trains randomly initialized MobileNetV2 with AdamW and cross-entropy. For CIFAR-10, it reserves 10% of the official training data by class for validation and evaluates the final checkpoint on the official test split. The input size, batch size, learning rate, training epochs and repetition seed must be explicit. The split is fixed across repetitions. The other registries preserve official test partitions where available, use all three official BloodMNIST partitions, and reserve a fixed stratified 20% EuroSAT test partition.
+| Notebook | What it contains |
+|---|---|
+| [Layer-wise results and ablations](notebooks/layerwise-and-ablation-results.ipynb) | Block sensitivity, fixed versus sensitivity-guided pruning, quantization-only controls, SCA comparison, and architecture coverage |
+| [Verified results overview](notebooks/verified-research-results.ipynb) | Held-out accuracy, size, energy, memory, latency, convergence, and Pareto plots |
+| [Ten-optimizer screening](results/mobilenetv2-ten-optimizer-screening/executed-results.ipynb) | Five seeds per optimizer, convergence and Pareto figures, with per-evaluation data |
+| [Kaggle T4 pilot](results/mobilenetv2-cifar10-kaggle-pilot/executed-results.ipynb) | Completed 20-epoch baseline with measured GPU telemetry |
+| [CPU diagnostic](results/mobilenetv2-cifar10-cpu-diagnostic/executed-results.ipynb) | Completed one-epoch run and CPU inference profile |
 
-Record an immutable source revision. Each baseline writes environment and configuration JSON, split indices, checkpoint and weight files, metrics CSV, result JSON and SHA-256 checksums. Resume an interrupted run in the same output directory and runtime environment once an epoch checkpoint exists. Kaggle session-loss recovery requires a separately retained checkpoint and is pending.
+The executed notebooks include saved tables and figures. To rerun the cells, clone the repository so the notebooks can read their companion result files. Use the separate [training notebook](notebooks/mobilenetv2_cifar10.ipynb) to train the baseline from scratch.
 
-Use the free Kaggle GPU quota and stop scaling until the full pilot has established runtime, memory and resource needs. The preparer bundles the local source into a private GPU notebook. The same baseline module can run in a CUDA-enabled local or Colab Python environment. For Kaggle, install the CLI and authenticate locally using the official [Kaggle CLI authentication guide](https://github.com/Kaggle/kaggle-cli/blob/main/docs/authentication.md).
+## Published results
 
-    python -m unittest discover -s tests -v
-    python -m cnnbench.manifest
+| MobileNetV2 run | Official test accuracy | Serialized weights |
+|---|---:|---:|
+| [CPU diagnostic, 1 epoch](results/mobilenetv2-cifar10-cpu-diagnostic/results.md) | 39.63% | 8.76 MiB |
+| [Dense FP32, Kaggle T4, 20 epochs](results/mobilenetv2-cifar10-kaggle-pilot/results.md) | 69.89% | 8.77 MiB |
+| [Structured pruning, distillation, static INT8](results/mobilenetv2-cifar10-structured-int8-pilot/results.md) | 70.41% | 2.13 MiB |
 
-Use the prepare command's help for the required scientific parameters and the submit and collect commands' help for time limits. Use a unique notebook slug per execution to prevent mixing outputs across versions.
+Each run above evaluated all 10,000 official test images. The compression pilot combined three interventions. The layer and optimizer tables use validation data. Above 92% test accuracy remains a research target.
 
-    python -m cnnbench.kaggle_runner --help
+## Data and documentation
 
-## Measurement and experimental decisions
+- [Layer-wise CSV](results/mobilenetv2-layerwise/layers.csv), [pruning ablation CSV](results/mobilenetv2-layerwise/matched-pruning.csv), and [architecture coverage CSV](results/mobilenetv2-layerwise/architecture-test-results.csv)
+- [Run evidence, measurement boundaries, and audit](docs/experiment-evidence.md)
+- [Factorial benchmark protocol and compatibility requirements](docs/factorial-benchmark.md)
+- [Research scope and acceptance criteria](RESEARCH_PROMPT.md)
+- [Core manifest](manifest.json), [completed MobileNetV2 Kaggle run](https://www.kaggle.com/code/ummeshpatel/cnn-cifar10-pilot-913ac4f), and [ResNet-18 Kaggle run](https://www.kaggle.com/code/ummeshpatel/cnn-resnet18-cifar10-20ep)
 
-Baseline timing includes data loading within each phase. CUDA memory reports peak allocated tensor bytes. A validated NVML energy-counter delta measures energy for the GPU device across the synchronized phase when supported. Whole-device energy requires a separate meter. Report dataset-level test duration separately from warmed-up latency and throughput measurements.
+The expanded matrix contains 56,160 primary specifications before compatibility exclusions. Architecture rows without verified artifacts stay pending. GPU counter energy is reported separately from whole-device energy. Physical edge measurements and full factorial execution remain pending.
 
-Before running optimization, record the canonical papers and versions for all algorithms, including the ambiguous MGO and GMO abbreviations. Register the search space, objective, equal objective-evaluation budget, candidate training schedule and independent repetition seeds. Keep the test set outside search, calibration and model selection. For compression report actual achieved sparsity and shape reductions, calibration split and operator coverage, runtime and precision backend. Unsupported hardware configurations require an explicit reason. Masked weights alone establish sparsity.
+## Reproduce the study
 
-Compare paired variants within the same device and energy boundary. Convert joules to kilowatt-hours and use documented region, period and intensity sources for preparation and deployment. Allocation uses manufacturing inventory and time share of hardware service life. Fix the allocated embodied footprint for each stated deployment scenario before computing the break-even. Publish the inventory boundary, allocation assumptions and uncertainty alongside calculated values. GPU-only totals are scoped to the GPU.
+Install a compatible PyTorch build for your device and the dependencies in [requirements.txt](requirements.txt). Install [report dependencies](requirements-report.txt) for the executed exports. The optimizer runtime is specified in [requirements-search.txt](requirements-search.txt) and the factorial protocol.
 
-## Compression and search runners
+```sh
+python -m unittest discover -s tests -v
+python -m cnnbench.baseline --help
+python -m cnnbench.kaggle_runner --help
+python -m cnnbench.layer_results --help
+python -m cnnbench.optimizer_pilot --help
+python -m cnnbench.factorial runs/full-factorial.csv
+```
 
-Use the compression runner on a verified baseline directory. Structured pruning narrows the expansion channels and their coupled depthwise, projection and normalization tensors. Its target fraction applies to eligible expansion channels. Unstructured pruning targets convolution and linear weights and retains its masks during fine-tuning. Compare against a baseline measured on the same device and backend. The implemented INT8 backend uses static CPU quantization and reserves validation examples for calibration. INT4 is recorded as unsupported until a validated backend is available.
-
-    python -m cnnbench.compression_run --help
-
-Use the optimization runner for one independent seed and architecture/dataset/algorithm combination. It searches AdamW learning rate and weight decay in log space with a fixed candidate training budget. Candidate selection uses final validation loss. The finalist trains from scratch for its explicit final training budget and is evaluated once on the official or reserved test split. Search uses a shared seeded population per repetition and counts every objective evaluation. Each block allows four population batches. This gives Mountain Gazelle Optimizer a full generation per block because it evaluates four proposals per agent. The other primary implementations use four generations per block.
-
-Install the MEALPY dependency in a Python environment supported by its NumPy constraint, such as Python 3.11. The local Python 3.14 source-compatibility check used MEALPY 3.0.3 with the installed NumPy 2 instead of its declared NumPy version. The primary manifest uses Mountain Gazelle Optimizer in the MGO slot. Moss Growth Optimization is a supplementary comparison and has no completed runs. GMO uses the Geometric Mean Optimizer equations.
-
-- [MEALPY algorithm references](https://mealpy.readthedocs.io/en/latest/pages/support.html)
-- [Mountain Gazelle Optimizer](https://www.sciencedirect.com/science/article/pii/S0965997822001831)
-- [Geometric Mean Optimizer](https://doi.org/10.1007/s00500-023-08202-z)
-- [Moss Growth Optimization](https://doi.org/10.1093/jcde/qwae080)
-
-    python -m cnnbench.optimize_run --help
-
-## Primary MobileNetV2 deployment study
-
-[Research prompt and acceptance criteria](RESEARCH_PROMPT.md). The primary deployment experiment searches layer-specific compression and memory configurations using accuracy and deployment metrics. The existing AdamW search runner verifies the experiment and optimizer harness. Its output belongs to hyperparameter tuning and is not a result for the deployment study.
-
-## Reproducible baseline notebook
-
-Open [the MobileNetV2 CIFAR-10 notebook](notebooks/mobilenetv2_cifar10.ipynb) in Kaggle, Colab or a local Jupyter session with a CUDA-enabled PyTorch runtime. The notebook downloads the official dataset, logs training progress, writes the baseline artifacts and renders the verified results tables and graphs. The embedded baseline and report source match revision `0e5c999`. The notebook has no prefilled numerical results.
-
-To generate the same report from collected artifacts:
-
-    python -m pip install -r requirements-report.txt
-    python -m cnnbench.report_baseline runs/kaggle-pilot-913ac4f/baseline runs/pilot-report
-
-For the run links, provenance rules and executed notebook export, see [Experiment evidence and reproducibility](docs/experiment-evidence.md).
-
-The [full factorial protocol](docs/factorial-benchmark.md) covers the expanded dataset, architecture, precision, pruning and optimizer axes.
-
-Open the [executed research results notebook](notebooks/verified-research-results.ipynb) for the verified MobileNetV2 test results, hardware profiles, compression pilot, and ten-optimizer screening figures in one place.
+Use the official [Kaggle CLI authentication guide](https://github.com/Kaggle/kaggle-cli/blob/main/docs/authentication.md) for automated submission. Use the [experiment evidence guide](docs/experiment-evidence.md) to verify and export completed runs.
