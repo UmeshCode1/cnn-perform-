@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+data/
+runs/
+kaggle.json
+.access_token
+.env

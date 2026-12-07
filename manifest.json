@@ -1,0 +1,3142 @@
+{
+  "primary": [
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar100",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar100",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar100",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar100",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar100",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar100",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar100",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar100",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar100",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar100",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "fashion_mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "fashion_mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "fashion_mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "fashion_mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "fashion_mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "fashion_mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "fashion_mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "fashion_mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "fashion_mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "fashion_mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "svhn",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "svhn",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "svhn",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "svhn",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "svhn",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "svhn",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "svhn",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "svhn",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "svhn",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "svhn",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "stl10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "stl10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "stl10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "stl10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "stl10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "stl10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "stl10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "stl10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "stl10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "stl10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "eurosat",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "eurosat",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "eurosat",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "eurosat",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "eurosat",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "eurosat",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "eurosat",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "eurosat",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "eurosat",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "eurosat",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "bloodmnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "bloodmnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "bloodmnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "bloodmnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "bloodmnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "bloodmnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "bloodmnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "bloodmnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "bloodmnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "bloodmnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar100",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar100",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar100",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar100",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar100",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar100",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar100",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar100",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar100",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "cifar100",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "fashion_mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "fashion_mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "fashion_mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "fashion_mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "fashion_mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "fashion_mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "fashion_mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "fashion_mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "fashion_mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "fashion_mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "svhn",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "svhn",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "svhn",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "svhn",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "svhn",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "svhn",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "svhn",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "svhn",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "svhn",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "svhn",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "stl10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "stl10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "stl10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "stl10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "stl10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "stl10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "stl10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "stl10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "stl10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "stl10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "eurosat",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "eurosat",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "eurosat",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "eurosat",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "eurosat",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "eurosat",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "eurosat",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "eurosat",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "eurosat",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "eurosat",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "bloodmnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "bloodmnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "bloodmnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "bloodmnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "bloodmnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "bloodmnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "bloodmnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "bloodmnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "bloodmnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "resnet18",
+      "dataset": "bloodmnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar100",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar100",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar100",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar100",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar100",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar100",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar100",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar100",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar100",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "cifar100",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "fashion_mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "fashion_mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "fashion_mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "fashion_mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "fashion_mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "fashion_mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "fashion_mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "fashion_mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "fashion_mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "fashion_mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "svhn",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "svhn",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "svhn",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "svhn",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "svhn",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "svhn",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "svhn",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "svhn",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "svhn",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "svhn",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "stl10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "stl10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "stl10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "stl10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "stl10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "stl10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "stl10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "stl10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "stl10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "stl10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "eurosat",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "eurosat",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "eurosat",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "eurosat",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "eurosat",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "eurosat",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "eurosat",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "eurosat",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "eurosat",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "eurosat",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "bloodmnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "bloodmnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "bloodmnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "bloodmnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "bloodmnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "bloodmnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "bloodmnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "bloodmnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "bloodmnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "shufflenet_v2_x1_0",
+      "dataset": "bloodmnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar100",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar100",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar100",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar100",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar100",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar100",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar100",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar100",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar100",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "cifar100",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "fashion_mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "fashion_mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "fashion_mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "fashion_mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "fashion_mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "fashion_mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "fashion_mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "fashion_mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "fashion_mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "fashion_mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "svhn",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "svhn",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "svhn",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "svhn",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "svhn",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "svhn",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "svhn",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "svhn",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "svhn",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "svhn",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "stl10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "stl10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "stl10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "stl10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "stl10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "stl10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "stl10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "stl10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "stl10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "stl10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "eurosat",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "eurosat",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "eurosat",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "eurosat",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "eurosat",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "eurosat",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "eurosat",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "eurosat",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "eurosat",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "eurosat",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "bloodmnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "bloodmnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "bloodmnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "bloodmnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "bloodmnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "bloodmnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "bloodmnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "bloodmnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "bloodmnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "vgg16",
+      "dataset": "bloodmnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar100",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar100",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar100",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar100",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar100",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar100",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar100",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar100",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar100",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "cifar100",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "fashion_mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "fashion_mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "fashion_mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "fashion_mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "fashion_mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "fashion_mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "fashion_mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "fashion_mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "fashion_mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "fashion_mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "svhn",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "svhn",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "svhn",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "svhn",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "svhn",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "svhn",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "svhn",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "svhn",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "svhn",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "svhn",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "stl10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "stl10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "stl10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "stl10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "stl10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "stl10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "stl10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "stl10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "stl10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "stl10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "eurosat",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "eurosat",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "eurosat",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "eurosat",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "eurosat",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "eurosat",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "eurosat",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "eurosat",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "eurosat",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "eurosat",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "bloodmnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "bloodmnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "bloodmnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "bloodmnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "bloodmnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "bloodmnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "bloodmnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "bloodmnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "bloodmnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "simple_cnn",
+      "dataset": "bloodmnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar100",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar100",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar100",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar100",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar100",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar100",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar100",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar100",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar100",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "cifar100",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "fashion_mnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "fashion_mnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "fashion_mnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "fashion_mnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "fashion_mnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "fashion_mnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "fashion_mnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "fashion_mnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "fashion_mnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "fashion_mnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "svhn",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "svhn",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "svhn",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "svhn",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "svhn",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "svhn",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "svhn",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "svhn",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "svhn",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "svhn",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "stl10",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "stl10",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "stl10",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "stl10",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "stl10",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "stl10",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "stl10",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "stl10",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "stl10",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "stl10",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "eurosat",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "eurosat",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "eurosat",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "eurosat",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "eurosat",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "eurosat",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "eurosat",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "eurosat",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "eurosat",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "eurosat",
+      "algorithm": "AOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "bloodmnist",
+      "algorithm": "ALO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "bloodmnist",
+      "algorithm": "WOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "bloodmnist",
+      "algorithm": "MGO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "bloodmnist",
+      "algorithm": "GOA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "bloodmnist",
+      "algorithm": "GWO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "bloodmnist",
+      "algorithm": "GMO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "bloodmnist",
+      "algorithm": "MVO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "bloodmnist",
+      "algorithm": "MFO",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "bloodmnist",
+      "algorithm": "SCA",
+      "status": "pending"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "dataset": "bloodmnist",
+      "algorithm": "AOA",
+      "status": "pending"
+    }
+  ],
+  "compression": [
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.1,
+      "precision": "fp32",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.1,
+      "precision": "fp16",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.1,
+      "precision": "int8",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.1,
+      "precision": "int4",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.2,
+      "precision": "fp32",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.2,
+      "precision": "fp16",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.2,
+      "precision": "int8",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.2,
+      "precision": "int4",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.3,
+      "precision": "fp32",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.3,
+      "precision": "fp16",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.3,
+      "precision": "int8",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.3,
+      "precision": "int4",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.4,
+      "precision": "fp32",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.4,
+      "precision": "fp16",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.4,
+      "precision": "int8",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "structured",
+      "target_fraction": 0.4,
+      "precision": "int4",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.1,
+      "precision": "fp32",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.1,
+      "precision": "fp16",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.1,
+      "precision": "int8",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.1,
+      "precision": "int4",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.2,
+      "precision": "fp32",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.2,
+      "precision": "fp16",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.2,
+      "precision": "int8",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.2,
+      "precision": "int4",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.3,
+      "precision": "fp32",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.3,
+      "precision": "fp16",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.3,
+      "precision": "int8",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.3,
+      "precision": "int4",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.4,
+      "precision": "fp32",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.4,
+      "precision": "fp16",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.4,
+      "precision": "int8",
+      "status": "pending"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "dataset": "cifar10",
+      "pruning": "unstructured",
+      "target_fraction": 0.4,
+      "precision": "int4",
+      "status": "pending"
+    }
+  ]
+}
