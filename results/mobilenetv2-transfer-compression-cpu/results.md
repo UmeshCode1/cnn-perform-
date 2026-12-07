@@ -27,6 +27,7 @@ Parent weights SHA-256: `676f2202519967f673d403495383274419367eee17cfe934546e364
 | cpu | unstructured | 30% | int8 | 91.77% | 2.53 | 9.598 |
 | cpu | unstructured | 40% | fp32 | 92.29% | 8.76 | 9.405 |
 | cpu | unstructured | 40% | int8 | 89.85% | 2.53 | 8.249 |
+| cpu | guided | 35% | mixed_int8 | 13.13% | 2.49 | 6.555 |
 
 The 90% line is a reporting reference. Cross-device latency is reported separately. Whole-device power and physical edge deployment were not measured.
 

@@ -1,9 +1,12 @@
 {
-  "accuracy-size.png": "7c9504c165021b697a1e35b41c60f3ef2a4621f871156638777ee6f84a647a78",
-  "accuracy.png": "9a5923d35a20dc702f11f18df0a9bc70203351eda8f5ebced811f6b64dce5b79",
-  "latency-accuracy.png": "290f9921c8f1e7c7ed72b000bcfcb2e87180ceb1e9212c4fbc737340a24d85d5",
-  "raw-latency.csv": "707a532d4c226436847d10345f10bbfc6b32d11611542e196754503c29dc902d",
-  "results.md": "c569bd249571ed72a8f3c99c4808a735bdd3ef510e6e3971bdf75fbde47ee8ea",
-  "variant-evidence.json": "eb16c931c12c26b93b5000dfecd70cd5fdecb0fc87e74616a37d230df1b3a78f",
-  "variants.csv": "84510f7ad23aee71d0ef30abed6d2bff94c948615ead6bb60752d348d36af5e2"
+  "accuracy-size.png": "8b5214456bd56bab33924070d945bc1137716442e75640955ace0b457e77ce82",
+  "accuracy.png": "6e0c21571f8ec1c77821f07e91c54416676bb4dd964aa8fc2dbf23d45c2d387b",
+  "latency-accuracy.png": "0c7bb8b819477a4a3fcb4b51615d51a03bb5c5f9cbc9c2b5845b34cc5ec1e0b4",
+  "raw-latency.csv": "06eae348069d51aa937ed08fbab6467d2f656ca1b52ccd308f943397700febab",
+  "results.md": "35178dd96f532555cb7b1fd330d5504a744039a33cb0a9096bc3b4d8763f9298",
+  "sensitivity-layers.csv": "56264168f88ee104c76ffdfb23966b7d06765fc99bd8584c9a075f83b7d65f43",
+  "sensitivity-matched-pruning.csv": "38f0ffcfe47b050228ef12b41932aa11551d7cb777e4539ac9278310f7d225b4",
+  "sensitivity-protocol.json": "2fa47940e692ccd8425bc57d50c4aff9856e3fc6931a8604dcd5c595104df6ed",
+  "variant-evidence.json": "bd74e341c65f0b72aa44bcd828e7a6fe13685e90f8d8f15564d84c271960f859",
+  "variants.csv": "57771dc1576b5e39bac7ad2beebe6cdc5c98e29dbf8148f7f93f2c5459e386a3"
 }
