@@ -63,3 +63,7 @@ The separate transfer-learning notebook initializes MobileNetV2 with torchvision
 [GitHub notebook](notebooks/mobilenetv2-transfer.ipynb) | [Open in Google Colab](https://colab.research.google.com/github/UmeshCode1/cnn-perform-/blob/main/notebooks/mobilenetv2-transfer.ipynb) | [Kaggle run](https://www.kaggle.com/code/ummeshpatel/cnn-mobilenetv2-cifar10-transfer)
 
 The run achieved 94.77% on all 10,000 official CIFAR-10 test images. Epoch 26 was selected on the 5,000-image validation split. The [executed training results notebook](notebooks/completed-training-results.ipynb) includes this run, the scratch CIFAR-10 baseline, and the independent MNIST run. The transfer track uses a different initialization, resolution, augmentation and training schedule.
+
+## Compression of the 94.77% transfer checkpoint
+
+The [executed CPU compression notebook](notebooks/transfer-compression-cpu-results.ipynb) reports 20 matched FP32 and static-INT8 tests from the same checkpoint and preprocessing. See the [raw per-variant evidence and graphs](results/mobilenetv2-transfer-compression-cpu). These runs use the higher-accuracy transfer parent as a separate track from the original five-table scratch experiments.

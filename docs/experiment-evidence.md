@@ -88,3 +88,9 @@ The [executed results notebook](../results/simplecnn-mnist-cpu-baseline/executed
 The [executed training results notebook](../notebooks/completed-training-results.ipynb) compares the published training tracks and retains their dataset and protocol labels. The [transfer bundle](../results/mobilenetv2-cifar10-transfer) includes the raw 30-epoch CSV, execution log, exact split indices, metrics, GPU-only telemetry and artifact checksums. The original checkpoint and weights are retained in the [Kaggle outputs](https://www.kaggle.com/code/ummeshpatel/cnn-mobilenetv2-cifar10-transfer/output).
 
 The transfer run selected epoch 26 at 95.52% validation accuracy and achieved 94.77% on 10,000 official CIFAR-10 test images. Training phases totaled 1,423.51 seconds and 92.14 kJ on the GPU-only counter. The run uses the same CIFAR-10 split as the scratch baseline, with different training settings. It remains a separate transfer-learning result. Compression results in the five-table workbook refer to the original scratch parent checkpoint.
+
+## Transfer checkpoint compression
+
+The [CPU compression sweep](../results/mobilenetv2-transfer-compression-cpu) completed 20 fixed conversions of the 94.77% parent using the exact recorded 96-pixel preprocessing and official test split. Dense static INT8 achieved 92.11% test accuracy with 2,649,303 serialized bytes. Static INT8 with 20% and 30% unstructured pruning reached 92.01% and 91.77%, respectively, at the same serialized size. The masks create zero weights in the existing tensors. This export uses dense storage, so it does not establish a sparse speed or size benefit beyond quantization.
+
+Uniform structured channel pruning at 10% without retraining fell to 23.89% in FP32. Dependency-aware slicing in a representative block was checked against directly masking the same removed channels at the projection input. FP16 on GPU and sensitivity-guided mixed precision are separate measurements.

@@ -46,6 +46,32 @@ def collect(parent, root, device, precisions):
     return rows, samples, evidence
 
 
+def collect_guided(parent, folder):
+    manifest = json.loads((folder / "checksums.json").read_text())
+    if hashes(folder) != manifest:
+        raise ValueError(f"Checksum mismatch: {folder}")
+    result = json.loads((folder / "result.json").read_text())
+    config = result["configuration"]
+    if (result["status"] != "completed" or result["test"]["examples"] != 10_000
+            or result["source_checksums_sha256"] != digest(parent / "checksums.json")
+            or result["source_recipe"] != "imagenet-transfer" or result["input_size"] != 96
+            or config["method"] != "sensitivity_guided" or config["precision"] != "mixed_int8"
+            or not result["quantized_conv_count"] or not result["floating_conv_count"]):
+        raise ValueError("Guided result lineage or precision is inconsistent")
+    latency = result["inference"]
+    identifier = "cpu-guided-35-mixed"
+    row = dict(variant=identifier, device="cpu", method="guided", target_percent=35,
+               achieved_fraction=result["pruning"]["achieved_fraction"], precision="mixed_int8",
+               test_accuracy=result["test"]["accuracy"], test_examples=result["test"]["examples"],
+               weights_bytes=result["serialized_weights_bytes"],
+               median_ms=1000*latency["median_batch_latency_s"],
+               p95_ms=1000*latency["p95_batch_latency_s"], gpu_energy_j=latency["gpu_only_energy_j"],
+               quantized_convolutions=result["quantized_conv_count"])
+    samples = [dict(variant=identifier, sample=i, latency_ms=1000*seconds)
+               for i, seconds in enumerate(latency["raw_batch_latency_s"], 1)]
+    return row, samples, dict(result=result, original_checksums=manifest)
+
+
 def render(output, rows, parent_checkpoint):
     import matplotlib
     matplotlib.use("Agg")
@@ -54,7 +80,8 @@ def render(output, rows, parent_checkpoint):
     devices = list(dict.fromkeys(row["device"] for row in rows))
     lines = ["# Compression of the 94.77% MobileNetV2 transfer checkpoint", "",
              "All variants use the same frozen parent, 96-pixel input preprocessing and the full official CIFAR-10 test set.",
-             "The predeclared fixed-grid comparisons use zero-shot pruning and post-training quantization.", "",
+             "The fixed grid uses zero-shot pruning and post-training quantization. "
+             "The guided variant, when available, uses validation-ranked blocks and training-only calibration.", "",
              f"Parent weights SHA-256: `{parent_checkpoint}`.", "",
              "| Device | Method | Target | Precision | Test accuracy | Weights (MiB) | Batch-1 median (ms) |",
              "|---|---|---:|---|---:|---:|---:|"]
@@ -65,7 +92,8 @@ def render(output, rows, parent_checkpoint):
     lines += ["", "The 90% line is a reporting reference. Cross-device latency is reported separately. "
               "Whole-device power and physical edge deployment were not measured.", "",
               "![Test accuracy by pruning fraction](accuracy.png)", "",
-              "![Accuracy and stored size](accuracy-size.png)", ""]
+              "![Accuracy and stored size](accuracy-size.png)", "",
+              "![Latency and test accuracy](latency-accuracy.png)", ""]
     (output/"results.md").write_text("\n".join(lines),encoding="utf-8",newline="\n")
     fig, axes = plt.subplots(1,len(devices),squeeze=False,figsize=(6.5*len(devices),4),layout="constrained")
     for device, axis in zip(devices,axes[0]):
@@ -73,8 +101,14 @@ def render(output, rows, parent_checkpoint):
             for method in ("structured","unstructured"):
                 selected = [r for r in rows if r["device"]==device and r["precision"]==precision and
                             r["method"] in ("none",method)]
+                if not selected:
+                    continue
                 axis.plot([r["target_percent"] for r in selected],[100*r["test_accuracy"] for r in selected],
                           marker="o",label=f"{method} / {precision.upper()}")
+        guided = [r for r in rows if r["device"]==device and r["method"]=="guided"]
+        if guided:
+            axis.scatter([r["target_percent"] for r in guided],
+                         [100*r["test_accuracy"] for r in guided], marker="D",label="guided / mixed INT8")
         axis.axhline(90,color="#888888",linestyle="--",label="90% reference")
         axis.set(xlabel="Target pruning (%)",ylabel="Official test accuracy (%)",title=device.upper())
         axis.legend(frameon=False,fontsize=8)
@@ -90,6 +124,16 @@ def render(output, rows, parent_checkpoint):
     axis.legend(frameon=False)
     fig.savefig(output/"accuracy-size.png",dpi=240)
     plt.close(fig)
+    fig, axes = plt.subplots(1,len(devices),squeeze=False,figsize=(6.5*len(devices),4),layout="constrained")
+    for device, axis in zip(devices, axes[0]):
+        for precision in dict.fromkeys(r["precision"] for r in rows if r["device"]==device):
+            selected = [r for r in rows if r["device"]==device and r["precision"]==precision]
+            axis.scatter([r["median_ms"] for r in selected],[r["test_accuracy"]*100 for r in selected],
+                         label=precision.upper())
+        axis.set(xlabel="Median batch-1 latency (ms)",ylabel="Official test accuracy (%)",title=device.upper())
+        axis.legend(frameon=False)
+    fig.savefig(output/"latency-accuracy.png",dpi=240)
+    plt.close(fig)
 
 
 def main():
@@ -98,6 +142,7 @@ def main():
     parser.add_argument("cpu",type=Path)
     parser.add_argument("output",type=Path)
     parser.add_argument("--cuda",type=Path)
+    parser.add_argument("--guided",type=Path)
     args = parser.parse_args()
     rows, timing, evidence = collect(args.parent,args.cpu,"cpu",("fp32","int8"))
     if args.cuda:
@@ -105,6 +150,11 @@ def main():
         rows.extend(more)
         timing.extend(samples)
         evidence.update(additions)
+    if args.guided:
+        row, samples, data = collect_guided(args.parent, args.guided)
+        rows.append(row)
+        timing.extend(samples)
+        evidence[row["variant"]] = data
     args.output.mkdir(parents=True,exist_ok=False)
     write_csv(args.output/"variants.csv", rows)
     write_csv(args.output/"raw-latency.csv", timing)
