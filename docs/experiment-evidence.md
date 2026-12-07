@@ -46,3 +46,11 @@ Reproduce the training diagnostic with the pinned revision recorded in the publi
 [Executed GPU notebook](../results/mobilenetv2-cifar10-kaggle-pilot/executed-results.ipynb) | [Results and graphs](../results/mobilenetv2-cifar10-kaggle-pilot/results.md) | [Raw metrics](../results/mobilenetv2-cifar10-kaggle-pilot/epoch-metrics.csv)
 
 The 20-epoch from-scratch baseline completed and passed artifact verification. It achieved 69.89% accuracy on the official test set. An accuracy above 92% remains a target for a separate training protocol. GPU counter energy and CUDA allocation are available for this pilot. Whole-device energy and physical edge performance remain pending.
+
+## Evidence audit
+
+Recomputed checksums for all three published bundles and compared the published copies of run configurations, metrics and result JSON to their source hashes where present. Verified the CIFAR-10 archive against torchvision's published archive MD5 and recreated the exact split recorded by both baseline runs. The 45,000 training and 5,000 validation indices are disjoint and jointly cover the official training partition. The separate official test partition contains 10,000 images.
+
+For both executed notebooks, verified the notebook schema, execution counts, test value agreement with the raw CSV, and byte-for-byte agreement between embedded PNGs and published figures. The INT8 pilot records the verified dense parent's bundle digest. Its saved state contains 52 signed INT8 tensors. Runtime operator-by-operator coverage has not been profiled.
+
+The published results comprise one CPU diagnostic, one GPU baseline, and one compression pilot. They do not establish optimizer rankings, reproducibility across seeds, a causal compression speedup, physical-edge performance, or a life-cycle carbon total. The expanded matrix contains 56,160 unique primary and 5,616 unique supplementary specifications.
