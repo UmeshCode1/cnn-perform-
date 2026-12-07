@@ -29,3 +29,9 @@ Use the pilot results to budget free accelerator time before expanding. The full
 ## First compression pilot
 
 [Results and latency graph](../results/mobilenetv2-cifar10-structured-int8-pilot/results.md) from the verified MobileNetV2 parent. The [ResNet-18 Kaggle baseline](https://www.kaggle.com/code/ummeshpatel/cnn-resnet18-cifar10-20ep) was submitted using the matching 20-epoch CIFAR-10 setup.
+
+## Ten-optimizer screening
+
+[Executed screening notebook](../results/mobilenetv2-ten-optimizer-screening/executed-results.ipynb) | [Tables and graphs](../results/mobilenetv2-ten-optimizer-screening/results.md) | [Protocol](../results/mobilenetv2-ten-optimizer-screening/protocol.json)
+
+Ten algorithms each used the same five independent seeds and 660 objective lookups per seed. The 18 candidates were measured once using the same CPU and validation split. Across 50 searches, 49 selected static INT8 with 10% unstructured pruning. One MVO repetition selected dense static INT8. The most frequently selected candidate measured 69.34% validation accuracy and 5.630 ms median batch-1 CPU latency. The final test partition was reserved. This small catalogue screening provides early evidence, while the larger experiment and energy comparisons remain pending.

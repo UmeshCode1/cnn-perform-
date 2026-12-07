@@ -1,0 +1,42 @@
+{
+  "track": "offline lookup search over measured CPU validation grid",
+  "parent_revision": "913ac4fa36b5cfe0580eb3c7151881b14a3cfdea",
+  "parent_checksums": {
+    "checkpoint.pt": "48ed0eca0142361241f86b8c2b5f769abace41d3fed49d087219f23682b6cc76",
+    "config.json": "1c9a6081c9159b3014d5ffcd02fb5713c63e79bab9f90eb0f27c1f790ed4df4d",
+    "metrics.csv": "1262138a050b9111a70a28f123ad761f061bf71d21b99aebc48388e2310755d1",
+    "result.json": "9eaa453371fbce0458496193f8fb486947718bdb68d790b199a9070924a766a8",
+    "splits.json": "024bb5501fd279a93b2f6571b137bbadfca55a74c87490c0391fdc0e6e31f91d",
+    "weights.pt": "043605bc998879678e21b442dff87b656cbad0ea8650b71ee5c5fbe9a78c0747"
+  },
+  "source_revision": "297175650212356c16a2f8be618f762fca029780",
+  "split_sha256": "75dd7594f28e9f182912f05c6896086ccc4480b235d55cfc8fed507cf5453ca0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.15.0+cpu",
+  "quantized_engines": [
+    "onednn"
+  ],
+  "threads": 4,
+  "seeds": [
+    3407,
+    4211,
+    5939,
+    7121,
+    9173
+  ],
+  "population": 20,
+  "blocks": 8,
+  "candidate_evaluations": 660,
+  "raw_weights": {
+    "validation_error": 0.4,
+    "latency_s": 0.25,
+    "weights_bytes": 0.2
+  },
+  "scale": {
+    "validation_error": 0.30600000000000005,
+    "latency_s": 0.005519900005310774,
+    "weights_bytes": 9186443
+  },
+  "energy": "unavailable",
+  "held_out_test": "not evaluated"
+}

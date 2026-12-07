@@ -1,0 +1,12 @@
+{
+  "candidates.csv": "12481c77af6ddc1178ee6897f261dab6261651edd0faf6d1f2bd310167e6affb",
+  "convergence.csv": "404afbdbe197127fb2c73a8986e32f0c84dc71b09d9ba983455065fba5a057c1",
+  "convergence.png": "a4e04e6dc880624559f3f74be02fbeeffd2abd1aaeb7a584e37a8f096d869ada",
+  "executed-results.ipynb": "82214fe48558cea30d319445173a941103f3710bf93b87d5f6c3cb1b54abbfa5",
+  "pareto.csv": "418fbc29373921e2b0555a93dbed62b4d7f292936d91ca6e725e5539461f7052",
+  "pareto.png": "7945430fe563e97893b7f9bf7dfc6b8252bbf3eb5b40b2c97bb19caf12dd303e",
+  "protocol.json": "950b9635512f6222a7fef9b2917a8fa2de0394bebfe8019a3f39ead4197efdee",
+  "raw-latency.csv": "e730867b111f84f4664560d74135d3bc1c9de5c8afe6cb146c63755b77439051",
+  "results.md": "e09a97e11fdefff7b34579993f564593598bd96a7d7f56d529229b5b38aa47d3",
+  "winners.csv": "938896b5b8625e9a806e655b9f3f5f6ebd5125b2d970c59381bf041fa358e148"
+}
