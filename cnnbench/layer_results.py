@@ -8,7 +8,7 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader
 
-from .baseline import epoch_pass, hashes, write_json
+from .baseline import apply_transfer_preprocessing, epoch_pass, hashes, write_json
 from .compression import apply_channel_plan
 from .kaggle_runner import verify
 from .optimizer_pilot import write_csv
@@ -20,9 +20,12 @@ def run(source, data, output, revision, threads):
     config = json.loads((source / "config.json").read_text())
     if (config["model"], config["dataset"]) != ("mobilenet_v2", "cifar10"):
         raise ValueError("Expected a verified MobileNetV2 CIFAR-10 checkpoint")
-    (_, validation, _), indices = load_splits("cifar10", data, config["image_size"], download=False)
+    splits, indices = load_splits("cifar10", data, config["image_size"], download=False)
     if split_digest(indices) != config["split_sha256"]:
         raise ValueError("Checkpoint and validation split disagree")
+    if config.get("recipe") == "imagenet-transfer":
+        apply_transfer_preprocessing(splits, config["image_size"])
+    _, validation, _ = splits
     torch.set_num_threads(threads)
     device = torch.device("cpu")
     model = model_for("mobilenet_v2", 10).eval()
