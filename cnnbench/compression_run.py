@@ -1,5 +1,6 @@
-"""Execute one specified MobileNetV2 CIFAR-10 compression configuration."""
+"""Execute one compression configuration against a verified parent checkpoint."""
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 from math import isfinite
@@ -11,10 +12,10 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from .baseline import epoch_pass, hashes, phase, write_json
-from .compression import materialize_masks, prune_mobilenet
+from .compression import materialize_masks, prune_mobilenet, unstructured
 from .inference import UnsupportedPrecision, benchmark, prepare_precision
 from .kaggle_runner import verify
-from .registry import load_splits, model_for, split_digest
+from .registry import CLASSES, load_splits, model_for, split_digest
 
 
 def finetune_pass(model, loader, device, optimizer, teacher, weight, temperature):
@@ -43,8 +44,7 @@ def run(args):
     baseline = Path(args.baseline)
     verify(baseline)
     source = json.loads((baseline / "config.json").read_text(encoding="utf-8"))
-    if (source["model"], source["dataset"]) != ("mobilenet_v2", "cifar10"):
-        raise ValueError("Expected MobileNetV2 CIFAR-10 baseline artifacts")
+    architecture, dataset = source["model"], source["dataset"]
     device = torch.device(args.device)
     if device.type == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable")
@@ -55,6 +55,8 @@ def run(args):
     record = {
         "source_revision": args.revision,
         "source_baseline_revision": source["revision"],
+        "architecture": architecture,
+        "dataset": dataset,
         "source_checksums_sha256": hashlib.sha256((baseline / "checksums.json").read_bytes()).hexdigest(),
         "torch": str(torch.__version__),
         "cuda": torch.version.cuda,
@@ -62,24 +64,34 @@ def run(args):
         "configuration": vars(args),
         "whole_device_energy_j": None,
     }
+    if args.method == "structured" and architecture != "mobilenet_v2":
+        record.update(status="unsupported", reason=f"No dependency-aware channel adapter for {architecture}")
+        write_json(output / "result.json", record)
+        write_json(output / "checksums.json", hashes(output))
+        return
     if args.precision == "int4" or (args.precision == "fp16" and device.type != "cuda") or (
             args.precision == "int8" and device.type != "cpu"):
         record.update(status="unsupported", reason=f"{args.precision} backend unavailable on {device}")
         write_json(output / "result.json", record)
         write_json(output / "checksums.json", hashes(output))
         return
-    (train, validation, test), indices = load_splits("cifar10", args.data, image_size,
+    (train, validation, test), indices = load_splits(dataset, args.data, image_size,
                                                    download=args.download)
     if split_digest(indices) != source["split_sha256"]:
         raise ValueError("Compression and baseline split digests differ")
 
-    teacher = model_for("mobilenet_v2", 10).to(device)
+    teacher = model_for(architecture, CLASSES[dataset]).to(device)
     teacher.load_state_dict(torch.load(baseline / "weights.pt", map_location="cpu", weights_only=True))
     teacher.eval()
 
     def prune():
         nonlocal variant, masks
-        variant, masks, achieved = prune_mobilenet(teacher, args.method, args.fraction)
+        if args.method == "structured":
+            variant, masks, achieved = prune_mobilenet(teacher, args.method, args.fraction)
+        else:
+            variant = deepcopy(teacher)
+            masks, achieved = (unstructured(variant, args.fraction)
+                               if args.method == "unstructured" else ([], 0.0))
         return {"achieved_fraction": achieved,
                 "parameters": sum(p.numel() for p in variant.parameters())}
 
@@ -137,8 +149,8 @@ def main():
     parser.add_argument("--data", default="data")
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--device", choices=("cpu", "cuda"), required=True)
-    parser.add_argument("--method", choices=("structured", "unstructured"), required=True)
-    parser.add_argument("--fraction", type=float, choices=(0.1, 0.2, 0.3, 0.4), required=True)
+    parser.add_argument("--method", choices=("structured", "unstructured", "none"), required=True)
+    parser.add_argument("--fraction", type=float, choices=(0.0, 0.1, 0.2, 0.3, 0.4), required=True)
     parser.add_argument("--precision", choices=("fp32", "fp16", "int8", "int4"), required=True)
     parser.add_argument("--finetune-epochs", type=int, required=True)
     parser.add_argument("--seed", type=int, required=True)
@@ -151,6 +163,8 @@ def main():
     parser.add_argument("--warmups", type=int, default=20)
     parser.add_argument("--repeats", type=int, default=100)
     args = parser.parse_args()
+    if (args.method == "none") != (args.fraction == 0):
+        parser.error("Use a zero fraction only with the no-pruning control")
     if (args.finetune_epochs < 0 or args.batch_size < 2 or args.inference_batch_size < 1
             or args.calibration_batches < 1 or args.warmups < 1 or args.repeats < 2
             or not isfinite(args.lr) or args.lr <= 0

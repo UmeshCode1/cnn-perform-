@@ -25,3 +25,7 @@ Use the requested screening scalarization with weights of 40% validation error, 
 For every cell, retain the official or predefined split, architecture variant, parent checkpoint hash, seed, actual operator precision, realized pruning, source revision and environment. Classify any precision fallback by measured operator coverage. Dynamic INT8 must report which operators actually execute in INT8. Channel and filter pruning require distinct, documented implementations before being presented as distinct methods.
 
 Use the pilot results to budget free accelerator time before expanding. The full factorial count is too large to infer completion or performance from a single pilot. Report measured, unsupported, and pending cells explicitly, and generate comparisons only for runs with comparable protocols.
+
+## First compression pilot
+
+[Results and latency graph](../results/mobilenetv2-cifar10-structured-int8-pilot/results.md) from the verified MobileNetV2 parent. The [ResNet-18 Kaggle baseline](https://www.kaggle.com/code/ummeshpatel/cnn-resnet18-cifar10-20ep) was submitted using the matching 20-epoch CIFAR-10 setup.
