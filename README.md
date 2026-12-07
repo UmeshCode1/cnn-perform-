@@ -45,3 +45,12 @@ Install the MEALPY dependency in a Python environment supported by its NumPy con
 ## Primary MobileNetV2 deployment study
 
 [Research prompt and acceptance criteria](RESEARCH_PROMPT.md). The primary deployment experiment searches layer-specific compression and memory configurations using accuracy and deployment metrics. The existing AdamW search runner verifies the experiment and optimizer harness. Its output belongs to hyperparameter tuning and is not a result for the deployment study.
+
+## Reproducible baseline notebook
+
+Open [the MobileNetV2 CIFAR-10 notebook](notebooks/mobilenetv2_cifar10.ipynb) in Kaggle, Colab or a local Jupyter session with a CUDA-enabled PyTorch runtime. The notebook downloads the official dataset, logs training progress, writes the baseline artifacts and renders the verified results tables and graphs. The embedded baseline and report source match revision `0e5c999`. The notebook has no prefilled numerical results.
+
+To generate the same report from collected artifacts:
+
+    python -m pip install -r requirements-report.txt
+    python -m cnnbench.report_baseline runs/kaggle-pilot-913ac4f/baseline runs/pilot-report

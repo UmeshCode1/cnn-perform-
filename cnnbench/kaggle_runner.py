@@ -1,5 +1,6 @@
 """Package a private Kaggle GPU baseline, submit it, and retrieve verified output."""
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -23,30 +24,71 @@ def prepare(folder, kernel, revision, epochs, seed, image_size, batch_size, lr):
     package = Path(__file__).resolve().parent
     files = {p.name: p.read_text(encoding="utf-8")
              for p in (package / filename for filename in
-                       ("__init__.py", "baseline.py", "manifest.py", "registry.py", "telemetry.py"))}
+                       ("__init__.py", "baseline.py", "manifest.py", "registry.py", "telemetry.py",
+                        "kaggle_runner.py", "report_baseline.py"))}
     command = ["-m", "cnnbench.baseline", "--revision", revision, "--epochs", str(epochs),
                "--seed", str(seed), "--image-size", str(image_size), "--batch-size",
                str(batch_size), "--lr", str(lr), "--data", "/kaggle/temp/cnn-data",
                "--output", "/kaggle/working/baseline", "--download"]
-    code = (
-        "import subprocess, sys\nfrom pathlib import Path\n"
-        "root = Path('/kaggle/temp/cnn-source')\n"
+    run_key = hashlib.sha256(json.dumps([files, command], sort_keys=True).encode()).hexdigest()[:12]
+    setup = (
+        "import os, subprocess, sys\nfrom pathlib import Path\n"
+        "from IPython.display import Image, Markdown, display\n"
+        "on_kaggle = Path('/kaggle/working').is_dir()\n"
+        f"work = Path('/kaggle/working') if on_kaggle else Path('runs/notebook/{run_key}').resolve()\n"
+        "scratch = Path('/kaggle/temp') if on_kaggle else work\n"
+        "work.mkdir(parents=True, exist_ok=True)\n"
+        "root = scratch / 'cnn-source'\n"
         "(root / 'cnnbench').mkdir(parents=True, exist_ok=True)\n"
         f"files = {files!r}\n"
         "for name, source in files.items():\n"
         "    (root / 'cnnbench' / name).write_text(source, encoding='utf-8')\n"
         f"command = {command!r}\n"
-        "with Path('/kaggle/working/execution.log').open('w') as log:\n"
-        "    result = subprocess.run([sys.executable, *command], cwd=root,\n"
-        "                            stdout=log, stderr=subprocess.STDOUT)\n"
-        "print(Path('/kaggle/working/execution.log').read_text())\n"
-        "result.check_returncode()\n"
+        "command[command.index('--data') + 1] = str(scratch / 'cnn-data')\n"
+        "command[command.index('--output') + 1] = str(work / 'baseline')\n"
     )
+    run = (
+        "if not (work / 'baseline' / 'checksums.json').exists():\n"
+        "    with (work / 'execution.log').open('a', encoding='utf-8') as log:\n"
+        "        with subprocess.Popen([sys.executable, '-u', *command], cwd=root,\n"
+        "                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT,\n"
+        "                              text=True, encoding='utf-8', errors='replace',\n"
+        "                              env={**os.environ, 'PYTHONIOENCODING': 'utf-8'}) as process:\n"
+        "            for line in process.stdout:\n"
+        "                print(line, end='', flush=True)\n"
+        "                log.write(line)\n"
+        "                log.flush()\n"
+        "            if process.wait():\n"
+        "                raise RuntimeError('Baseline failed; see execution.log')\n"
+    )
+    report = (
+        "if not (work / 'report').exists():\n"
+        "    subprocess.run([sys.executable, '-m', 'cnnbench.report_baseline',\n"
+        "                    str(work / 'baseline'), str(work / 'report')], cwd=root, check=True)\n"
+        "summary = (work / 'report' / 'results.md').read_text(encoding='utf-8')\n"
+        "display(Markdown(summary.split('![')[0]))\n"
+        "for plot in ('learning-curves', 'resources'):\n"
+        "    display(Image(filename=str(work / 'report' / f'{plot}.png')))\n"
+    )
+    intro = (
+        "# MobileNetV2 on CIFAR-10\n"
+        "Train the FP32 baseline, then generate results from checksum-verified artifacts. "
+        "The notebook requires a CUDA-enabled GPU runtime with PyTorch, torchvision and matplotlib. "
+        "Enable network access for the official CIFAR-10 download.\n\n"
+        f"Source revision: `{revision}`. Epochs: {epochs}. Seed: {seed}. "
+        f"Input: {image_size} by {image_size}. Batch size: {batch_size}. "
+        f"Learning rate: {lr}.\n\n"
+        "The final test split is reserved for evaluation. GPU energy is reported only if its "
+        "counter is available. Physical edge readings require a separate device run.\n"
+    )
+    cells = [{"cell_type": "markdown", "metadata": {}, "source": intro.splitlines(keepends=True)}]
+    cells.extend({"cell_type": "code", "execution_count": None, "metadata": {},
+                  "outputs": [], "source": code.splitlines(keepends=True)}
+                 for code in (setup, run, report))
     write_json(folder / "pilot.ipynb", {
         "nbformat": 4, "nbformat_minor": 4, "metadata": {
             "kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}},
-        "cells": [{"cell_type": "code", "execution_count": None, "metadata": {},
-                   "outputs": [], "source": code.splitlines(keepends=True)}],
+        "cells": cells,
     })
     write_json(folder / "kernel-metadata.json", {
         "id": kernel, "title": kernel.split("/")[1].replace("-", " ").title(),
