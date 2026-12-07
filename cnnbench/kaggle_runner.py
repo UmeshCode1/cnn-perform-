@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from .baseline import hashes, write_json
+from .manifest import ARCHITECTURES, DATASETS
 
 
 def kaggle(*args):
@@ -19,14 +20,16 @@ def kaggle(*args):
     return completed.stdout
 
 
-def prepare(folder, kernel, revision, epochs, seed, image_size, batch_size, lr):
+def prepare(folder, kernel, revision, epochs, seed, image_size, batch_size, lr, *,
+            model="mobilenet_v2", dataset="cifar10"):
     folder.mkdir(parents=True, exist_ok=False)
     package = Path(__file__).resolve().parent
     files = {p.name: p.read_text(encoding="utf-8")
              for p in (package / filename for filename in
                        ("__init__.py", "baseline.py", "manifest.py", "registry.py", "telemetry.py",
                         "kaggle_runner.py", "report_baseline.py"))}
-    command = ["-m", "cnnbench.baseline", "--revision", revision, "--epochs", str(epochs),
+    command = ["-m", "cnnbench.baseline", "--model", model, "--dataset", dataset,
+               "--revision", revision, "--epochs", str(epochs),
                "--seed", str(seed), "--image-size", str(image_size), "--batch-size",
                str(batch_size), "--lr", str(lr), "--data", "/kaggle/temp/cnn-data",
                "--output", "/kaggle/working/baseline", "--download"]
@@ -71,10 +74,10 @@ def prepare(folder, kernel, revision, epochs, seed, image_size, batch_size, lr):
         "    display(Image(filename=str(work / 'report' / f'{plot}.png')))\n"
     )
     intro = (
-        "# MobileNetV2 on CIFAR-10\n"
+        f"# {model} on {dataset}\n"
         "Train the FP32 baseline, then generate results from checksum-verified artifacts. "
         "The notebook requires a CUDA-enabled GPU runtime with PyTorch, torchvision and matplotlib. "
-        "Enable network access for the official CIFAR-10 download.\n\n"
+        "Enable network access for the dataset download.\n\n"
         f"Source revision: `{revision}`. Epochs: {epochs}. Seed: {seed}. "
         f"Input: {image_size} by {image_size}. Batch size: {batch_size}. "
         f"Learning rate: {lr}.\n\n"
@@ -116,6 +119,8 @@ def main():
     package = commands.add_parser("prepare")
     package.add_argument("folder", type=Path)
     package.add_argument("kernel")
+    package.add_argument("--model", choices=ARCHITECTURES, default="mobilenet_v2")
+    package.add_argument("--dataset", choices=DATASETS, default="cifar10")
     package.add_argument("--revision", required=True)
     package.add_argument("--epochs", type=int, required=True)
     package.add_argument("--seed", type=int, required=True)
@@ -134,7 +139,7 @@ def main():
         if not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", args.kernel):
             parser.error("Expected owner/notebook-slug")
         prepare(args.folder, args.kernel, args.revision, args.epochs, args.seed,
-                args.image_size, args.batch_size, args.lr)
+                args.image_size, args.batch_size, args.lr, model=args.model, dataset=args.dataset)
     elif args.command == "submit":
         kaggle("push", "-p", str(args.folder), "--accelerator", "NvidiaTeslaT4",
                "--timeout", str(args.timeout))
