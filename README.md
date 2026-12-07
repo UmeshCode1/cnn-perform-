@@ -54,3 +54,5 @@ To generate the same report from collected artifacts:
 
     python -m pip install -r requirements-report.txt
     python -m cnnbench.report_baseline runs/kaggle-pilot-913ac4f/baseline runs/pilot-report
+
+For the run links, provenance rules and executed notebook export, see [Experiment evidence and reproducibility](docs/experiment-evidence.md).

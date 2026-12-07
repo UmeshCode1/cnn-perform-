@@ -1,0 +1,39 @@
+{
+  "status": "completed",
+  "evidence": "measured",
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 1.8789187679714627,
+        "accuracy": 0.29055555555555557,
+        "examples": 45000,
+        "seconds": 133.476845499943,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.6515249370574951,
+        "accuracy": 0.3824,
+        "examples": 5000,
+        "seconds": 2.2319694000761956,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    }
+  ],
+  "test": {
+    "loss": 1.6253122520446777,
+    "accuracy": 0.3963,
+    "examples": 10000,
+    "seconds": 4.123372399946675,
+    "gpu_only_energy_j": null,
+    "peak_cuda_allocated_bytes": null
+  },
+  "serialized_weights_bytes": 9186443,
+  "gpu_only_energy_source": "NVML cumulative GPU-device counter; null when unavailable",
+  "whole_device_energy_j": {
+    "status": "pending",
+    "value": null
+  }
+}

@@ -1,0 +1,42 @@
+# Experiment evidence and reproducibility
+
+## Study and run links
+
+| Record | Location |
+|---|---|
+| Implemented study protocol and deliverables | [Research brief](../RESEARCH_PROMPT.md) |
+| Training notebook | [MobileNetV2/CIFAR-10](../notebooks/mobilenetv2_cifar10.ipynb) |
+| Primary GPU pilot | [Kaggle notebook](https://www.kaggle.com/code/ummeshpatel/cnn-cifar10-pilot-913ac4f) |
+| GPU execution status and console | [Kaggle logs](https://www.kaggle.com/code/ummeshpatel/cnn-cifar10-pilot-913ac4f/log) |
+| Primary matrix and compression specifications | [Manifest](../manifest.json) |
+
+The Kaggle pilot uses seed 3407, 20 epochs, 32 by 32 images, and batch size 128. The official training partition supplies 45,000 training images and 5,000 class-stratified validation images. The 10,000 official test images are reserved for final evaluation. The run records the exact selected indices and their SHA-256 digest.
+
+The local CPU diagnostic uses the same dataset, partition, model and seed, with one epoch. It is an independent diagnostic run with its own artifact bundle. Its accuracy and runtime apply only to that configuration. The GPU pilot and optimizer/compression benchmark have their own execution and verification requirements.
+
+## Provenance and publication
+
+The baseline runner outputs configuration and environment information, the exact partition indices, an epoch-boundary training checkpoint, final weights, raw per-phase metrics and checksums. Verification checks the bundle before the reporter creates its tables and graphs. Exported notebook outputs are executed from that report. Published result bundles retain the original full-bundle checksums, a copy of the run configuration and raw metrics, and checksums for the published files.
+
+Model-file size is serialized checkpoint size. Peak CUDA allocation is GPU tensor allocation. GPU counter energy, whole-device energy and physical edge metrics each require a corresponding instrument or supported telemetry path. Unavailable values remain explicitly unmeasured.
+
+The manifest tracks configured combinations. A result derived from analytical scaling, estimates or literature retains its own provenance and does not enter empirical rankings. The earlier project's database and API are outside this checkout.
+
+## Export a verified run
+
+Install the report dependencies in the environment used to execute the notebook. Run the exporter against a completed artifact directory.
+
+    python -m pip install -r requirements-report.txt
+    python -m cnnbench.export_notebook <artifact-directory> <new-report-directory> --label "Run description"
+
+## First verified result bundle
+
+[Executed CPU diagnostic notebook](../results/mobilenetv2-cifar10-cpu-diagnostic/executed-results.ipynb) | [Results and graphs](../results/mobilenetv2-cifar10-cpu-diagnostic/results.md) | [Raw training metrics](../results/mobilenetv2-cifar10-cpu-diagnostic/epoch-metrics.csv) | [Raw CPU inference timings](../results/mobilenetv2-cifar10-cpu-diagnostic/cpu-inference.json)
+
+The accuracy table uses the full 10,000-image official test partition. CPU latency uses one validation image, batch size 1, four PyTorch threads, 20 warm-up calls and 100 timed calls. The graph reports the distribution of those timed calls. The one-epoch training plot has one observed point per series. No GPU energy, whole-device power, physical edge RAM or deployment flash measurements were collected in this CPU run.
+
+Reproduce the training diagnostic with the pinned revision recorded in the published configuration, and export it from a CUDA-independent Python environment:
+
+    git rev-parse HEAD
+    python -m cnnbench.baseline --device cpu --data data --download --output runs/cifar10-cpu-diagnostic --epochs 1 --seed 3407 --image-size 32 --batch-size 128 --lr 0.001 --revision <git-commit>
+    python -m cnnbench.export_notebook runs/cifar10-cpu-diagnostic runs/cifar10-cpu-report --label "MobileNetV2 CIFAR-10 CPU diagnostic" --cpu-data data --threads 4
