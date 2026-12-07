@@ -60,3 +60,14 @@ The published results comprise one CPU diagnostic, one GPU baseline, and one com
 The [executed layer and ablation notebook](../notebooks/layerwise-and-ablation-results.ipynb) uses the verified Kaggle MobileNetV2 checkpoint and its 5,000-image validation split. The [published tables](../results/mobilenetv2-layerwise) include 16 single-block measurements, the matched pruning controls, and the six-architecture official-test coverage table.
 
 Each single-block probe removes approximately 20% of its expansion channels and records the percentage-point change in validation accuracy. Fixed and sensitivity-guided FP32 variants each remove 1,420 expansion channels. Parameter totals differ because expansion channels in different blocks couple to different weight shapes. The guided allocation uses the same validation split as its sensitivity measurements, so independent test evaluation is pending. The SCA comparator is exploratory. Its manual setting was chosen after screening and lacks a predefined deployment ceiling or measured energy objective.
+
+## Five-table report
+
+The [PDF](../results/verified-five-tables/verified-five-tables.pdf) and [executed notebook](../notebooks/verified-five-tables.ipynb) present the same 240 records. The source template supplies the presentation structure. The published rows use the original MobileNetV2 GPU checkpoint and independent CPU evaluations of compressed variants. Each compression run is zero-shot, with no fine-tuning or distillation. Static INT8 is calibrated exclusively on validation examples. Every reported accuracy uses the official 10,000-image CIFAR-10 test split.
+
+To reproduce Tables 2-4, set OMP_NUM_THREADS and MKL_NUM_THREADS to 4 and run the command below three times. Use run names structured30-fp32, structured30-int8, and structured50-int8 with the corresponding fraction and precision. Retain the original parent bundle for provenance checks.
+
+    python -m cnnbench.compression_run --baseline runs/kaggle-pilot-913ac4f/baseline --output runs/pdf-table-<run-name> --revision <commit> --device cpu --method structured --fraction <0.3-or-0.5> --precision <fp32-or-int8> --finetune-epochs 0 --seed 3407 --batch-size 128 --lr 0.001 --distillation-weight 0
+    python -m cnnbench.five_table_report runs/kaggle-pilot-913ac4f/baseline runs runs/rebuilt-five-tables
+
+PDF generation requires ReportLab. The 20% compression pilot with distillation and the validation-only sensitivity ablation remain available in their corresponding notebooks.

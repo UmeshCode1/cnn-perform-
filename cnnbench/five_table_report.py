@@ -1,0 +1,165 @@
+"""Build the eight-dataset, five-table report from checksum-verified results."""
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import landscape, letter
+from reportlab.pdfgen import canvas
+from reportlab.platypus import Table, TableStyle
+
+DATASETS = ("CIFAR-10", "MNIST", "Fashion-MNIST", "SVHN", "CIFAR-100", "STL-10", "EuroSAT", "BloodMNIST")
+MODELS = ("MobileNetV2", "ResNet-18", "ShuffleNetV2", "VGG-16", "SimpleCNN", "EfficientNet-B0")
+TABLES = (
+    ("Dense baseline", 0, "FP32"),
+    ("Structured channel pruning", 30, "FP32"),
+    ("Structured pruning + quantization", 30, "Static INT8"),
+    ("High compression + quantization", 50, "Static INT8"),
+    ("Sensitivity-guided mixed precision", None, "Mixed INT8"),
+)
+PILOTS = ("structured30-fp32", "structured30-int8", "structured50-int8")
+NAVY = colors.HexColor("#183654")
+GRAY = colors.HexColor("#526579")
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def verified(folder):
+    expected = json.loads((folder / "checksums.json").read_text(encoding="utf-8"))
+    if not expected or any(digest(folder / name) != value for name, value in expected.items()):
+        raise ValueError(f"Checksum mismatch in {folder}")
+    result = json.loads((folder / "result.json").read_text(encoding="utf-8"))
+    if result["status"] != "completed" or result["test"]["examples"] != 10_000:
+        raise ValueError(f"Incomplete CIFAR-10 official test result in {folder}")
+    return result
+
+
+def collect(base, runs, output):
+    baseline = verified(base)
+    source = json.loads((base / "config.json").read_text())
+    if (source["model"], source["dataset"]) != ("mobilenet_v2", "cifar10"):
+        raise ValueError("Unexpected baseline identity")
+    observations = {1: baseline}
+    parent_hash = digest(base / "checksums.json")
+    for index, name in enumerate(PILOTS, 2):
+        folder = runs / f"pdf-table-{name}"
+        result = verified(folder)
+        config = result["configuration"]
+        if (result["source_checksums_sha256"] != parent_hash or config["method"] != "structured"
+                or config["fraction"] != TABLES[index-1][1]/100 or config["finetune_epochs"] != 0
+                or config["precision"] != ("fp32" if index == 2 else "int8")):
+            raise ValueError(f"Unexpected protocol for {name}")
+        observations[index] = result
+        (output / f"{name}.json").write_bytes((folder / "result.json").read_bytes())
+        (output / f"{name}-source-checksums.json").write_bytes((folder / "checksums.json").read_bytes())
+    rows = []
+    for dataset in DATASETS:
+        for number, (condition, requested, precision) in enumerate(TABLES, 1):
+            for architecture in MODELS:
+                run = observations.get(number) if (dataset, architecture) == ("CIFAR-10", "MobileNetV2") else None
+                rows.append(dict(dataset=dataset, table=number, architecture=architecture, condition=condition,
+                                 target_pruning_percent=requested, precision=precision,
+                                 training_track="scratch parent" if run else None,
+                                 realized_channel_pruning=(run["pruning"]["achieved_fraction"] if number > 1 else 0) if run else None,
+                                 official_test_accuracy=run["test"]["accuracy"] if run else None,
+                                 test_examples=run["test"]["examples"] if run else None,
+                                 serialized_weights_bytes=run["serialized_weights_bytes"] if run else None,
+                                 whole_device_power_w=None, status="Measured" if run else "Pending",
+                                 evidence=("mobilenetv2-cifar10-kaggle-pilot" if number == 1 else f"{PILOTS[number-2]}.json") if run else None))
+    return rows
+
+
+def text(pdf, x, y, message, size=9, bold=False, color=NAVY):
+    pdf.setFillColor(color)
+    pdf.setFont("Helvetica-Bold" if bold else "Helvetica", size)
+    pdf.drawString(x, y, message)
+
+
+def draw_table(pdf, x, top, grid, widths, *, row_height=16):
+    t = Table(grid, colWidths=widths, rowHeights=[21]+[row_height]*(len(grid)-1))
+    t.setStyle(TableStyle([
+        ("BACKGROUND",(0,0),(-1,0),NAVY),("TEXTCOLOR",(0,0),(-1,0),colors.white),
+        ("FONTNAME",(0,0),(-1,0),"Helvetica-Bold"),("FONTSIZE",(0,0),(-1,-1),7.6),
+        ("VALIGN",(0,0),(-1,-1),"MIDDLE"),("LEFTPADDING",(0,0),(-1,-1),6),
+        ("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#eef3f7")]),
+        ("LINEBELOW",(0,1),(-1,-1),0.25,colors.HexColor("#d0dbe5")),
+    ]))
+    _, height = t.wrapOn(pdf, sum(widths), 500)
+    t.drawOn(pdf, x, top-height)
+
+
+def accuracy(row):
+    return f"{row['official_test_accuracy']:.2%}" if row["status"] == "Measured" else "Pending"
+
+
+def render(rows, output):
+    pdf = canvas.Canvas(str(output), pagesize=landscape(letter))
+    pdf.setTitle("CNN Optimization Benchmark | Verified five-table report")
+    pdf.setAuthor("CNN Optimization Benchmark")
+    text(pdf,36,557,"CNN Optimization Benchmark",26,True)
+    text(pdf,36,535,"Verified five-table report | Eight datasets, six architectures",13)
+    available = [r for r in rows if r["status"] == "Measured"]
+    text(pdf,36,501,f"{len(available)} measured rows across {len(rows)} protocol cells",12,True)
+    draw_table(pdf,36,480,[["Dataset","Architecture","Table","Official test","Weights (MiB)","Power"]] +
+               [[r["dataset"],r["architecture"],f"T{r['table']}",accuracy(r),
+                 f"{r['serialized_weights_bytes']/2**20:.2f}","Unavailable"] for r in available],
+               [106,118,67,100,100,110],row_height=22)
+    notes = [
+        "Evidence comes from the repository's independently recorded, checksum-verified runs.",
+        "The source PDF supplies table names and layout. Historical figures require original run evidence.",
+        "The measured baseline is the 20-epoch scratch track. Compression variants use that checkpoint without fine-tuning.",
+        "All measured accuracies use the 10,000 official CIFAR-10 test images.",
+        "Pending means no verified run matches that dataset, architecture and protocol.",
+        "Power requires whole-device telemetry. Weight size is serialized artifact size in MiB.",
+        "Earlier 20% pruning with distillation is outside the 30%/50% protocols in these tables.",
+    ]
+    for i,line in enumerate(notes):
+        text(pdf,36,328-i*18,line,9,color=GRAY)
+    for page,dataset in enumerate(DATASETS,2):
+        text(pdf,36,28,f"CNN Optimization Benchmark  |  {page-1:02d} / 09",8,color=GRAY)
+        pdf.showPage()
+        text(pdf,36,555,dataset,23,True)
+        text(pdf,36,534,"Official test results by architecture and intervention",10,color=GRAY)
+        for number,(title,_,_) in enumerate(TABLES,1):
+            x = 36 if number <= 2 else 406
+            top = {1:505,2:355,3:505,4:355,5:205}[number]
+            text(pdf,x,top,f"Table {number}  |  {title}",10,True)
+            entries = [r for r in rows if r["dataset"] == dataset and r["table"] == number]
+            grid = [["Architecture","Test accuracy","Prune*","Precision","MiB","Power"]]
+            for r in entries:
+                actual = r["realized_channel_pruning"]
+                target = r["target_pruning_percent"]
+                grid.append([r["architecture"],accuracy(r),
+                    f"{actual:.1%}" if actual is not None else (f"{target}% tgt" if target is not None else "Pending"),
+                    r["precision"],f"{r['serialized_weights_bytes']/2**20:.2f}" if r["serialized_weights_bytes"] else "-",
+                    "Unavail." if r["status"] == "Measured" else "Pending"])
+            draw_table(pdf,x,top-8,grid,[79,63,50,62,35,65])
+        text(pdf,36,55,"* Measured rows show realized expansion-channel pruning. Tgt marks the planned ratio.",8,color=GRAY)
+    text(pdf,36,28,"CNN Optimization Benchmark  |  09 / 09",8,color=GRAY)
+    pdf.save()
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("baseline",type=Path)
+    parser.add_argument("runs",type=Path)
+    parser.add_argument("output",type=Path)
+    args=parser.parse_args()
+    args.output.mkdir(parents=True,exist_ok=False)
+    rows=collect(args.baseline,args.runs,args.output)
+    with (args.output/"all-datasets-five-tables.csv").open("w",encoding="utf-8",newline="") as stream:
+        writer=csv.DictWriter(stream,fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+    render(rows,args.output/"verified-five-tables.pdf")
+    checksums={p.name:digest(p) for p in sorted(args.output.iterdir())}
+    (args.output/"checksums.json").write_text(json.dumps(checksums,indent=2),encoding="utf-8",newline="\n")
+
+
+if __name__=="__main__":
+    main()

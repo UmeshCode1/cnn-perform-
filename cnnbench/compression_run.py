@@ -150,7 +150,7 @@ def main():
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--device", choices=("cpu", "cuda"), required=True)
     parser.add_argument("--method", choices=("structured", "unstructured", "none"), required=True)
-    parser.add_argument("--fraction", type=float, choices=(0.0, 0.1, 0.2, 0.3, 0.4), required=True)
+    parser.add_argument("--fraction", type=float, choices=(0.0, 0.1, 0.2, 0.3, 0.4, 0.5), required=True)
     parser.add_argument("--precision", choices=("fp32", "fp16", "int8", "int4"), required=True)
     parser.add_argument("--finetune-epochs", type=int, required=True)
     parser.add_argument("--seed", type=int, required=True)

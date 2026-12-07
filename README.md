@@ -48,3 +48,9 @@ python -m cnnbench.factorial runs/full-factorial.csv
 ```
 
 Use the official [Kaggle CLI authentication guide](https://github.com/Kaggle/kaggle-cli/blob/main/docs/authentication.md) for automated submission. Use the [experiment evidence guide](docs/experiment-evidence.md) to verify and export completed runs.
+
+## Five-table report across eight datasets
+
+[PDF](results/verified-five-tables/verified-five-tables.pdf) | [Executed notebook](notebooks/verified-five-tables.ipynb) | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv)
+
+The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, including four measured MobileNetV2/CIFAR-10 rows. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
