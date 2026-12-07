@@ -51,6 +51,15 @@ Use the official [Kaggle CLI authentication guide](https://github.com/Kaggle/kag
 
 ## Five-table report across eight datasets
 
-[PDF](results/verified-five-tables/verified-five-tables.pdf) | [Executed notebook](notebooks/verified-five-tables.ipynb) | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv)
+[Excel results and charts](results/verified-five-tables/verified-results.xlsx) | [PDF](results/verified-five-tables/verified-five-tables.pdf) | [Executed notebook](notebooks/verified-five-tables.ipynb) | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv)
 
-The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, including four measured MobileNetV2/CIFAR-10 rows. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
+The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, including five measured MobileNetV2/CIFAR-10 rows. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
+
+
+## Above-90% accuracy experiment
+
+The separate transfer-learning notebook initializes MobileNetV2 with torchvision ImageNet V2 weights and trains for 30 epochs on CIFAR-10. It uses 96-pixel inputs, training-only random crops and flips, and a cosine learning-rate schedule. Checkpoint selection uses validation accuracy. The official test set is evaluated after selection.
+
+[GitHub notebook](notebooks/mobilenetv2-transfer.ipynb) | [Open in Google Colab](https://colab.research.google.com/github/UmeshCode1/cnn-perform-/blob/main/notebooks/mobilenetv2-transfer.ipynb) | [Kaggle run](https://www.kaggle.com/code/ummeshpatel/cnn-mobilenetv2-cifar10-transfer)
+
+Above 90% is the target for this experiment. Published measurements require completed and verified results.

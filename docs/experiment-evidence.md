@@ -71,3 +71,10 @@ To reproduce Tables 2-4, set OMP_NUM_THREADS and MKL_NUM_THREADS to 4 and run th
     python -m cnnbench.five_table_report runs/kaggle-pilot-913ac4f/baseline runs runs/rebuilt-five-tables
 
 PDF generation requires ReportLab. The 20% compression pilot with distillation and the validation-only sensitivity ablation remain available in their corresponding notebooks.
+
+
+Table 5 used validation-derived sensitivity ranks to allocate a 35% expansion-channel removal budget and preserve the four most sensitive expansion blocks in FP32. Other eligible convolutions used static INT8, calibrated on 2,048 training images. The converted graph contained 40 INT8 and 12 FP32 convolution modules. The frozen configuration achieved 64.71% on the official 10,000-image test set, with 1,901,427 bytes of serialized weights and 5.577 ms median batch-1 CPU latency. Results are specific to this checkpoint and execution environment.
+
+    python -m cnnbench.guided_mixed runs/kaggle-pilot-913ac4f/baseline results/mobilenetv2-layerwise data runs/pdf-table-guided35-mixed --revision <commit>
+
+The [Excel workbook](../results/verified-five-tables/verified-results.xlsx) includes the eight dataset sheets and measured accuracy and model-size charts.

@@ -17,7 +17,7 @@ TABLES = (
     ("Structured channel pruning", 30, "FP32"),
     ("Structured pruning + quantization", 30, "Static INT8"),
     ("High compression + quantization", 50, "Static INT8"),
-    ("Sensitivity-guided mixed precision", None, "Mixed INT8"),
+    ("Sensitivity-guided mixed precision", 35, "Mixed INT8"),
 )
 PILOTS = ("structured30-fp32", "structured30-int8", "structured50-int8")
 NAVY = colors.HexColor("#183654")
@@ -57,11 +57,39 @@ def collect(base, runs, output):
         observations[index] = result
         (output / f"{name}.json").write_bytes((folder / "result.json").read_bytes())
         (output / f"{name}-source-checksums.json").write_bytes((folder / "checksums.json").read_bytes())
+    guided = runs / "pdf-table-guided35-mixed"
+    if guided.exists():
+        result = verified(guided)
+        config = result["configuration"]
+        if (result["source_checksums_sha256"] != parent_hash or config != dict(
+                method="sensitivity_guided", fraction=0.35, precision="mixed_int8", finetune_epochs=0)
+                or not result["quantized_conv_count"] or not result["floating_conv_count"]):
+            raise ValueError("Unexpected guided mixed precision protocol")
+        observations[5] = result
+        for name in ("result.json", "checksums.json"):
+            (output / f"guided35-mixed-{name}").write_bytes((guided / name).read_bytes())
+    mnist = runs / "mnist-simplecnn-20ep"
+    mnist_result = None
+    if (mnist / "checksums.json").exists():
+        mnist_result = verified(mnist)
+        mnist_config = json.loads((mnist / "config.json").read_text())
+        if (mnist_config["dataset"], mnist_config["model"], mnist_config["epochs"]) != ("mnist", "simple_cnn", 20):
+            raise ValueError("Unexpected MNIST baseline protocol")
+        for name in ("config.json", "result.json", "checksums.json", "metrics.csv"):
+            (output / f"mnist-simplecnn-{name}").write_bytes((mnist / name).read_bytes())
     rows = []
     for dataset in DATASETS:
         for number, (condition, requested, precision) in enumerate(TABLES, 1):
             for architecture in MODELS:
                 run = observations.get(number) if (dataset, architecture) == ("CIFAR-10", "MobileNetV2") else None
+                evidence = None
+                if run:
+                    evidence = {1: "mobilenetv2-cifar10-kaggle-pilot",
+                                5: "guided35-mixed-result.json"}.get(number)
+                    if evidence is None:
+                        evidence = f"{PILOTS[number-2]}.json"
+                if (dataset, architecture, number) == ("MNIST", "SimpleCNN", 1) and mnist_result:
+                    run, evidence = mnist_result, "mnist-simplecnn-result.json"
                 rows.append(dict(dataset=dataset, table=number, architecture=architecture, condition=condition,
                                  target_pruning_percent=requested, precision=precision,
                                  training_track="scratch parent" if run else None,
@@ -70,7 +98,7 @@ def collect(base, runs, output):
                                  test_examples=run["test"]["examples"] if run else None,
                                  serialized_weights_bytes=run["serialized_weights_bytes"] if run else None,
                                  whole_device_power_w=None, status="Measured" if run else "Pending",
-                                 evidence=("mobilenetv2-cifar10-kaggle-pilot" if number == 1 else f"{PILOTS[number-2]}.json") if run else None))
+                                 evidence=evidence))
     return rows
 
 
@@ -113,13 +141,13 @@ def render(rows, output):
         "Evidence comes from the repository's independently recorded, checksum-verified runs.",
         "The source PDF supplies table names and layout. Historical figures require original run evidence.",
         "The measured baseline is the 20-epoch scratch track. Compression variants use that checkpoint without fine-tuning.",
-        "All measured accuracies use the 10,000 official CIFAR-10 test images.",
+        "Measured accuracies use the 10,000 official test images of their respective datasets.",
         "Pending means no verified run matches that dataset, architecture and protocol.",
         "Power requires whole-device telemetry. Weight size is serialized artifact size in MiB.",
         "Earlier 20% pruning with distillation is outside the 30%/50% protocols in these tables.",
     ]
     for i,line in enumerate(notes):
-        text(pdf,36,328-i*18,line,9,color=GRAY)
+        text(pdf,36,303-i*18,line,9,color=GRAY)
     for page,dataset in enumerate(DATASETS,2):
         text(pdf,36,28,f"CNN Optimization Benchmark  |  {page-1:02d} / 09",8,color=GRAY)
         pdf.showPage()
