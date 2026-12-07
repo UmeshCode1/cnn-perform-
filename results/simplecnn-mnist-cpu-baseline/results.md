@@ -30,3 +30,9 @@ Batch size 1, 4 PyTorch threads, 20 warm-ups and 100 timed calls. Inputs were pr
 | 0.343 | 1.265 | 1934.40 |
 
 ![CPU inference latency distribution](cpu-latency.png)
+
+## Held-out error analysis
+
+The archived checkpoint reproduced 8,831 correct predictions. See [raw confusion counts](confusion-matrix.csv).
+
+![Row-normalized confusion matrix](confusion-matrix.png)
