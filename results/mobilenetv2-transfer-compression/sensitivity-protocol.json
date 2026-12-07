@@ -1,0 +1,22 @@
+{
+  "revision": "4570d38eb09e80b8bed41600f41bd2faa142f27b",
+  "parent": {
+    "checkpoint.pt": "ba444b8fed76464ba4c3397ad6f58924db79ceedce7893dd780bf94e2fd5d474",
+    "config.json": "0e08e3c2cee38441932a5a69f7d1ca4cf6c89934099ea01a51f4e3210e780388",
+    "metrics.csv": "7f8bffd1be8017382e8c1f0c7e6bcd6135998d26204ecfb42a9fc0644e407878",
+    "result.json": "0c2d242ef3c8a9d966cd95b0e8a01eeabe6d7e426f0d77bfbfaa90e09684e331",
+    "splits.json": "024bb5501fd279a93b2f6571b137bbadfca55a74c87490c0391fdc0e6e31f91d",
+    "weights.pt": "676f2202519967f673d403495383274419367eee17cfe934546e364cf62ad495"
+  },
+  "split_sha256": "75dd7594f28e9f182912f05c6896086ccc4480b235d55cfc8fed507cf5453ca0",
+  "validation_examples": 5000,
+  "torch": "2.15.0+cpu",
+  "threads": 6,
+  "precision": "fp32",
+  "device": "cpu",
+  "layer_probe": 0.2,
+  "held_out_test": "reserved",
+  "fine_tuning": false,
+  "sensitivity": "reference accuracy minus accuracy after pruning one expansion block",
+  "allocation": "fill least-sensitive blocks first up to 40%, matching total removed expansion channels"
+}

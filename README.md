@@ -67,3 +67,5 @@ The run achieved 94.77% on all 10,000 official CIFAR-10 test images. Epoch 26 wa
 ## Compression of the 94.77% transfer checkpoint
 
 The [executed CPU compression notebook](notebooks/transfer-compression-cpu-results.ipynb) reports 20 matched FP32 and static-INT8 tests from the same checkpoint and preprocessing. See the [raw per-variant evidence and graphs](results/mobilenetv2-transfer-compression-cpu). These runs use the higher-accuracy transfer parent as a separate track from the original five-table scratch experiments.
+
+The [executed transfer compression comparison](notebooks/transfer-compression-results.ipynb) includes all 41 measured CPU, RTX 4050, and guided variants, plus [raw per-call timings and provenance](results/mobilenetv2-transfer-compression). Dense FP16 achieved 94.75% with 4.43 MiB of serialized weights. The fixed 40% unstructured FP16 variant achieved 92.27%.

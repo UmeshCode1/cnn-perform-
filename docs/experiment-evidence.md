@@ -96,3 +96,9 @@ The [CPU compression sweep](../results/mobilenetv2-transfer-compression-cpu) com
 Uniform structured channel pruning at 10% without retraining fell to 23.89% in FP32. Dependency-aware slicing in a representative block was checked against directly masking the same removed channels at the projection input. FP16 on GPU and sensitivity-guided mixed precision are separate measurements.
 
 The transfer-specific sensitivity study measured 16 expansion blocks. The 35% guided mixed-precision variant contained 40 INT8 and 12 FP32 convolution modules and achieved 13.13% on the official CIFAR-10 test split. Single-block validation rankings did not preserve accuracy when this zero-shot pruning plan was applied jointly. The [layer sensitivity CSV](../results/mobilenetv2-transfer-compression-cpu/sensitivity-layers.csv) records the measured block effects for this parent.
+
+### Completed matched GPU controls
+
+The local RTX 4050 ran all 20 matched FP32 and FP16 configurations. The initial 128-image evaluation batch triggered a CUDA allocation error, so the completed GPU results use a 16-image evaluation batch. Every configuration still evaluated all 10,000 official test images, and all latency results use batch size 1. Dense FP16 retained 94.75% at 4,648,459 serialized bytes. Unstructured magnitude pruning at 40% with FP16 retained 92.27% at the same size. GPU-only readings are preserved where available. Whole-device power and physical edge performance remain unmeasured. The local backend reports INT4 unsupported.
+
+See the [combined notebook](../notebooks/transfer-compression-results.ipynb) and [41-variant evidence bundle](../results/mobilenetv2-transfer-compression).
