@@ -56,10 +56,10 @@ Use the official [Kaggle CLI authentication guide](https://github.com/Kaggle/kag
 The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, including five measured MobileNetV2/CIFAR-10 rows and the verified SimpleCNN/MNIST baseline. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
 
 
-## Above-90% accuracy experiment
+## Transfer-learning result: 94.77%
 
 The separate transfer-learning notebook initializes MobileNetV2 with torchvision ImageNet V2 weights and trains for 30 epochs on CIFAR-10. It uses 96-pixel inputs, training-only random crops and flips, and a cosine learning-rate schedule. Checkpoint selection uses validation accuracy. The official test set is evaluated after selection.
 
 [GitHub notebook](notebooks/mobilenetv2-transfer.ipynb) | [Open in Google Colab](https://colab.research.google.com/github/UmeshCode1/cnn-perform-/blob/main/notebooks/mobilenetv2-transfer.ipynb) | [Kaggle run](https://www.kaggle.com/code/ummeshpatel/cnn-mobilenetv2-cifar10-transfer)
 
-Above 90% is the target for this experiment. Published measurements require completed and verified results.
+The run achieved 94.77% on all 10,000 official CIFAR-10 test images. Epoch 26 was selected on the 5,000-image validation split. The [executed training results notebook](notebooks/completed-training-results.ipynb) includes this run, the scratch CIFAR-10 baseline, and the independent MNIST run. The transfer track uses a different initialization, resolution, augmentation and training schedule.

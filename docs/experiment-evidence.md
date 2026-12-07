@@ -82,3 +82,9 @@ The [Excel workbook](../results/verified-five-tables/verified-results-with-mnist
 ## Independent MNIST baseline
 
 The [executed results notebook](../results/simplecnn-mnist-cpu-baseline/executed-results.ipynb) contains the 20-epoch scratch SimpleCNN run, raw epoch metrics, CPU latency and serialized model size. The final epoch checkpoint achieved 88.31% on all 10,000 official MNIST test images. Training and validation used 54,001 and 5,999 official training images, respectively. The validation curve fluctuated substantially during training, and the final test result uses the fixed final-epoch rule.
+
+## Completed CIFAR-10 transfer run
+
+The [executed training results notebook](../notebooks/completed-training-results.ipynb) compares the published training tracks and retains their dataset and protocol labels. The [transfer bundle](../results/mobilenetv2-cifar10-transfer) includes the raw 30-epoch CSV, execution log, exact split indices, metrics, GPU-only telemetry and artifact checksums. The original checkpoint and weights are retained in the [Kaggle outputs](https://www.kaggle.com/code/ummeshpatel/cnn-mobilenetv2-cifar10-transfer/output).
+
+The transfer run selected epoch 26 at 95.52% validation accuracy and achieved 94.77% on 10,000 official CIFAR-10 test images. Training phases totaled 1,423.51 seconds and 92.14 kJ on the GPU-only counter. The run uses the same CIFAR-10 split as the scratch baseline, with different training settings. It remains a separate transfer-learning result. Compression results in the five-table workbook refer to the original scratch parent checkpoint.
