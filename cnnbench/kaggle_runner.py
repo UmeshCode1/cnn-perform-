@@ -21,7 +21,7 @@ def kaggle(*args):
 
 
 def prepare(folder, kernel, revision, epochs, seed, image_size, batch_size, lr, *,
-            model="mobilenet_v2", dataset="cifar10"):
+            model="mobilenet_v2", dataset="cifar10", recipe="scratch"):
     folder.mkdir(parents=True, exist_ok=False)
     package = Path(__file__).resolve().parent
     files = {p.name: p.read_text(encoding="utf-8")
@@ -32,7 +32,7 @@ def prepare(folder, kernel, revision, epochs, seed, image_size, batch_size, lr, 
                "--revision", revision, "--epochs", str(epochs),
                "--seed", str(seed), "--image-size", str(image_size), "--batch-size",
                str(batch_size), "--lr", str(lr), "--data", "/kaggle/temp/cnn-data",
-               "--output", "/kaggle/working/baseline", "--download"]
+               "--output", "/kaggle/working/baseline", "--recipe", recipe, "--download"]
     run_key = hashlib.sha256(json.dumps([files, command], sort_keys=True).encode()).hexdigest()[:12]
     setup = (
         "import os, subprocess, sys\nfrom pathlib import Path\n"
@@ -80,7 +80,7 @@ def prepare(folder, kernel, revision, epochs, seed, image_size, batch_size, lr, 
         "Enable network access for the dataset download.\n\n"
         f"Source revision: `{revision}`. Epochs: {epochs}. Seed: {seed}. "
         f"Input: {image_size} by {image_size}. Batch size: {batch_size}. "
-        f"Learning rate: {lr}.\n\n"
+        f"Learning rate: {lr}. Training recipe: {recipe}.\n\n"
         "The final test split is reserved for evaluation. GPU energy is reported only if its "
         "counter is available. Physical edge readings require a separate device run.\n"
     )
@@ -121,6 +121,7 @@ def main():
     package.add_argument("kernel")
     package.add_argument("--model", choices=ARCHITECTURES, default="mobilenet_v2")
     package.add_argument("--dataset", choices=DATASETS, default="cifar10")
+    package.add_argument("--recipe", choices=("scratch", "imagenet-transfer"), default="scratch")
     package.add_argument("--revision", required=True)
     package.add_argument("--epochs", type=int, required=True)
     package.add_argument("--seed", type=int, required=True)
@@ -139,7 +140,7 @@ def main():
         if not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+", args.kernel):
             parser.error("Expected owner/notebook-slug")
         prepare(args.folder, args.kernel, args.revision, args.epochs, args.seed,
-                args.image_size, args.batch_size, args.lr, model=args.model, dataset=args.dataset)
+                args.image_size, args.batch_size, args.lr, model=args.model, dataset=args.dataset, recipe=args.recipe)
     elif args.command == "submit":
         kaggle("push", "-p", str(args.folder), "--accelerator", "NvidiaTeslaT4",
                "--timeout", str(args.timeout))

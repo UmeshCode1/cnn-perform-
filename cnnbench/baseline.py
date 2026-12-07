@@ -1,6 +1,7 @@
 """Train and evaluate a baseline with epoch-boundary recovery."""
 import argparse
 import csv
+from copy import copy
 import hashlib
 import json
 import os
@@ -80,6 +81,26 @@ def hashes(root):
     return checksums
 
 
+def transfer_recipe(splits, image_size):
+    from torchvision import transforms
+    from torchvision.models import MobileNet_V2_Weights, mobilenet_v2
+
+    weights = MobileNet_V2_Weights.IMAGENET1K_V2
+    reference = weights.transforms()
+    normalize = [transforms.Resize((image_size, image_size), antialias=True),
+                 transforms.ToTensor(), transforms.Normalize(reference.mean, reference.std)]
+    train, validation, test = splits
+    train.dataset = copy(train.dataset)
+    train.dataset.transform = transforms.Compose([
+        transforms.RandomCrop(32, padding=4, padding_mode="reflect"),
+        transforms.RandomHorizontalFlip(), *normalize,
+    ])
+    validation.dataset.transform = test.transform = transforms.Compose(normalize)
+    model = mobilenet_v2(weights=weights)
+    model.classifier[-1] = nn.Linear(model.last_channel, 10)
+    return model, weights.url
+
+
 def run(args):
     if min(args.epochs, args.image_size, args.batch_size) < 1 or args.lr <= 0:
         raise ValueError("Epochs, image size, batch size and learning rate must be positive")
@@ -100,14 +121,27 @@ def run(args):
     if not checkpoint.exists() and any(output.iterdir()):
         raise FileExistsError("Use an empty output directory for a new run")
     splits, indices = load_splits(args.dataset, args.data, args.image_size, download=args.download)
-    config = {k: v for k, v in vars(args).items() if k not in {"data", "output", "download"}}
+    recipe = getattr(args, "recipe", "scratch")
+    config = {k: v for k, v in vars(args).items() if k not in {"data", "output", "download", "recipe"}}
     config.update(split_sha256=split_digest(indices), python=platform.python_version(),
                   platform=platform.platform(), torch=str(torch.__version__),
                   torchvision=torchvision.__version__, cuda=torch.version.cuda,
                   gpu=(torch.cuda.get_device_name(device) if device.type == "cuda" else None))
-    model = model_for(args.model, CLASSES[args.dataset]).to(device)
+    if recipe == "imagenet-transfer":
+        if (args.model, args.dataset) != ("mobilenet_v2", "cifar10"):
+            raise ValueError("The transfer recipe is defined for MobileNetV2 CIFAR-10")
+        model, weights_url = transfer_recipe(splits, args.image_size)
+        config.update(recipe=recipe, initialization="IMAGENET1K_V2", weights_url=weights_url,
+                      schedule="cosine", checkpoint_selection="maximum validation accuracy",
+                      augmentation="reflect-padded random crop and horizontal flip")
+    else:
+        model = model_for(args.model, CLASSES[args.dataset])
+    model = model.to(device)
     loss_fn = nn.CrossEntropyLoss()
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr)
+    scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs)
+                 if recipe == "imagenet-transfer" else None)
+    best = None
     history = []
     if checkpoint.exists():
         state = torch.load(checkpoint, map_location="cpu", weights_only=True)
@@ -116,6 +150,9 @@ def run(args):
         model.load_state_dict(state["model"])
         optimizer.load_state_dict(state["optimizer"])
         history = state["history"]
+        if scheduler is not None:
+            scheduler.load_state_dict(state["scheduler"])
+            best = state["best"]
         torch.set_rng_state(state["cpu_rng"])
         if device.type == "cuda":
             torch.cuda.set_rng_state(state["cuda_rng"], device)
@@ -130,13 +167,21 @@ def run(args):
         trained = phase(device, lambda: epoch_pass(model, loader, device, loss_fn, optimizer))
         validated = phase(device, lambda: epoch_pass(model, val_loader, device, loss_fn))
         history.append(dict(epoch=epoch + 1, train=trained, validation=validated))
+        if scheduler is not None:
+            scheduler.step()
+            if best is None or validated["accuracy"] > best["accuracy"]:
+                best = dict(accuracy=validated["accuracy"], epoch=epoch + 1,
+                            model={k: v.detach().cpu().clone() for k, v in model.state_dict().items()})
         temp = checkpoint.with_suffix(".tmp")
         torch.save(dict(config=config, model=model.state_dict(), optimizer=optimizer.state_dict(),
-                        history=history, cpu_rng=torch.get_rng_state(),
+                        history=history, cpu_rng=torch.get_rng_state(), best=best,
+                        scheduler=scheduler.state_dict() if scheduler is not None else None,
                         cuda_rng=torch.cuda.get_rng_state(device) if device.type == "cuda" else None),
                    temp)
         temp.replace(checkpoint)
         print(json.dumps(history[-1]), flush=True)
+    if best is not None:
+        model.load_state_dict(best["model"])
     test_loader = DataLoader(test, batch_size=args.batch_size)
     tested = phase(device, lambda: epoch_pass(model, test_loader, device, loss_fn))
     torch.save(model.state_dict(), output / "weights.pt")
@@ -149,6 +194,7 @@ def run(args):
         writer.writerows(rows)
     write_json(output / "result.json", {
         "status": "completed", "evidence": "measured", "history": history, "test": tested,
+        "test_checkpoint_epoch": best["epoch"] if best is not None else args.epochs,
         "serialized_weights_bytes": (output / "weights.pt").stat().st_size,
         "gpu_only_energy_source": "NVML cumulative GPU-device counter; null when unavailable",
         "whole_device_energy_j": {"status": "pending", "value": None},
@@ -169,6 +215,7 @@ def main():
     parser.add_argument("--batch-size", type=int, required=True)
     parser.add_argument("--lr", type=float, required=True)
     parser.add_argument("--revision", required=True)
+    parser.add_argument("--recipe", choices=("scratch", "imagenet-transfer"), default="scratch")
     parser.add_argument("--download", action="store_true")
     run(parser.parse_args())
 
