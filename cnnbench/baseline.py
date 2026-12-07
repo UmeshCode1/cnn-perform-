@@ -81,9 +81,9 @@ def hashes(root):
     return checksums
 
 
-def transfer_recipe(splits, image_size):
+def apply_transfer_preprocessing(splits, image_size):
     from torchvision import transforms
-    from torchvision.models import MobileNet_V2_Weights, mobilenet_v2
+    from torchvision.models import MobileNet_V2_Weights
 
     weights = MobileNet_V2_Weights.IMAGENET1K_V2
     reference = weights.transforms()
@@ -96,6 +96,13 @@ def transfer_recipe(splits, image_size):
         transforms.RandomHorizontalFlip(), *normalize,
     ])
     validation.dataset.transform = test.transform = transforms.Compose(normalize)
+
+
+def transfer_recipe(splits, image_size):
+    from torchvision.models import MobileNet_V2_Weights, mobilenet_v2
+
+    apply_transfer_preprocessing(splits, image_size)
+    weights = MobileNet_V2_Weights.IMAGENET1K_V2
     model = mobilenet_v2(weights=weights)
     model.classifier[-1] = nn.Linear(model.last_channel, 10)
     return model, weights.url

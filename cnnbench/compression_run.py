@@ -11,7 +11,7 @@ from torch import nn
 from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
-from .baseline import epoch_pass, hashes, phase, write_json
+from .baseline import apply_transfer_preprocessing, epoch_pass, hashes, phase, write_json
 from .compression import materialize_masks, prune_mobilenet, unstructured
 from .inference import UnsupportedPrecision, benchmark, prepare_precision
 from .kaggle_runner import verify
@@ -55,6 +55,10 @@ def run(args):
     record = {
         "source_revision": args.revision,
         "source_baseline_revision": source["revision"],
+        "source_recipe": source.get("recipe", "scratch"),
+        "input_size": image_size,
+        "split_sha256": source["split_sha256"],
+        "cpu_threads": torch.get_num_threads() if device.type == "cpu" else None,
         "architecture": architecture,
         "dataset": dataset,
         "source_checksums_sha256": hashlib.sha256((baseline / "checksums.json").read_bytes()).hexdigest(),
@@ -79,6 +83,9 @@ def run(args):
                                                    download=args.download)
     if split_digest(indices) != source["split_sha256"]:
         raise ValueError("Compression and baseline split digests differ")
+
+    if source.get("recipe") == "imagenet-transfer":
+        apply_transfer_preprocessing((train, validation, test), image_size)
 
     teacher = model_for(architecture, CLASSES[dataset]).to(device)
     teacher.load_state_dict(torch.load(baseline / "weights.pt", map_location="cpu", weights_only=True))
@@ -120,7 +127,10 @@ def run(args):
                 if len(calibration) == args.calibration_batches:
                     break
         variant = prepare_precision(variant, args.precision, device, calibration)
-        return {"calibration_examples": sum(len(batch) for batch in calibration)}
+        return {"calibration_examples": sum(len(batch) for batch in calibration),
+                "quantized_convolution_modules": sum(
+                    ".quantized." in type(module).__module__ and "Conv" in type(module).__name__
+                    for module in variant.modules())}
 
     try:
         record["precision_conversion"] = phase(device, convert)
