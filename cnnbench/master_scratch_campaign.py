@@ -66,6 +66,8 @@ def main():
     parser.add_argument("--baseline", action="append", type=Path, default=[])
     parser.add_argument("--existing-compression", action="append", type=Path, default=[])
     parser.add_argument("--dataset", choices=SCRATCH_DATASETS, action="append")
+    parser.add_argument("--architecture", choices=ARCHITECTURES, action="append")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     parser.add_argument("--cuda-python", required=True)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--plan", action="store_true")
@@ -73,6 +75,8 @@ def main():
     selected = {label: name for name, label in SCRATCH_DATASETS.items()
                 if not args.dataset or name in args.dataset}
     groups = pending_groups(args.published, selected)
+    if args.architecture:
+        groups = {key: tables for key, tables in groups.items() if key[1] in args.architecture}
     if args.plan:
         print(json.dumps({f"{data}--{model}": sorted(tables)
                           for (data, model), tables in groups.items()}, indent=2))
@@ -108,7 +112,7 @@ def main():
                 continue
             parent = local / name / "baseline"
             ok = run(name, args.cuda_python, "cnnbench.baseline", "--model", model, "--dataset", data,
-                     "--device", "cuda", "--data", args.data, "--download", "--output", parent,
+                     "--device", args.device, "--data", args.data, "--download", "--output", parent,
                      "--epochs", 20, "--seed", 3407, "--image-size", 32, "--batch-size", 128,
                      "--lr", 0.001, "--revision", args.revision)
             if not ok:
