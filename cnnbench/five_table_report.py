@@ -148,7 +148,8 @@ def collect(base, runs, output, resnet=None, compression_roots=(), extra_baselin
                                         (5, 35, "mixed_int8")):
             slug = f"{key}-{ratio}-{precision}"
             candidates = [root / slug for root in compression_roots
-                          if (root / slug / "checksums.json").is_file()]
+                          if (root / slug / "checksums.json").is_file()
+                          and not any((root / slug).glob("*.kaggle-partial"))]
             if not candidates:
                 continue
             if len(candidates) != 1:
@@ -230,6 +231,8 @@ def collected_baselines(root):
     candidates.extend(sorted(root.glob("cnn-*/cnn-scratch/artifacts/baselines/*/baseline/checksums.json")))
     for manifest in candidates:
         folder = manifest.parent
+        if any(folder.glob("*.kaggle-partial")):
+            continue
         config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
         if (config["dataset"], config["model"]) not in excluded:
             yield folder
