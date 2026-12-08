@@ -7,6 +7,10 @@ import torch
 from torch import nn
 from torch.nn.utils import prune
 from torchvision.models.mobilenetv2 import InvertedResidual, MobileNetV2
+from torchvision.models.shufflenetv2 import InvertedResidual as ShuffleBlock
+
+
+STRUCTURED_ARCHITECTURES = ("mobilenet_v2", "simple_cnn", "resnet18", "shufflenet_v2_x1_0")
 
 
 def unstructured(model, fraction):
@@ -114,6 +118,12 @@ def registered_channel_groups(model, architecture):
         from torchvision.models.resnet import BasicBlock
         return {name: (m.conv1, m.bn1, m.conv2) for name, m in model.named_modules()
                 if isinstance(m, BasicBlock)}
+    if architecture == "shufflenet_v2_x1_0":
+        # Narrow the hidden branch only. Branch output widths still match
+        # the split, concatenation, and channel shuffle in the block.
+        return {name: (branch[0], branch[1], branch[5], branch[3], branch[4])
+                for name, block in model.named_modules() if isinstance(block, ShuffleBlock)
+                for branch in (block.branch2,)}
     raise ValueError(f"No registered channel groups for {architecture}")
 
 
@@ -130,7 +140,7 @@ def prune_registered_channels(model, architecture, fraction):
     elif not valid_fraction(fraction):
         raise ValueError("Invalid pruning fraction")
     original, removed = 0, 0
-    for name, (producer, norm, consumer) in groups.items():
+    for name, (producer, norm, consumer, *depthwise_path) in groups.items():
         width = producer.out_channels
         target = fraction.get(name, 0) if adaptive else fraction
         count = min(round(width * target), width - 1)
@@ -138,6 +148,10 @@ def prune_registered_channels(model, architecture, fraction):
         keep = score.argsort(descending=True, stable=True)[:width-count].sort().values
         narrow_conv(producer, keep, axis=0)
         narrow_batch_norm(norm, keep)
+        if depthwise_path:
+            depthwise, depthwise_norm = depthwise_path
+            narrow_conv(depthwise, keep, axis=0)
+            narrow_batch_norm(depthwise_norm, keep)
         if isinstance(consumer, nn.Linear):
             consumer.in_features = len(keep)
             consumer.weight = nn.Parameter(consumer.weight.detach().index_select(1, keep).clone(),

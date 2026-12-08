@@ -12,7 +12,7 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from .baseline import apply_transfer_preprocessing, epoch_pass, hashes, phase, write_json
-from .compression import materialize_masks, prune_registered_channels, unstructured
+from .compression import STRUCTURED_ARCHITECTURES, materialize_masks, prune_registered_channels, unstructured
 from .inference import UnsupportedPrecision, benchmark, prepare_precision
 from .kaggle_runner import verify
 from .registry import CLASSES, load_splits, model_for, split_digest
@@ -68,7 +68,7 @@ def run(args):
         "configuration": vars(args),
         "whole_device_energy_j": None,
     }
-    if args.method == "structured" and architecture not in {"mobilenet_v2", "simple_cnn", "resnet18"}:
+    if args.method == "structured" and architecture not in STRUCTURED_ARCHITECTURES:
         record.update(status="unsupported", reason=f"No dependency-aware channel adapter for {architecture}")
         write_json(output / "result.json", record)
         write_json(output / "checksums.json", hashes(output))
