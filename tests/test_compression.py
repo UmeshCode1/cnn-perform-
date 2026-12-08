@@ -1,10 +1,12 @@
 import unittest
 
 import torch
+from torchvision.models.vgg import VGG
 
 from cnnbench.compression import materialize_masks, prune_mobilenet, prune_registered_channels
 from cnnbench.inference import prepare_precision
 from cnnbench.registry import model_for
+from cnnbench.registry import VGGAdaptivePool
 
 
 class CompressionTests(unittest.TestCase):
@@ -90,3 +92,18 @@ class CompressionTests(unittest.TestCase):
         self.assertEqual(variant.features[4].out_channels, 16)
         with torch.inference_mode():
             self.assertEqual(variant(torch.zeros(1, 3, 32, 32)).shape, (1, 10))
+
+    def test_vgg_pool_supports_inference_fx_conversion(self):
+        if not {"x86", "fbgemm", "onednn"}.intersection(torch.backends.quantized.supported_engines):
+            self.skipTest("Static INT8 backend unavailable")
+        torch.set_num_threads(1)
+        layers = torch.nn
+        model = VGG.__new__(VGG)
+        layers.Module.__init__(model)
+        model.features = layers.Sequential(layers.Conv2d(3, 2, 1), layers.AdaptiveAvgPool2d(1))
+        model.avgpool = VGGAdaptivePool((7, 7))
+        model.classifier = layers.Linear(2 * 7 * 7, 10)
+        images = torch.randn(2, 3, 32, 32)
+        finalized = prepare_precision(model, "int8", torch.device("cpu"), [images])
+        with torch.inference_mode():
+            self.assertEqual(finalized(images).shape, (2, 10))

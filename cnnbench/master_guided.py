@@ -12,7 +12,7 @@ from torch.utils.data import DataLoader
 
 from .baseline import epoch_pass, hashes, write_json
 from .compression import prune_registered_channels, registered_channel_groups
-from .inference import benchmark, preserve_shufflenet_pool_rank
+from .inference import benchmark, prepare_model_for_fx, preserve_shufflenet_pool_rank
 from .kaggle_runner import verify
 from .registry import CLASSES, load_splits, model_for, split_digest
 
@@ -61,7 +61,7 @@ def run(source, data, output, revision, batch_size):
         mapping.set_module_name_regex(key, None)
     calibration_loader = DataLoader(train, batch_size=batch_size)
     first = next(iter(calibration_loader))[0]
-    prepared = prepare_fx(variant, mapping, (first,))
+    prepared = prepare_fx(prepare_model_for_fx(variant), mapping, (first,))
     calibrated = 0
     with torch.inference_mode():
         for index, (images, _) in enumerate(calibration_loader):

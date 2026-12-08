@@ -4,6 +4,7 @@ import time
 
 import torch
 from torchvision.models.shufflenetv2 import ShuffleNetV2
+from torchvision.models.vgg import VGG
 
 from .baseline import sync
 from .telemetry import gpu_energy_counter
@@ -11,6 +12,15 @@ from .telemetry import gpu_energy_counter
 
 class UnsupportedPrecision(ValueError):
     pass
+
+
+def prepare_model_for_fx(model):
+    """Use traceable VGG pooling for inference-only calibration and conversion."""
+    if isinstance(model, VGG):
+        # The training pool's 1x1 fast path avoids nondeterministic CUDA
+        # backward. FX needs a leaf module and the inference result is identical.
+        model.avgpool = torch.nn.AdaptiveAvgPool2d(model.avgpool.output_size)
+    return model
 
 
 def preserve_shufflenet_pool_rank(graph_model):
@@ -55,7 +65,8 @@ def prepare_precision(model, precision, device, calibration=None):
         previous = torch.backends.quantized.engine
         try:
             torch.backends.quantized.engine = engine
-            prepared = prepare_fx(model.float(), get_default_qconfig_mapping(engine), (calibration[0],))
+            prepared = prepare_fx(prepare_model_for_fx(model.float()),
+                                  get_default_qconfig_mapping(engine), (calibration[0],))
             with torch.inference_mode():
                 for images in calibration:
                     prepared(images)
