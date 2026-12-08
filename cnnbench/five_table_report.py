@@ -98,7 +98,8 @@ def collect(base, runs, output, resnet=None, compression_root=None):
                 continue
             parent_digest = digest(folder / "checksums.json")
             parent_config = json.loads((folder / "config.json").read_text())
-            for index, ratio, precision in ((2, 30, "fp32"), (3, 30, "int8"), (4, 50, "int8")):
+            for index, ratio, precision in ((2, 30, "fp32"), (3, 30, "int8"), (4, 50, "int8"),
+                                            (5, 35, "mixed_int8")):
                 slug = f"{key}-{ratio}-{precision}"
                 variant = compression_root / slug
                 if not (variant / "checksums.json").exists():
@@ -110,7 +111,9 @@ def collect(base, runs, output, resnet=None, compression_root=None):
                         or observed["dataset"] != parent_config["dataset"]
                         or observed["split_sha256"] != parent_config["split_sha256"]
                         or (config["method"], config["fraction"], config["precision"], config["finetune_epochs"])
-                        != ("structured", ratio / 100, precision, 0)):
+                        != ("sensitivity_guided" if index == 5 else "structured", ratio / 100, precision, 0)
+                        or (index == 5 and (not observed["quantized_conv_count"]
+                                            or not observed["floating_conv_count"]))):
                     raise ValueError(f"Unexpected protocol for {slug}")
                 evidence = f"{slug}-result.json"
                 matrix[(dataset, architecture, index)] = observed, evidence
@@ -179,7 +182,7 @@ def render(rows, output):
     draw_table(pdf,36,480,[["Dataset","Architecture","Table","Official test","Weights (MiB)","Power"]] +
                [[r["dataset"],r["architecture"],f"T{r['table']}",accuracy(r),
                  f"{r['serialized_weights_bytes']/2**20:.2f}","Unavailable"] for r in available],
-               [106,118,67,100,100,110],row_height=22)
+               [106,118,67,100,100,110],row_height=17)
     notes = [
         "Evidence comes from the repository's independently recorded, checksum-verified runs.",
         "The source PDF supplies table names and layout. Historical figures require original run evidence.",
@@ -190,7 +193,7 @@ def render(rows, output):
         "Earlier 20% pruning with distillation is outside the 30%/50% protocols in these tables.",
     ]
     for i,line in enumerate(notes):
-        text(pdf,36,min(280, 480-21-len(available)*22-18)-i*18,line,9,color=GRAY)
+        text(pdf,36,min(280, 480-21-len(available)*17-18)-i*18,line,9,color=GRAY)
     for page,dataset in enumerate(DATASETS,2):
         text(pdf,36,28,f"CNN Optimization Benchmark  |  {page-1:02d} / 09",8,color=GRAY)
         pdf.showPage()
