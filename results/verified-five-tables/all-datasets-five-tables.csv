@@ -180,31 +180,31 @@ STL-10,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 STL-10,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.215375,8000,34599,,Measured,stl10-simple_cnn-35-mixed_int8-result.json
 STL-10,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 EuroSAT,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.7979629629629629,5400,9190859,,Measured,eurosat-mobilenet_v2-result.json
-EuroSAT,1,ResNet-18,Dense baseline,0,FP32,,,,,,,Pending,
+EuroSAT,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.8375925925925926,5400,44805259,,Measured,eurosat-resnet18-result.json
 EuroSAT,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.7398148148148148,5400,5223835,,Measured,eurosat-shufflenet_v2_x1_0-result.json
 EuroSAT,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
 EuroSAT,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.7642592592592593,5400,86835,,Measured,eurosat-simple_cnn-result.json
 EuroSAT,1,EfficientNet-B0,Dense baseline,0,FP32,,,,,,,Pending,
 EuroSAT,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.23296296296296296,5400,6980107,,Measured,eurosat-mobilenet_v2-30-fp32-result.json
-EuroSAT,2,ResNet-18,Structured channel pruning,30,FP32,,,,,,,Pending,
+EuroSAT,2,ResNet-18,Structured channel pruning,30,FP32,scratch parent,0.3,0.5525925925925926,5400,31586891,,Measured,eurosat-resnet18-30-fp32-result.json
 EuroSAT,2,ShuffleNetV2,Structured channel pruning,30,FP32,scratch parent,0.3007662835249042,0.21296296296296297,5400,4373659,,Measured,eurosat-shufflenet_v2_x1_0-30-fp32-result.json
 EuroSAT,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
 EuroSAT,2,SimpleCNN,Structured channel pruning,30,FP32,scratch parent,0.3020833333333333,0.28574074074074074,5400,46387,,Measured,eurosat-simple_cnn-30-fp32-result.json
 EuroSAT,2,EfficientNet-B0,Structured channel pruning,30,FP32,,,,,,,Pending,
 EuroSAT,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.22703703703703704,5400,2026647,,Measured,eurosat-mobilenet_v2-30-int8-result.json
-EuroSAT,3,ResNet-18,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+EuroSAT,3,ResNet-18,Structured pruning + quantization,30,Static INT8,scratch parent,0.3,0.5488888888888889,5400,7997599,,Measured,eurosat-resnet18-30-int8-result.json
 EuroSAT,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.3007662835249042,0.21092592592592593,5400,1291431,,Measured,eurosat-shufflenet_v2_x1_0-30-int8-result.json
 EuroSAT,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 EuroSAT,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,scratch parent,0.3020833333333333,0.3011111111111111,5400,18401,,Measured,eurosat-simple_cnn-30-int8-result.json
 EuroSAT,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 EuroSAT,4,MobileNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.09240740740740741,5400,1617495,,Measured,eurosat-mobilenet_v2-50-int8-result.json
-EuroSAT,4,ResNet-18,High compression + quantization,50,Static INT8,,,,,,,Pending,
+EuroSAT,4,ResNet-18,High compression + quantization,50,Static INT8,scratch parent,0.5,0.2838888888888889,5400,5799583,,Measured,eurosat-resnet18-50-int8-result.json
 EuroSAT,4,ShuffleNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.12333333333333334,5400,1136935,,Measured,eurosat-shufflenet_v2_x1_0-50-int8-result.json
 EuroSAT,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
 EuroSAT,4,SimpleCNN,High compression + quantization,50,Static INT8,scratch parent,0.5,0.20425925925925925,5400,13473,,Measured,eurosat-simple_cnn-50-int8-result.json
 EuroSAT,4,EfficientNet-B0,High compression + quantization,50,Static INT8,,,,,,,Pending,
 EuroSAT,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499436936936937,0.6683333333333333,5400,1879091,,Measured,eurosat-mobilenet_v2-35-mixed_int8-result.json
-EuroSAT,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+EuroSAT,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35,0.787962962962963,5400,6939267,,Measured,eurosat-resnet18-35-mixed_int8-result.json
 EuroSAT,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35009578544061304,0.4027777777777778,5400,1266731,,Measured,eurosat-shufflenet_v2_x1_0-35-mixed_int8-result.json
 EuroSAT,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 EuroSAT,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.41203703703703703,5400,19117,,Measured,eurosat-simple_cnn-35-mixed_int8-result.json
