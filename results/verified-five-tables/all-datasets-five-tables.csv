@@ -6,25 +6,25 @@ CIFAR-10,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
 CIFAR-10,1,SimpleCNN,Dense baseline,0,FP32,,,,,,,Pending,
 CIFAR-10,1,EfficientNet-B0,Dense baseline,0,FP32,,,,,,,Pending,
 CIFAR-10,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.2385,10000,6980107,,Measured,structured30-fp32.json
-CIFAR-10,2,ResNet-18,Structured channel pruning,30,FP32,,,,,,,Pending,
+CIFAR-10,2,ResNet-18,Structured channel pruning,30,FP32,scratch parent,0.3,0.6042,10000,31586891,,Measured,cifar10-resnet18-30-fp32-result.json
 CIFAR-10,2,ShuffleNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
 CIFAR-10,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
 CIFAR-10,2,SimpleCNN,Structured channel pruning,30,FP32,,,,,,,Pending,
 CIFAR-10,2,EfficientNet-B0,Structured channel pruning,30,FP32,,,,,,,Pending,
 CIFAR-10,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.2381,10000,2026647,,Measured,structured30-int8.json
-CIFAR-10,3,ResNet-18,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+CIFAR-10,3,ResNet-18,Structured pruning + quantization,30,Static INT8,scratch parent,0.3,0.605,10000,7997599,,Measured,cifar10-resnet18-30-int8-result.json
 CIFAR-10,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 CIFAR-10,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 CIFAR-10,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 CIFAR-10,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 CIFAR-10,4,MobileNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1137,10000,1617495,,Measured,structured50-int8.json
-CIFAR-10,4,ResNet-18,High compression + quantization,50,Static INT8,,,,,,,Pending,
+CIFAR-10,4,ResNet-18,High compression + quantization,50,Static INT8,scratch parent,0.5,0.4155,10000,5799583,,Measured,cifar10-resnet18-50-int8-result.json
 CIFAR-10,4,ShuffleNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
 CIFAR-10,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
 CIFAR-10,4,SimpleCNN,High compression + quantization,50,Static INT8,,,,,,,Pending,
 CIFAR-10,4,EfficientNet-B0,High compression + quantization,50,Static INT8,,,,,,,Pending,
 CIFAR-10,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499436936936937,0.6471,10000,1901427,,Measured,guided35-mixed-result.json
-CIFAR-10,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+CIFAR-10,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35,0.7307,10000,7401543,,Measured,cifar10-resnet18-35-mixed_int8-result.json
 CIFAR-10,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 CIFAR-10,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 CIFAR-10,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
@@ -39,25 +39,25 @@ MNIST,2,MobileNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
 MNIST,2,ResNet-18,Structured channel pruning,30,FP32,,,,,,,Pending,
 MNIST,2,ShuffleNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
 MNIST,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
-MNIST,2,SimpleCNN,Structured channel pruning,30,FP32,,,,,,,Pending,
+MNIST,2,SimpleCNN,Structured channel pruning,30,FP32,scratch parent,0.3020833333333333,0.2498,10000,46387,,Measured,mnist-simplecnn-30-fp32-result.json
 MNIST,2,EfficientNet-B0,Structured channel pruning,30,FP32,,,,,,,Pending,
 MNIST,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 MNIST,3,ResNet-18,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 MNIST,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 MNIST,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
-MNIST,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+MNIST,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,scratch parent,0.3020833333333333,0.2377,10000,18401,,Measured,mnist-simplecnn-30-int8-result.json
 MNIST,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 MNIST,4,MobileNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
 MNIST,4,ResNet-18,High compression + quantization,50,Static INT8,,,,,,,Pending,
 MNIST,4,ShuffleNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
 MNIST,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
-MNIST,4,SimpleCNN,High compression + quantization,50,Static INT8,,,,,,,Pending,
+MNIST,4,SimpleCNN,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1093,10000,13473,,Measured,mnist-simplecnn-50-int8-result.json
 MNIST,4,EfficientNet-B0,High compression + quantization,50,Static INT8,,,,,,,Pending,
 MNIST,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 MNIST,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 MNIST,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 MNIST,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
-MNIST,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+MNIST,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.3936,10000,19117,,Measured,mnist-simplecnn-35-mixed_int8-result.json
 MNIST,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 Fashion-MNIST,1,MobileNetV2,Dense baseline,0,FP32,,,,,,,Pending,
 Fashion-MNIST,1,ResNet-18,Dense baseline,0,FP32,,,,,,,Pending,

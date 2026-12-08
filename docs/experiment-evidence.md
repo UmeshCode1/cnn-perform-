@@ -77,7 +77,7 @@ Table 5 used validation-derived sensitivity ranks to allocate a 35% expansion-ch
 
     python -m cnnbench.guided_mixed runs/kaggle-pilot-913ac4f/baseline results/mobilenetv2-layerwise data runs/pdf-table-guided35-mixed --revision <commit>
 
-The [Excel workbook](../results/verified-five-tables/verified-results-with-mnist.xlsx) includes the eight dataset sheets and measured accuracy and model-size charts.
+The [Excel workbook](../results/verified-five-tables/verified-results-15-measured.xlsx) includes the eight dataset sheets and measured accuracy and model-size charts.
 
 ## Independent MNIST baseline
 
