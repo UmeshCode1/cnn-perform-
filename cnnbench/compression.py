@@ -107,23 +107,33 @@ def apply_channel_plan(model, fractions):
     return variant, {"achieved_fraction": achieved, "blocks": per_block}
 
 
+def registered_channel_groups(model, architecture):
+    if architecture == "simple_cnn":
+        return {"0": (model[0], model[1], model[4]), "4": (model[4], model[5], model[9])}
+    if architecture == "resnet18":
+        from torchvision.models.resnet import BasicBlock
+        return {name: (m.conv1, m.bn1, m.conv2) for name, m in model.named_modules()
+                if isinstance(m, BasicBlock)}
+    raise ValueError(f"No registered channel groups for {architecture}")
+
+
 def prune_registered_channels(model, architecture, fraction):
     """Narrow internal channels while preserving registered residual interfaces."""
     if architecture == "mobilenet_v2":
         return prune_mobilenet(model, "structured", fraction)
-    if architecture not in {"simple_cnn", "resnet18"} or not valid_fraction(fraction):
-        raise ValueError("No validated channel adapter or invalid pruning fraction")
     variant = deepcopy(model)
-    if architecture == "simple_cnn":
-        groups = [(variant[0], variant[1], variant[4]),
-                  (variant[4], variant[5], variant[9])]
-    else:
-        from torchvision.models.resnet import BasicBlock
-        groups = [(m.conv1, m.bn1, m.conv2) for m in variant.modules() if isinstance(m, BasicBlock)]
+    groups = registered_channel_groups(variant, architecture)
+    adaptive = isinstance(fraction, Mapping)
+    if adaptive:
+        if set(fraction) - groups.keys() or not all(valid_fraction(value) for value in fraction.values()):
+            raise ValueError("Invalid channel pruning assignment")
+    elif not valid_fraction(fraction):
+        raise ValueError("Invalid pruning fraction")
     original, removed = 0, 0
-    for producer, norm, consumer in groups:
+    for name, (producer, norm, consumer) in groups.items():
         width = producer.out_channels
-        count = min(round(width * fraction), width - 1)
+        target = fraction.get(name, 0) if adaptive else fraction
+        count = min(round(width * target), width - 1)
         score = producer.weight.detach().abs().flatten(1).sum(dim=1)
         keep = score.argsort(descending=True, stable=True)[:width-count].sort().values
         narrow_conv(producer, keep, axis=0)
