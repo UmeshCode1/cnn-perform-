@@ -1,16 +1,35 @@
 """Run missing scratch baselines sequentially with resumable artifacts."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 
-from .baseline import write_json
-from .kaggle_runner import verify
 from .manifest import ARCHITECTURES, DATASETS
 
 COMPLETED = {("cifar10", "mobilenet_v2"), ("cifar10", "resnet18"), ("mnist", "simple_cnn")}
+
+
+def write_json(path, data):
+    staged = path.with_suffix(".tmp")
+    staged.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    staged.replace(path)
+
+
+def verify(folder):
+    expected = json.loads((folder / "checksums.json").read_text())
+    names = {"config.json", "splits.json", "checkpoint.pt", "weights.pt", "result.json", "metrics.csv"}
+    if not names.issubset(expected):
+        raise ValueError("Baseline artifact manifest is incomplete")
+    for name, digest in expected.items():
+        with (folder / name).open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                raise ValueError(f"Checksum mismatch in {folder / name}")
+    result = json.loads((folder / "result.json").read_text())
+    if result["status"] != "completed" or len(result["history"]) != 20:
+        raise ValueError("Baseline training budget is incomplete")
 
 
 def main():

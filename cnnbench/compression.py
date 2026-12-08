@@ -105,3 +105,37 @@ def apply_channel_plan(model, fractions):
     variant = deepcopy(model)
     achieved, per_block = structured(variant, fractions)
     return variant, {"achieved_fraction": achieved, "blocks": per_block}
+
+
+def prune_registered_channels(model, architecture, fraction):
+    """Narrow internal channels while preserving registered residual interfaces."""
+    if architecture == "mobilenet_v2":
+        return prune_mobilenet(model, "structured", fraction)
+    if architecture not in {"simple_cnn", "resnet18"} or not valid_fraction(fraction):
+        raise ValueError("No validated channel adapter or invalid pruning fraction")
+    variant = deepcopy(model)
+    if architecture == "simple_cnn":
+        groups = [(variant[0], variant[1], variant[4]),
+                  (variant[4], variant[5], variant[9])]
+    else:
+        from torchvision.models.resnet import BasicBlock
+        groups = [(m.conv1, m.bn1, m.conv2) for m in variant.modules() if isinstance(m, BasicBlock)]
+    original, removed = 0, 0
+    for producer, norm, consumer in groups:
+        width = producer.out_channels
+        count = min(round(width * fraction), width - 1)
+        score = producer.weight.detach().abs().flatten(1).sum(dim=1)
+        keep = score.argsort(descending=True, stable=True)[:width-count].sort().values
+        narrow_conv(producer, keep, axis=0)
+        narrow_batch_norm(norm, keep)
+        if isinstance(consumer, nn.Linear):
+            consumer.in_features = len(keep)
+            consumer.weight = nn.Parameter(consumer.weight.detach().index_select(1, keep).clone(),
+                                           requires_grad=consumer.weight.requires_grad)
+        else:
+            narrow_conv(consumer, keep, axis=1)
+        original += width
+        removed += count
+    if not original:
+        raise ValueError("No eligible channels in the registered architecture")
+    return variant, [], removed / original
