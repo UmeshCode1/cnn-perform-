@@ -35,26 +35,26 @@ MNIST,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.9879,10000,5228571
 MNIST,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
 MNIST,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.8831,10000,86835,,Measured,mnist-simplecnn-result.json
 MNIST,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.9689000000000001,10000,16379311,,Measured,mnist-efficientnet_b0-result.json
-MNIST,2,MobileNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
-MNIST,2,ResNet-18,Structured channel pruning,30,FP32,,,,,,,Pending,
+MNIST,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.4507,10000,6980107,,Measured,mnist-mobilenet_v2-30-fp32-result.json
+MNIST,2,ResNet-18,Structured channel pruning,30,FP32,scratch parent,0.3,0.9846,10000,31586891,,Measured,mnist-resnet18-30-fp32-result.json
 MNIST,2,ShuffleNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
 MNIST,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
 MNIST,2,SimpleCNN,Structured channel pruning,30,FP32,scratch parent,0.3020833333333333,0.2498,10000,46387,,Measured,mnist-simplecnn-30-fp32-result.json
 MNIST,2,EfficientNet-B0,Structured channel pruning,30,FP32,,,,,,,Pending,
-MNIST,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
-MNIST,3,ResNet-18,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+MNIST,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.4454,10000,2026647,,Measured,mnist-mobilenet_v2-30-int8-result.json
+MNIST,3,ResNet-18,Structured pruning + quantization,30,Static INT8,scratch parent,0.3,0.9844,10000,7997599,,Measured,mnist-resnet18-30-int8-result.json
 MNIST,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 MNIST,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 MNIST,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,scratch parent,0.3020833333333333,0.2377,10000,18401,,Measured,mnist-simplecnn-30-int8-result.json
 MNIST,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
-MNIST,4,MobileNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
-MNIST,4,ResNet-18,High compression + quantization,50,Static INT8,,,,,,,Pending,
+MNIST,4,MobileNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1052,10000,1617495,,Measured,mnist-mobilenet_v2-50-int8-result.json
+MNIST,4,ResNet-18,High compression + quantization,50,Static INT8,scratch parent,0.5,0.9641,10000,5799583,,Measured,mnist-resnet18-50-int8-result.json
 MNIST,4,ShuffleNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
 MNIST,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
 MNIST,4,SimpleCNN,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1093,10000,13473,,Measured,mnist-simplecnn-50-int8-result.json
 MNIST,4,EfficientNet-B0,High compression + quantization,50,Static INT8,,,,,,,Pending,
-MNIST,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
-MNIST,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+MNIST,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499436936936937,0.9438,10000,1890939,,Measured,mnist-mobilenet_v2-35-mixed_int8-result.json
+MNIST,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35,0.9767,10000,18810887,,Measured,mnist-resnet18-35-mixed_int8-result.json
 MNIST,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 MNIST,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 MNIST,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.3936,10000,19117,,Measured,mnist-simplecnn-35-mixed_int8-result.json

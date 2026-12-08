@@ -1,0 +1,4 @@
+configuration,validation_accuracy,expansion_channels_removed,parameters
+Dense FP32,0.989164860810135,0,2236682
+Fixed 20% FP32,0.7991331888648108,1420,1875406
+Sensitivity-guided FP32,0.9789964994165694,1420,1792558
