@@ -129,7 +129,8 @@ def run(args):
         raise FileExistsError("Use an empty output directory for a new run")
     splits, indices = load_splits(args.dataset, args.data, args.image_size, download=args.download)
     recipe = getattr(args, "recipe", "scratch")
-    config = {k: v for k, v in vars(args).items() if k not in {"data", "output", "download", "recipe"}}
+    config = {k: v for k, v in vars(args).items()
+              if k not in {"data", "output", "download", "recipe", "session_epochs"}}
     config.update(split_sha256=split_digest(indices), python=platform.python_version(),
                   platform=platform.platform(), torch=str(torch.__version__),
                   torchvision=torchvision.__version__, cuda=torch.version.cuda,
@@ -167,7 +168,9 @@ def run(args):
     write_json(output / "splits.json", indices)
     train, validation, test = splits
     val_loader = DataLoader(validation, batch_size=args.batch_size)
-    for epoch in range(len(history), args.epochs):
+    session_epochs = getattr(args, "session_epochs", None)
+    end_epoch = min(len(history) + session_epochs, args.epochs) if session_epochs else args.epochs
+    for epoch in range(len(history), end_epoch):
         sampler_rng = torch.Generator().manual_seed(args.seed + epoch)
         loader = DataLoader(train, batch_size=args.batch_size, shuffle=True,
                             generator=sampler_rng, drop_last=len(train) % args.batch_size == 1)
@@ -187,6 +190,9 @@ def run(args):
                    temp)
         temp.replace(checkpoint)
         print(json.dumps(history[-1]), flush=True)
+    if end_epoch < args.epochs:
+        print(f"Checkpoint saved after {end_epoch}/{args.epochs} epochs.", flush=True)
+        return
     if best is not None:
         model.load_state_dict(best["model"])
     test_loader = DataLoader(test, batch_size=args.batch_size)
@@ -217,6 +223,7 @@ def main():
     parser.add_argument("--data", default="data")
     parser.add_argument("--output", required=True)
     parser.add_argument("--epochs", type=int, required=True)
+    parser.add_argument("--session-epochs", type=int, help="Checkpoint after this many additional epochs")
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--image-size", type=int, required=True)
     parser.add_argument("--batch-size", type=int, required=True)
@@ -224,7 +231,10 @@ def main():
     parser.add_argument("--revision", required=True)
     parser.add_argument("--recipe", choices=("scratch", "imagenet-transfer"), default="scratch")
     parser.add_argument("--download", action="store_true")
-    run(parser.parse_args())
+    args = parser.parse_args()
+    if args.session_epochs is not None and args.session_epochs < 1:
+        parser.error("--session-epochs must be positive")
+    run(args)
 
 
 if __name__ == "__main__":
