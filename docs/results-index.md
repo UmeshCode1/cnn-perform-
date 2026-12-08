@@ -2,12 +2,12 @@
 
 Verified snapshot for 8 December 2026. Results keep their original dataset, training track, precision, and device labels.
 
-The master tables cover 48 dense baseline cells and 192 compression cells. 14 dense baselines and 56 compression variants have measurements. The 480-combination optimizer benchmark is a separate experiment manifest.
+The master tables cover 48 dense baseline cells and 192 compression cells. 17 dense baselines and 68 compression variants have measurements. The 480-combination optimizer benchmark is a separate experiment manifest.
 
 | Evidence | What is included |
 |---|---|
-| [Master CSV](../results/verified-five-tables/all-datasets-five-tables.csv) | 240 scratch-track protocol rows across eight datasets. 70 measured and 170 pending. |
-| [Master Excel workbook](../results/verified-five-tables/verified-results-70-measured.xlsx), [PDF](../results/verified-five-tables/verified-five-tables.pdf), [executed notebook](../notebooks/verified-five-tables.ipynb) | The same coverage with dataset tables and the workbook's accuracy and size charts. |
+| [Master CSV](../results/verified-five-tables/all-datasets-five-tables.csv) | 240 scratch-track protocol rows across eight datasets. 85 measured and 155 pending. |
+| [Master Excel workbook](../results/verified-five-tables/verified-results-85-measured.xlsx), [PDF](../results/verified-five-tables/verified-five-tables.pdf), [executed notebook](../notebooks/verified-five-tables.ipynb) | The same coverage with dataset tables and the workbook's accuracy and size charts. |
 | [Figure plates PDF](../results/verified-five-table-figures/figures.pdf) | Four pages covering protocol coverage, held-out accuracy and weight size, validation learning curves, and MNIST MobileNetV2 pruning sensitivity. |
 | [ResNet-18 CIFAR-10](../results/resnet18-cifar10-kaggle-baseline) | Completed 20-epoch scratch run, 74.17% official test accuracy, raw metrics, learning curves, GPU telemetry, split indices and logs. |
 | [MobileNetV2 transfer learning](../results/mobilenetv2-cifar10-transfer) | 94.77% official test accuracy, 30 epochs, learning curves, configuration, exact splits and logs. |
@@ -16,13 +16,13 @@ The master tables cover 48 dense baseline cells and 192 compression cells. 14 de
 | [Optimizer screening](../results/mobilenetv2-ten-optimizer-screening) | 18 measured candidates, 50 seeded searches, 33,000 recorded lookups, convergence and Pareto graphs. |
 | [MNIST baseline](../results/simplecnn-mnist-cpu-baseline) | 88.31% official test accuracy, training curves, raw data and the held-out confusion matrix. |
 
-14 of 48 dense baseline rows have evidence in the original scratch protocol. Table 2 has 14 measured rows; Table 3 has 14 measured rows; Table 4 has 14 measured rows; Table 5 has 14 measured rows. The transfer and hardware studies have their own result bundles.
+17 of 48 dense baseline rows have evidence in the original scratch protocol. Table 2 has 17 measured rows; Table 3 has 17 measured rows; Table 4 has 17 measured rows; Table 5 has 17 measured rows. The transfer and hardware studies have their own result bundles.
 
 Original training checkpoints are available in the corresponding [ResNet-18 Kaggle output](https://www.kaggle.com/code/ummeshpatel/cnn-resnet18-cifar10-20ep/output), [MobileNetV2 scratch output](https://www.kaggle.com/code/ummeshpatel/cnn-cifar10-pilot-913ac4f/output), and [transfer output](https://www.kaggle.com/code/ummeshpatel/cnn-mobilenetv2-cifar10-transfer/output). The [Kaggle compression output](https://www.kaggle.com/code/ummeshpatel/cnn-transfer-compression-fp16/output) retains the T4 variants. Each published result bundle includes a checksum manifest.
 
 ## Scratch protocol queue and latest measurements
 
-Table 2-5 compression tests completed for the verified ResNet-18/CIFAR-10 and SimpleCNN/MNIST parents. The table contains 70 verified and 170 pending rows. The 35% guided mixed-INT8 ResNet-18 run achieved 73.07% test accuracy with 7.06 MiB of serialized weights. The 35% SimpleCNN run achieved 39.36%. Both evaluated the full official test split.
+Table 2-5 compression tests completed for the verified ResNet-18/CIFAR-10 and SimpleCNN/MNIST parents. The table contains 85 verified and 155 pending rows. The 35% guided mixed-INT8 ResNet-18 run achieved 73.07% test accuracy with 7.06 MiB of serialized weights. The 35% SimpleCNN run achieved 39.36%. Both evaluated the full official test split.
 
 The local baseline sweep encountered Windows paging errors. The dataset packages now use Kaggle's free GPU workers. Kaggle permits two concurrent batch sessions on this account. The dispatcher submits the queued dataset packages as slots become available. Completed baselines require independent verification and provide the parents for remaining compression runs. Other architecture-specific adapters still require validation before their compression rows can be executed.
 
@@ -141,3 +141,25 @@ The Kaggle CPU campaign evaluated all five protocols on the same deterministic s
 | BloodMNIST | T5 Sensitivity-guided mixed precision | 13.56% | 3,421 |
 
 Both campaigns ran on Kaggle CPU. Compressed variants used zero fine-tuning epochs. [BloodMNIST Kaggle run](https://www.kaggle.com/code/ummeshpatel/cnn-bloodmnist-simplecnn-cpu) · [SVHN Kaggle run](https://www.kaggle.com/code/ummeshpatel/cnn-svhn-simplecnn-cpu)
+
+## EuroSAT and BloodMNIST follow-up
+
+| Dataset | Architecture | Protocol | Test accuracy | Test examples |
+|---|---|---|---:|---:|
+| EuroSAT | MobileNetV2 | T1 Dense baseline | 79.80% | 5,400 |
+| EuroSAT | ShuffleNetV2 | T1 Dense baseline | 73.98% | 5,400 |
+| EuroSAT | MobileNetV2 | T2 Structured channel pruning | 23.30% | 5,400 |
+| EuroSAT | ShuffleNetV2 | T2 Structured channel pruning | 21.30% | 5,400 |
+| EuroSAT | MobileNetV2 | T3 Structured pruning + quantization | 22.70% | 5,400 |
+| EuroSAT | ShuffleNetV2 | T3 Structured pruning + quantization | 21.09% | 5,400 |
+| EuroSAT | MobileNetV2 | T4 High compression + quantization | 9.24% | 5,400 |
+| EuroSAT | ShuffleNetV2 | T4 High compression + quantization | 12.33% | 5,400 |
+| EuroSAT | MobileNetV2 | T5 Sensitivity-guided mixed precision | 66.83% | 5,400 |
+| EuroSAT | ShuffleNetV2 | T5 Sensitivity-guided mixed precision | 40.28% | 5,400 |
+| BloodMNIST | MobileNetV2 | T1 Dense baseline | 86.09% | 3,421 |
+| BloodMNIST | MobileNetV2 | T2 Structured channel pruning | 34.58% | 3,421 |
+| BloodMNIST | MobileNetV2 | T3 Structured pruning + quantization | 33.97% | 3,421 |
+| BloodMNIST | MobileNetV2 | T4 High compression + quantization | 18.24% | 3,421 |
+| BloodMNIST | MobileNetV2 | T5 Sensitivity-guided mixed precision | 24.99% | 3,421 |
+
+EuroSAT MobileNetV2 trained on the local RTX 4050. The other two baselines ran on Kaggle CPU. Compressed variants ran on CPU without fine-tuning. [Per-run records](../results/verified-five-tables)
