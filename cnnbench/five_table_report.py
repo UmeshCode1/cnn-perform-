@@ -36,6 +36,15 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def bundle_files_present(folder):
+    """Detect interrupted or in-progress downloads before checking their digests."""
+    manifest = folder / "checksums.json"
+    if not manifest.is_file() or any(folder.glob("*.kaggle-partial")):
+        return False
+    expected = json.loads(manifest.read_text(encoding="utf-8"))
+    return all((folder / name).is_file() for name in expected)
+
+
 def verified(folder, test_examples=10_000, required_files=("result.json",)):
     expected = json.loads((folder / "checksums.json").read_text(encoding="utf-8"))
     if (not set(required_files).issubset(expected)
@@ -147,9 +156,7 @@ def collect(base, runs, output, resnet=None, compression_roots=(), extra_baselin
         for index, ratio, precision in ((2, 30, "fp32"), (3, 30, "int8"), (4, 50, "int8"),
                                         (5, 35, "mixed_int8")):
             slug = f"{key}-{ratio}-{precision}"
-            candidates = [root / slug for root in compression_roots
-                          if (root / slug / "checksums.json").is_file()
-                          and not any((root / slug).glob("*.kaggle-partial"))]
+            candidates = [root / slug for root in compression_roots if bundle_files_present(root / slug)]
             if not candidates:
                 continue
             if len(candidates) != 1:
@@ -231,7 +238,7 @@ def collected_baselines(root):
     candidates.extend(sorted(root.glob("cnn-*/cnn-scratch/artifacts/baselines/*/baseline/checksums.json")))
     for manifest in candidates:
         folder = manifest.parent
-        if any(folder.glob("*.kaggle-partial")):
+        if not bundle_files_present(folder):
             continue
         config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
         if (config["dataset"], config["model"]) not in excluded:
