@@ -1,0 +1,18 @@
+{
+  "model": "efficientnet_b0",
+  "dataset": "cifar10",
+  "device": "cuda",
+  "epochs": 20,
+  "seed": 3407,
+  "image_size": 32,
+  "batch_size": 128,
+  "lr": 0.001,
+  "revision": "8e02955f3043ec2afee36827022ae384a08e7d68",
+  "split_sha256": "75dd7594f28e9f182912f05c6896086ccc4480b235d55cfc8fed507cf5453ca0",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4"
+}

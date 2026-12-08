@@ -3,8 +3,8 @@ CIFAR-10,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.6989000000000001
 CIFAR-10,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.7417,10000,44805259,,Measured,cifar10-resnet18-result.json
 CIFAR-10,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.6346,10000,5228571,,Measured,cifar10-shufflenet_v2_x1_0-result.json
 CIFAR-10,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
-CIFAR-10,1,SimpleCNN,Dense baseline,0,FP32,,,,,,,Pending,
-CIFAR-10,1,EfficientNet-B0,Dense baseline,0,FP32,,,,,,,Pending,
+CIFAR-10,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.6027,10000,87027,,Measured,cifar10-simple_cnn-result.json
+CIFAR-10,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.4213,10000,16379311,,Measured,cifar10-efficientnet_b0-result.json
 CIFAR-10,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.2385,10000,6980107,,Measured,structured30-fp32.json
 CIFAR-10,2,ResNet-18,Structured channel pruning,30,FP32,scratch parent,0.3,0.6042,10000,31586891,,Measured,cifar10-resnet18-30-fp32-result.json
 CIFAR-10,2,ShuffleNetV2,Structured channel pruning,30,FP32,scratch parent,0.3007662835249042,0.2906,10000,4373659,,Measured,cifar10-shufflenet_v2_x1_0-30-fp32-result.json
