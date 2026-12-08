@@ -12,7 +12,7 @@ from torchvision.models.shufflenetv2 import InvertedResidual as ShuffleBlock
 
 
 STRUCTURED_ARCHITECTURES = ("mobilenet_v2", "simple_cnn", "resnet18", "shufflenet_v2_x1_0",
-                            "efficientnet_b0")
+                            "efficientnet_b0", "vgg16")
 
 
 def unstructured(model, fraction):
@@ -133,6 +133,12 @@ def registered_channel_groups(model, architecture):
                 for name, block in model.named_modules()
                 if isinstance(block, MBConv) and len(block.block) == 4
                 for expand, depthwise, gate, project in (tuple(block.block),)}
+    if architecture == "vgg16":
+        # Keep the final feature width fixed for the existing classifier.
+        convolutions = [(name, layer) for name, layer in model.features.named_children()
+                        if isinstance(layer, nn.Conv2d)]
+        return {f"features.{name}": (layer, None, consumer)
+                for (name, layer), (_, consumer) in zip(convolutions, convolutions[1:])}
     raise ValueError(f"No registered channel groups for {architecture}")
 
 
@@ -156,7 +162,8 @@ def prune_registered_channels(model, architecture, fraction):
         score = producer.weight.detach().abs().flatten(1).sum(dim=1)
         keep = score.argsort(descending=True, stable=True)[:width-count].sort().values
         narrow_conv(producer, keep, axis=0)
-        narrow_batch_norm(norm, keep)
+        if norm is not None:
+            narrow_batch_norm(norm, keep)
         if depthwise_path:
             depthwise, depthwise_norm, *gates = depthwise_path
             narrow_conv(depthwise, keep, axis=0)

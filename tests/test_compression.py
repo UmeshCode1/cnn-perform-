@@ -70,3 +70,23 @@ class CompressionTests(unittest.TestCase):
         converted = prepare_precision(variant, "int8", torch.device("cpu"), [images])
         with torch.inference_mode():
             self.assertEqual(converted(images).shape, (2, 10))
+
+    def test_vgg_pruning_preserves_classifier_input(self):
+        layers = torch.nn
+        source = layers.Sequential()
+        source.add_module("features", layers.Sequential(
+            layers.Conv2d(3, 8, 3, padding=1), layers.ReLU(),
+            layers.Conv2d(8, 12, 3, padding=1), layers.ReLU(),
+            layers.Conv2d(12, 16, 3, padding=1),
+        ))
+        source.add_module("classifier", layers.Sequential(
+            layers.AdaptiveAvgPool2d(1), layers.Flatten(), layers.Linear(16, 10),
+        ))
+        variant, _, achieved = prune_registered_channels(source, "vgg16", 0.5)
+        self.assertEqual(achieved, 0.5)
+        self.assertEqual(variant.features[0].bias.numel(), 4)
+        self.assertEqual(variant.features[2].in_channels, 4)
+        self.assertEqual(variant.features[4].in_channels, 6)
+        self.assertEqual(variant.features[4].out_channels, 16)
+        with torch.inference_mode():
+            self.assertEqual(variant(torch.zeros(1, 3, 32, 32)).shape, (1, 10))
