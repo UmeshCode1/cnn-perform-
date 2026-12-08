@@ -2,12 +2,12 @@
 
 Verified snapshot for 8 December 2026. Results keep their original dataset, training track, precision, and device labels.
 
-The master tables cover 48 dense baseline cells and 192 compression cells. Eight dense baselines and 20 compression variants have measurements. The 480-combination optimizer benchmark is a separate experiment manifest.
+The master tables cover 48 dense baseline cells and 192 compression cells. 9 dense baselines and 24 compression variants have measurements. The 480-combination optimizer benchmark is a separate experiment manifest.
 
 | Evidence | What is included |
 |---|---|
-| [Master CSV](../results/verified-five-tables/all-datasets-five-tables.csv) | 240 scratch-track protocol rows across eight datasets. 28 measured and 212 pending. |
-| [Master Excel workbook](../results/verified-five-tables/verified-results-28-measured.xlsx), [PDF](../results/verified-five-tables/verified-five-tables.pdf), [executed notebook](../notebooks/verified-five-tables.ipynb) | The same coverage with dataset tables and the workbook's accuracy and size charts. |
+| [Master CSV](../results/verified-five-tables/all-datasets-five-tables.csv) | 240 scratch-track protocol rows across eight datasets. 33 measured and 207 pending. |
+| [Master Excel workbook](../results/verified-five-tables/verified-results-33-measured.xlsx), [PDF](../results/verified-five-tables/verified-five-tables.pdf), [executed notebook](../notebooks/verified-five-tables.ipynb) | The same coverage with dataset tables and the workbook's accuracy and size charts. |
 | [Figure plates PDF](../results/verified-five-table-figures/figures.pdf) | Four pages covering protocol coverage, held-out accuracy and weight size, validation learning curves, and MNIST MobileNetV2 pruning sensitivity. |
 | [ResNet-18 CIFAR-10](../results/resnet18-cifar10-kaggle-baseline) | Completed 20-epoch scratch run, 74.17% official test accuracy, raw metrics, learning curves, GPU telemetry, split indices and logs. |
 | [MobileNetV2 transfer learning](../results/mobilenetv2-cifar10-transfer) | 94.77% official test accuracy, 30 epochs, learning curves, configuration, exact splits and logs. |
@@ -16,13 +16,13 @@ The master tables cover 48 dense baseline cells and 192 compression cells. Eight
 | [Optimizer screening](../results/mobilenetv2-ten-optimizer-screening) | 18 measured candidates, 50 seeded searches, 33,000 recorded lookups, convergence and Pareto graphs. |
 | [MNIST baseline](../results/simplecnn-mnist-cpu-baseline) | 88.31% official test accuracy, training curves, raw data and the held-out confusion matrix. |
 
-Eight of 48 dense baseline rows have evidence in the original scratch protocol. Tables 2–5 each have five measured rows. The transfer and hardware studies have their own result bundles.
+9 of 48 dense baseline rows have evidence in the original scratch protocol. Tables 2–5 each have six measured rows. The transfer and hardware studies have their own result bundles.
 
 Original training checkpoints are available in the corresponding [ResNet-18 Kaggle output](https://www.kaggle.com/code/ummeshpatel/cnn-resnet18-cifar10-20ep/output), [MobileNetV2 scratch output](https://www.kaggle.com/code/ummeshpatel/cnn-cifar10-pilot-913ac4f/output), and [transfer output](https://www.kaggle.com/code/ummeshpatel/cnn-mobilenetv2-cifar10-transfer/output). The [Kaggle compression output](https://www.kaggle.com/code/ummeshpatel/cnn-transfer-compression-fp16/output) retains the T4 variants. Each published result bundle includes a checksum manifest.
 
 ## Scratch protocol queue and latest measurements
 
-Table 2-5 compression tests completed for the verified ResNet-18/CIFAR-10 and SimpleCNN/MNIST parents. The table contains 28 verified and 212 pending rows. The 35% guided mixed-INT8 ResNet-18 run achieved 73.07% test accuracy with 7.06 MiB of serialized weights. The 35% SimpleCNN run achieved 39.36%. Both evaluated the full official test split.
+Table 2-5 compression tests completed for the verified ResNet-18/CIFAR-10 and SimpleCNN/MNIST parents. The table contains 33 verified and 207 pending rows. The 35% guided mixed-INT8 ResNet-18 run achieved 73.07% test accuracy with 7.06 MiB of serialized weights. The 35% SimpleCNN run achieved 39.36%. Both evaluated the full official test split.
 
 The local baseline sweep encountered Windows paging errors. The dataset packages now use Kaggle's free GPU workers. Kaggle permits two concurrent batch sessions on this account. The dispatcher submits the queued dataset packages as slots become available. Completed baselines require independent verification and provide the parents for remaining compression runs. Other architecture-specific adapters still require validation before their compression rows can be executed.
 
@@ -53,3 +53,17 @@ ResNet-18 at 30% structured pruning and static INT8 has 7.63 MiB of serialized w
 | [MNIST layer sensitivity](../results/verified-five-table-figures/mnist-layer-sensitivity.png) | [Pruning probes CSV](../results/mnist-mobilenetv2-layer-results/layers.csv) |
 | [Optimizer convergence](../results/mobilenetv2-ten-optimizer-screening/convergence.png) and [Pareto trade-offs](../results/mobilenetv2-ten-optimizer-screening/pareto.png) | [MobileNetV2 screening runs](../results/mobilenetv2-ten-optimizer-screening) |
 | [T4 inference latency and accuracy](../results/mobilenetv2-transfer-compression-kaggle-t4/latency-accuracy.png) and [training resources](../results/mobilenetv2-cifar10-kaggle-pilot/resources.png) | [Transfer compression evidence](../results/mobilenetv2-transfer-compression-kaggle-t4) and [scratch GPU telemetry](../results/mobilenetv2-cifar10-kaggle-pilot) |
+
+## Fashion-MNIST SimpleCNN
+
+The 20-epoch scratch baseline ran on a local RTX 4050. The four compression variants ran on CPU with zero fine-tuning epochs. Every row used the full 10,000-example Fashion-MNIST test split.
+
+| Protocol | Test accuracy | Serialized weights (MiB) |
+|---|---:|---:|
+| T1 Dense baseline | 84.17% | 0.083 |
+| T2 Structured channel pruning | 13.61% | 0.044 |
+| T3 Structured pruning + quantization | 14.27% | 0.018 |
+| T4 High compression + quantization | 17.03% | 0.013 |
+| T5 Sensitivity-guided mixed precision | 12.30% | 0.018 |
+
+[Baseline checkpoint, raw metrics and GPU-only measurements](../results/simplecnn-fashion-mnist-local-cuda) · [Compressed weights and raw results](../results/simplecnn-fashion-mnist-local-cuda/compression)
