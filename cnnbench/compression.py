@@ -6,11 +6,13 @@ from math import isfinite
 import torch
 from torch import nn
 from torch.nn.utils import prune
+from torchvision.models.efficientnet import MBConv
 from torchvision.models.mobilenetv2 import InvertedResidual, MobileNetV2
 from torchvision.models.shufflenetv2 import InvertedResidual as ShuffleBlock
 
 
-STRUCTURED_ARCHITECTURES = ("mobilenet_v2", "simple_cnn", "resnet18", "shufflenet_v2_x1_0")
+STRUCTURED_ARCHITECTURES = ("mobilenet_v2", "simple_cnn", "resnet18", "shufflenet_v2_x1_0",
+                            "efficientnet_b0")
 
 
 def unstructured(model, fraction):
@@ -124,6 +126,13 @@ def registered_channel_groups(model, architecture):
         return {name: (branch[0], branch[1], branch[5], branch[3], branch[4])
                 for name, block in model.named_modules() if isinstance(block, ShuffleBlock)
                 for branch in (block.branch2,)}
+    if architecture == "efficientnet_b0":
+        # An expanded MBConv has a private width shared by depthwise
+        # convolution and the squeeze-excitation gate.
+        return {name: (expand[0], expand[1], project[0], depthwise[0], depthwise[1], gate)
+                for name, block in model.named_modules()
+                if isinstance(block, MBConv) and len(block.block) == 4
+                for expand, depthwise, gate, project in (tuple(block.block),)}
     raise ValueError(f"No registered channel groups for {architecture}")
 
 
@@ -149,9 +158,12 @@ def prune_registered_channels(model, architecture, fraction):
         narrow_conv(producer, keep, axis=0)
         narrow_batch_norm(norm, keep)
         if depthwise_path:
-            depthwise, depthwise_norm = depthwise_path
+            depthwise, depthwise_norm, *gates = depthwise_path
             narrow_conv(depthwise, keep, axis=0)
             narrow_batch_norm(depthwise_norm, keep)
+            for gate in gates:
+                narrow_conv(gate.fc1, keep, axis=1)
+                narrow_conv(gate.fc2, keep, axis=0)
         if isinstance(consumer, nn.Linear):
             consumer.in_features = len(keep)
             consumer.weight = nn.Parameter(consumer.weight.detach().index_select(1, keep).clone(),

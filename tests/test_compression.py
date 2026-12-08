@@ -43,3 +43,17 @@ class CompressionTests(unittest.TestCase):
             )
         with torch.inference_mode():
             self.assertEqual(variant(torch.zeros(2, 3, 32, 32)).shape, (2, 10))
+
+    def test_efficientnet_pruning_couples_squeeze_excitation_gate(self):
+        torch.set_num_threads(1)
+        arch = "efficientnet_b0"
+        source = model_for(arch, 10).eval()
+        variant, _, achieved = prune_registered_channels(source, arch, 0.5)
+        self.assertAlmostEqual(achieved, 0.5)
+        expand, depthwise, gate, project = variant.features[2][0].block
+        width = expand[0].out_channels
+        self.assertEqual((depthwise[0].groups, gate.fc1.in_channels, gate.fc2.out_channels,
+                          gate.fc2.bias.numel(), project[0].in_channels), (width,) * 5)
+        self.assertEqual(project[0].out_channels, source.features[2][0].block[-1][0].out_channels)
+        with torch.inference_mode():
+            self.assertEqual(variant(torch.zeros(2, 3, 32, 32)).shape, (2, 10))
