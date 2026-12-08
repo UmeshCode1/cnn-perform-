@@ -227,6 +227,7 @@ def collected_baselines(root):
     excluded = {("cifar10", "mobilenet_v2"), ("cifar10", "resnet18"), ("mnist", "simple_cnn")}
     candidates = sorted(root.glob("cnn-master-*/baselines/*/checksums.json"))
     candidates.extend(sorted(root.glob("cnn-*/baseline/checksums.json")))
+    candidates.extend(sorted(root.glob("cnn-*/cnn-scratch/artifacts/baselines/*/baseline/checksums.json")))
     for manifest in candidates:
         folder = manifest.parent
         config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
@@ -298,6 +299,7 @@ def main():
     extra = args.additional_baseline
     if args.collected_root:
         extra = [*extra, *collected_baselines(args.collected_root)]
+        args.compression_root.extend(sorted(args.collected_root.glob("cnn-*/cnn-scratch/artifacts/compression")))
     for root in args.campaign_root:
         extra.extend(manifest.parent for manifest in sorted(root.glob("baselines/*/baseline/checksums.json")))
         args.compression_root.append(root / "compression")
