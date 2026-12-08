@@ -291,11 +291,16 @@ def main():
     parser.add_argument("--compression-root", action="append", type=Path, default=[])
     parser.add_argument("--additional-baseline", action="append", type=Path, default=[])
     parser.add_argument("--collected-root", type=Path, help="Dispatcher output directory")
+    parser.add_argument("--campaign-root", action="append", type=Path, default=[],
+                        help="Local scratch campaign output directory")
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
     extra = args.additional_baseline
     if args.collected_root:
         extra = [*extra, *collected_baselines(args.collected_root)]
+    for root in args.campaign_root:
+        extra.extend(manifest.parent for manifest in sorted(root.glob("baselines/*/baseline/checksums.json")))
+        args.compression_root.append(root / "compression")
     rows=collect(args.baseline,args.runs,args.output,args.resnet,args.compression_root,extra)
     with (args.output/"all-datasets-five-tables.csv").open("w",encoding="utf-8",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=rows[0].keys())

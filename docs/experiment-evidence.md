@@ -72,6 +72,10 @@ To reproduce Tables 2-4, set OMP_NUM_THREADS and MKL_NUM_THREADS to 4 and run th
 
 PDF generation requires ReportLab. The 20% compression pilot with distillation and the validation-only sensitivity ablation remain available in their corresponding notebooks.
 
+The scratch campaign reads pending cells from the published CSV. Use `python -m cnnbench.master_scratch_campaign --help` for its inputs and `--plan` to inspect the selected protocols without launching training. The work directory retains per-run logs, checkpoints, and a status file. A pending model with a queued or running Kaggle baseline is deferred until artifacts are collected. Running the campaign again uses completed checkpoints to resume the work.
+
+To include verified local campaign artifacts in the master report, pass its work directory with `--campaign-root`. Use `--collected-root` for the Kaggle dispatcher outputs. EuroSAT uses a deterministic stratified held-out split from the registered dataset.
+
 
 Table 5 used validation-derived sensitivity ranks to allocate a 35% expansion-channel removal budget and preserve the four most sensitive expansion blocks in FP32. Other eligible convolutions used static INT8, calibrated on 2,048 training images. The converted graph contained 40 INT8 and 12 FP32 convolution modules. The frozen configuration achieved 64.71% on the official 10,000-image test set, with 1,901,427 bytes of serialized weights and 5.577 ms median batch-1 CPU latency. Results are specific to this checkpoint and execution environment.
 
