@@ -8,6 +8,7 @@ The master tables cover 48 dense baseline cells and 192 compression cells. Eight
 |---|---|
 | [Master CSV](../results/verified-five-tables/all-datasets-five-tables.csv) | 240 scratch-track protocol rows across eight datasets. 28 measured and 212 pending. |
 | [Master Excel workbook](../results/verified-five-tables/verified-results-28-measured.xlsx), [PDF](../results/verified-five-tables/verified-five-tables.pdf), [executed notebook](../notebooks/verified-five-tables.ipynb) | The same coverage with dataset tables and the workbook's accuracy and size charts. |
+| [Figure plates PDF](../results/verified-five-table-figures/figures.pdf) | Four pages covering protocol coverage, held-out accuracy and weight size, validation learning curves, and MNIST MobileNetV2 pruning sensitivity. |
 | [ResNet-18 CIFAR-10](../results/resnet18-cifar10-kaggle-baseline) | Completed 20-epoch scratch run, 74.17% official test accuracy, raw metrics, learning curves, GPU telemetry, split indices and logs. |
 | [MobileNetV2 transfer learning](../results/mobilenetv2-cifar10-transfer) | 94.77% official test accuracy, 30 epochs, learning curves, configuration, exact splits and logs. |
 | [Transfer compression on CPU and RTX 4050](../results/mobilenetv2-transfer-compression) | 41 measured variants and 4,100 raw inference calls, plus layer sensitivity and the INT4 support check. |
@@ -42,3 +43,13 @@ These CPU runs used the verified scratch checkpoints and all 10,000 official MNI
 | 35% sensitivity-guided mixed INT8 | 97.67% | 94.38% |
 
 ResNet-18 at 30% structured pruning and static INT8 has 7.63 MiB of serialized weights, down from 42.73 MiB for the dense checkpoint. [Per-run JSON and checksums](../results/verified-five-tables) · [MobileNetV2 layer sensitivity and matched validation ablation](../results/mnist-mobilenetv2-layer-results)
+
+## Figures and source data
+
+| Figure | Source |
+|---|---|
+| [Coverage heatmap](../results/verified-five-table-figures/coverage.png) and [accuracy and size](../results/verified-five-table-figures/accuracy-and-weights.png) | [Five-table CSV](../results/verified-five-tables/all-datasets-five-tables.csv) |
+| [Validation learning curves](../results/verified-five-table-figures/validation-curves.png) | [Per-epoch metrics CSVs](../results/verified-five-tables) |
+| [MNIST layer sensitivity](../results/verified-five-table-figures/mnist-layer-sensitivity.png) | [Pruning probes CSV](../results/mnist-mobilenetv2-layer-results/layers.csv) |
+| [Optimizer convergence](../results/mobilenetv2-ten-optimizer-screening/convergence.png) and [Pareto trade-offs](../results/mobilenetv2-ten-optimizer-screening/pareto.png) | [MobileNetV2 screening runs](../results/mobilenetv2-ten-optimizer-screening) |
+| [T4 inference latency and accuracy](../results/mobilenetv2-transfer-compression-kaggle-t4/latency-accuracy.png) and [training resources](../results/mobilenetv2-cifar10-kaggle-pilot/resources.png) | [Transfer compression evidence](../results/mobilenetv2-transfer-compression-kaggle-t4) and [scratch GPU telemetry](../results/mobilenetv2-cifar10-kaggle-pilot) |
