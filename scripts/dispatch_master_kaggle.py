@@ -9,7 +9,8 @@ import time
 BATCHES = {
     "cnn-cifar10-shufflenetv2-master": None,
     **{"cnn-master-" + name.replace("_", "-"): name for name in (
-        "cifar10", "mnist", "cifar100", "fashion_mnist", "svhn", "stl10", "eurosat", "bloodmnist")}
+        "cifar10", "mnist", "cifar100", "fashion_mnist", "svhn", "stl10", "eurosat", "bloodmnist")},
+    "cnn-mnist-vgg16-master-retry": "mnist-vgg16-retry",
 }
 TERMINAL = {"collected", "error", "cancelled", "canceled"}
 
@@ -62,7 +63,11 @@ def main():
                 if active >= 2:
                     break
                 try:
-                    response, _ = call("push", "-p", f"runs/master-kaggle-batches/{package}",
+                    folder = Path("runs/master-kaggle-batches") / package
+                    if not (folder / "kernel-metadata.json").is_file():
+                        print(name, f"Missing Kaggle package: {folder}", flush=True)
+                        continue
+                    response, _ = call("push", "-p", str(folder),
                                        "--accelerator", "NvidiaTeslaT4", "--timeout", "14400")
                 except (OSError, subprocess.TimeoutExpired) as error:
                     print(name, str(error), flush=True)

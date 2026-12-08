@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -20,6 +21,12 @@ TABLES = (
     ("Sensitivity-guided mixed precision", 35, "Mixed INT8"),
 )
 PILOTS = ("structured30-fp32", "structured30-int8", "structured50-int8")
+SCRATCH_DATASETS = dict(zip(
+    ("cifar10", "mnist", "fashion_mnist", "svhn", "cifar100", "stl10", "eurosat", "bloodmnist"),
+    DATASETS,
+))
+HELD_OUT_COUNTS = dict(cifar10=10000, mnist=10000, fashion_mnist=10000, svhn=26032,
+                       cifar100=10000, stl10=8000, bloodmnist=3421)
 NAVY = colors.HexColor("#183654")
 GRAY = colors.HexColor("#526579")
 
@@ -29,13 +36,18 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def verified(folder):
+def verified(folder, test_examples=10_000, required_files=("result.json",)):
     expected = json.loads((folder / "checksums.json").read_text(encoding="utf-8"))
-    if not expected or any(digest(folder / name) != value for name, value in expected.items()):
+    if (not set(required_files).issubset(expected)
+            or any(Path(name).name != name or digest(folder / name) != value
+                   for name, value in expected.items())):
         raise ValueError(f"Checksum mismatch in {folder}")
     result = json.loads((folder / "result.json").read_text(encoding="utf-8"))
-    if result["status"] != "completed" or result["test"]["examples"] != 10_000:
-        raise ValueError(f"Incomplete 10,000-example official test result in {folder}")
+    test = result["test"]
+    if (result["status"] != "completed" or test["examples"] <= 0
+            or (test_examples is not None and test["examples"] != test_examples)
+            or not math.isfinite(test["accuracy"]) or not 0 <= test["accuracy"] <= 1):
+        raise ValueError(f"Incomplete or invalid held-out test result in {folder}")
     return result
 
 
@@ -119,26 +131,33 @@ def collect(base, runs, output, resnet=None, compression_root=None, extra_baseli
                 matrix[(dataset, architecture, index)] = observed, evidence
                 for name in ("result.json", "checksums.json"):
                     (output / f"{slug}-{name}").write_bytes((variant / name).read_bytes())
-    dataset_protocols = {
-        "cifar10": ("CIFAR-10", source["split_sha256"]),
-        "mnist": ("MNIST", mnist_config["split_sha256"] if mnist_result else None),
-    }
+    split_by_dataset = {"cifar10": source["split_sha256"]}
+    if mnist_result:
+        split_by_dataset["mnist"] = mnist_config["split_sha256"]
     model_names = dict(zip(("mobilenet_v2", "resnet18", "shufflenet_v2_x1_0",
                             "vgg16", "simple_cnn", "efficientnet_b0"), MODELS))
     for folder in extra_baselines:
-        result = verified(folder)
         config = json.loads((folder / "config.json").read_text())
-        dataset, split = dataset_protocols[config["dataset"]]
+        dataset_key = config["dataset"]
+        dataset = SCRATCH_DATASETS[dataset_key]
+        result = verified(folder, HELD_OUT_COUNTS.get(dataset_key),
+                          ("config.json", "result.json", "metrics.csv", "splits.json",
+                           "weights.pt", "checkpoint.pt"))
+        indices = json.loads((folder / "splits.json").read_text())
+        split = hashlib.sha256(json.dumps(indices, sort_keys=True).encode()).hexdigest()
         key = dataset, model_names[config["model"]], 1
         if ((config["epochs"], config["seed"], config["image_size"], config["batch_size"],
              config["lr"], config.get("recipe", "scratch"), config["split_sha256"])
                 != (20, 3407, 32, 128, 0.001, "scratch", split)
+                or split_by_dataset.setdefault(dataset_key, split) != split
+                or len(indices["test"]) != result["test"]["examples"]
+                or [entry["epoch"] for entry in result["history"]] != list(range(1, 21))
                 or key in matrix or key in {
                     ("CIFAR-10", "MobileNetV2", 1), ("CIFAR-10", "ResNet-18", 1),
                     ("MNIST", "SimpleCNN", 1)}):
             raise ValueError(f"Unexpected or duplicate scratch baseline in {folder}")
         prefix = f'{config["dataset"]}-{config["model"]}'
-        for name in ("config.json", "result.json", "checksums.json", "metrics.csv"):
+        for name in ("config.json", "result.json", "checksums.json", "metrics.csv", "splits.json"):
             (output / f"{prefix}-{name}").write_bytes((folder / name).read_bytes())
         matrix[key] = result, f"{prefix}-result.json"
     rows = []
@@ -221,7 +240,7 @@ def render(rows, output):
         text(pdf,36,28,f"CNN Optimization Benchmark  |  {page-1:02d} / 09",8,color=GRAY)
         pdf.showPage()
         text(pdf,36,555,dataset,23,True)
-        text(pdf,36,534,"Official test results by architecture and intervention",10,color=GRAY)
+        text(pdf,36,534,"Held-out test results by architecture and intervention",10,color=GRAY)
         for number,(title,_,_) in enumerate(TABLES,1):
             x = 36 if number <= 2 else 406
             top = {1:505,2:355,3:505,4:355,5:205}[number]

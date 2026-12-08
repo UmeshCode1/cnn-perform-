@@ -1,6 +1,6 @@
 # CNN Optimization Benchmark
 
-Reproducible experiments for CNN training, pruning, quantization, optimizer screening, and hardware profiling. The current measured study uses MobileNetV2 and CIFAR-10. The expanded protocol documents the planned cross-dataset and cross-architecture matrix.
+Reproducible experiments for CNN training, pruning, quantization, optimizer screening, and hardware profiling. The five-table benchmark currently contains 20 measured rows from CIFAR-10 and MNIST across 240 protocol cells. The results index also links to the MobileNetV2 transfer-learning and hardware studies.
 
 [Find all datasets, graphs, notebooks, and checkpoint links](docs/results-index.md).
 
@@ -8,6 +8,7 @@ Reproducible experiments for CNN training, pruning, quantization, optimizer scre
 
 | Notebook | What it contains |
 |---|---|
+| [Five-table benchmark](notebooks/verified-five-tables.ipynb) | Executed dataset tables, scratch-baseline accuracy, and compression comparisons |
 | [Layer-wise results and ablations](notebooks/layerwise-and-ablation-results.ipynb) | Block sensitivity, fixed versus sensitivity-guided pruning, quantization-only controls, SCA comparison, and architecture coverage |
 | [Verified results overview](notebooks/verified-research-results.ipynb) | Held-out accuracy, size, energy, memory, latency, convergence, and Pareto plots |
 | [Ten-optimizer screening](results/mobilenetv2-ten-optimizer-screening/executed-results.ipynb) | Five seeds per optimizer, convergence and Pareto figures, with per-evaluation data |

@@ -2,6 +2,8 @@
 
 Verified snapshot for 8 December 2026. Results keep their original dataset, training track, precision, and device labels.
 
+The master tables cover 48 dense baseline cells and 192 compression cells. Eight dense baselines and 12 compression variants have measurements. The 480-combination optimizer benchmark is a separate experiment manifest.
+
 | Evidence | What is included |
 |---|---|
 | [Master CSV](../results/verified-five-tables/all-datasets-five-tables.csv) | 240 scratch-track protocol rows across eight datasets. 20 measured and 220 pending. |
@@ -24,3 +26,5 @@ Table 2-5 compression tests completed for the verified ResNet-18/CIFAR-10 and Si
 The local baseline sweep encountered Windows paging errors. The dataset packages now use Kaggle's free GPU workers. Kaggle permits two concurrent batch sessions on this account. The dispatcher submits the queued dataset packages as slots become available. Completed baselines require independent verification and provide the parents for remaining compression runs. Other architecture-specific adapters still require validation before their compression rows can be executed.
 
 Five additional scratch baselines were verified from Kaggle artifacts. CIFAR-10 ShuffleNetV2 achieved 63.46%. On MNIST, MobileNetV2 reached 99.06%, ResNet-18 99.09%, ShuffleNetV2 98.79%, and EfficientNet-B0 96.89%. Each covers 10,000 official test examples. The VGG-16 MNIST run stopped during CUDA backpropagation and has no measured result.
+
+The VGG-16 retry uses the same 20-epoch scratch protocol and the deterministic pooling fix. The training notebook supports a Colab GPU runtime and writes raw artifacts and plots after execution. [GitHub training notebook](../notebooks/vgg16-mnist-training.ipynb) · [Open in Colab](https://colab.research.google.com/github/UmeshCode1/cnn-perform-/blob/main/notebooks/vgg16-mnist-training.ipynb)
