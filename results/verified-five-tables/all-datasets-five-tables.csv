@@ -125,30 +125,30 @@ CIFAR-100,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.3357,10000,559
 CIFAR-100,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
 CIFAR-100,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.2874,10000,110451,,Measured,cifar100-simple_cnn-result.json
 CIFAR-100,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.3395,10000,16840495,,Measured,cifar100-efficientnet_b0-result.json
-CIFAR-100,2,MobileNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
-CIFAR-100,2,ResNet-18,Structured channel pruning,30,FP32,,,,,,,Pending,
-CIFAR-100,2,ShuffleNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
+CIFAR-100,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.0106,10000,7441291,,Measured,cifar100-mobilenet_v2-30-fp32-result.json
+CIFAR-100,2,ResNet-18,Structured channel pruning,30,FP32,scratch parent,0.3,0.2106,10000,31771595,,Measured,cifar100-resnet18-30-fp32-result.json
+CIFAR-100,2,ShuffleNetV2,Structured channel pruning,30,FP32,scratch parent,0.3007662835249042,0.0315,10000,4742683,,Measured,cifar100-shufflenet_v2_x1_0-30-fp32-result.json
 CIFAR-100,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
-CIFAR-100,2,SimpleCNN,Structured channel pruning,30,FP32,,,,,,,Pending,
-CIFAR-100,2,EfficientNet-B0,Structured channel pruning,30,FP32,,,,,,,Pending,
-CIFAR-100,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
-CIFAR-100,3,ResNet-18,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
-CIFAR-100,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+CIFAR-100,2,SimpleCNN,Structured channel pruning,30,FP32,scratch parent,0.3020833333333333,0.0352,10000,62963,,Measured,cifar100-simple_cnn-30-fp32-result.json
+CIFAR-100,2,EfficientNet-B0,Structured channel pruning,30,FP32,scratch parent,0.30029121863799285,0.0559,10000,12477103,,Measured,cifar100-efficientnet_b0-30-fp32-result.json
+CIFAR-100,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.0106,10000,2143639,,Measured,cifar100-mobilenet_v2-30-int8-result.json
+CIFAR-100,3,ResNet-18,Structured pruning + quantization,30,Static INT8,scratch parent,0.3,0.2116,10000,8045471,,Measured,cifar100-resnet18-30-int8-result.json
+CIFAR-100,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.3007662835249042,0.0313,10000,1385383,,Measured,cifar100-shufflenet_v2_x1_0-30-int8-result.json
 CIFAR-100,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
-CIFAR-100,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
-CIFAR-100,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
-CIFAR-100,4,MobileNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
-CIFAR-100,4,ResNet-18,High compression + quantization,50,Static INT8,,,,,,,Pending,
-CIFAR-100,4,ShuffleNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
+CIFAR-100,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,scratch parent,0.3020833333333333,0.0342,10000,24225,,Measured,cifar100-simple_cnn-30-int8-result.json
+CIFAR-100,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,scratch parent,0.30029121863799285,0.0589,10000,3668695,,Measured,cifar100-efficientnet_b0-30-int8-result.json
+CIFAR-100,4,MobileNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.01,10000,1734487,,Measured,cifar100-mobilenet_v2-50-int8-result.json
+CIFAR-100,4,ResNet-18,High compression + quantization,50,Static INT8,scratch parent,0.5,0.0655,10000,5847455,,Measured,cifar100-resnet18-50-int8-result.json
+CIFAR-100,4,ShuffleNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.0107,10000,1230887,,Measured,cifar100-shufflenet_v2_x1_0-50-int8-result.json
 CIFAR-100,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
-CIFAR-100,4,SimpleCNN,High compression + quantization,50,Static INT8,,,,,,,Pending,
-CIFAR-100,4,EfficientNet-B0,High compression + quantization,50,Static INT8,,,,,,,Pending,
-CIFAR-100,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
-CIFAR-100,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
-CIFAR-100,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+CIFAR-100,4,SimpleCNN,High compression + quantization,50,Static INT8,scratch parent,0.5,0.0197,10000,18145,,Measured,cifar100-simple_cnn-50-int8-result.json
+CIFAR-100,4,EfficientNet-B0,High compression + quantization,50,Static INT8,scratch parent,0.5,0.021,10000,2857879,,Measured,cifar100-efficientnet_b0-50-int8-result.json
+CIFAR-100,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499436936936937,0.1513,10000,2029427,,Measured,cifar100-mobilenet_v2-35-mixed_int8-result.json
+CIFAR-100,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35,0.1901,10000,18858823,,Measured,cifar100-resnet18-35-mixed_int8-result.json
+CIFAR-100,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35009578544061304,0.055,10000,1458423,,Measured,cifar100-shufflenet_v2_x1_0-35-mixed_int8-result.json
 CIFAR-100,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
-CIFAR-100,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
-CIFAR-100,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+CIFAR-100,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.0642,10000,23789,,Measured,cifar100-simple_cnn-35-mixed_int8-result.json
+CIFAR-100,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35002240143369173,0.2901,10000,3514547,,Measured,cifar100-efficientnet_b0-35-mixed_int8-result.json
 STL-10,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.352375,8000,9186443,,Measured,stl10-mobilenet_v2-result.json
 STL-10,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.50225,8000,44803531,,Measured,stl10-resnet18-result.json
 STL-10,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.36575,8000,5228571,,Measured,stl10-shufflenet_v2_x1_0-result.json
