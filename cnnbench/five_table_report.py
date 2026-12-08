@@ -118,6 +118,11 @@ def collect(base, runs, output, resnet=None, compression_roots=(), extra_baselin
                            "weights.pt", "checkpoint.pt"))
         indices = json.loads((folder / "splits.json").read_text())
         split = hashlib.sha256(json.dumps(indices, sort_keys=True).encode()).hexdigest()
+        if dataset_key == "eurosat":
+            # EuroSAT partitions share a single dataset index space.
+            combined = [i for name in ("train", "validation", "test") for i in indices[name]]
+            if sorted(combined) != list(range(len(combined))):
+                raise ValueError(f"EuroSAT partitions overlap or omit examples in {folder}")
         key = dataset, model_names[config["model"]], 1
         if ((config["epochs"], config["seed"], config["image_size"], config["batch_size"],
              config["lr"], config.get("recipe", "scratch"), config["split_sha256"])
@@ -238,7 +243,7 @@ def render(rows, output):
     available = [r for r in rows if r["status"] == "Measured"]
     text(pdf,36,501,f"{len(available)} measured rows across {len(rows)} protocol cells",12,True)
     overview = available[:20]
-    draw_table(pdf,36,480,[["Dataset","Architecture","Table","Official test","Weights (MiB)","Power"]] +
+    draw_table(pdf,36,480,[["Dataset","Architecture","Table","Held-out test","Weights (MiB)","Power"]] +
                [[r["dataset"],r["architecture"],f"T{r['table']}",accuracy(r),
                  f"{r['serialized_weights_bytes']/2**20:.2f}","Unavailable"] for r in overview],
                [106,118,67,100,100,110],row_height=13)
@@ -272,7 +277,7 @@ def render(rows, output):
                     r["precision"],f"{r['serialized_weights_bytes']/2**20:.2f}" if r["serialized_weights_bytes"] else "-",
                     "Unavail." if r["status"] == "Measured" else "Pending"])
             draw_table(pdf,x,top-8,grid,[79,63,50,62,35,65])
-        text(pdf,36,55,"* Measured rows show realized expansion-channel pruning. Tgt marks the planned ratio.",8,color=GRAY)
+        text(pdf,36,55,"* Measured rows show pruning as a share of eligible channels. Tgt marks the planned ratio.",8,color=GRAY)
     text(pdf,36,28,"CNN Optimization Benchmark  |  09 / 09",8,color=GRAY)
     pdf.save()
 
