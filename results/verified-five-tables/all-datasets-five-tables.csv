@@ -74,19 +74,19 @@ Fashion-MNIST,2,EfficientNet-B0,Structured channel pruning,30,FP32,scratch paren
 Fashion-MNIST,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.3522,10000,2026647,,Measured,fashion_mnist-mobilenet_v2-30-int8-result.json
 Fashion-MNIST,3,ResNet-18,Structured pruning + quantization,30,Static INT8,scratch parent,0.3,0.8883,10000,7997599,,Measured,fashion_mnist-resnet18-30-int8-result.json
 Fashion-MNIST,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.3007662835249042,0.6944,10000,1291431,,Measured,fashion_mnist-shufflenet_v2_x1_0-30-int8-result.json
-Fashion-MNIST,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+Fashion-MNIST,3,VGG-16,Structured pruning + quantization,30,Static INT8,scratch parent,0.3003771551724138,0.1,10000,127523901,,Measured,fashion_mnist-vgg16-30-int8-result.json
 Fashion-MNIST,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,scratch parent,0.3020833333333333,0.1427,10000,18401,,Measured,fashion_mnist-simple_cnn-30-int8-result.json
 Fashion-MNIST,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,scratch parent,0.30029121863799285,0.7591,10000,3551703,,Measured,fashion_mnist-efficientnet_b0-30-int8-result.json
 Fashion-MNIST,4,MobileNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1202,10000,1617495,,Measured,fashion_mnist-mobilenet_v2-50-int8-result.json
 Fashion-MNIST,4,ResNet-18,High compression + quantization,50,Static INT8,scratch parent,0.5,0.4545,10000,5799583,,Measured,fashion_mnist-resnet18-50-int8-result.json
 Fashion-MNIST,4,ShuffleNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.3569,10000,1136935,,Measured,fashion_mnist-shufflenet_v2_x1_0-50-int8-result.json
-Fashion-MNIST,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
+Fashion-MNIST,4,VGG-16,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1,10000,124087357,,Measured,fashion_mnist-vgg16-50-int8-result.json
 Fashion-MNIST,4,SimpleCNN,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1703,10000,13473,,Measured,fashion_mnist-simple_cnn-50-int8-result.json
 Fashion-MNIST,4,EfficientNet-B0,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1896,10000,2740887,,Measured,fashion_mnist-efficientnet_b0-50-int8-result.json
 Fashion-MNIST,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499436936936937,0.8972,10000,1875571,,Measured,fashion_mnist-mobilenet_v2-35-mixed_int8-result.json
 Fashion-MNIST,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35,0.9144,10000,6939267,,Measured,fashion_mnist-resnet18-35-mixed_int8-result.json
 Fashion-MNIST,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35009578544061304,0.825,10000,1396791,,Measured,fashion_mnist-shufflenet_v2_x1_0-35-mixed_int8-result.json
-Fashion-MNIST,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+Fashion-MNIST,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499461206896552,0.1,10000,141244821,,Measured,fashion_mnist-vgg16-35-mixed_int8-result.json
 Fashion-MNIST,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.123,10000,19117,,Measured,fashion_mnist-simple_cnn-35-mixed_int8-result.json
 Fashion-MNIST,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35002240143369173,0.8945,10000,3304883,,Measured,fashion_mnist-efficientnet_b0-35-mixed_int8-result.json
 SVHN,1,MobileNetV2,Dense baseline,0,FP32,,,,,,,Pending,
@@ -149,31 +149,31 @@ CIFAR-100,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,
 CIFAR-100,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 CIFAR-100,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 CIFAR-100,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
-STL-10,1,MobileNetV2,Dense baseline,0,FP32,,,,,,,Pending,
+STL-10,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.352375,8000,9186443,,Measured,stl10-mobilenet_v2-result.json
 STL-10,1,ResNet-18,Dense baseline,0,FP32,,,,,,,Pending,
 STL-10,1,ShuffleNetV2,Dense baseline,0,FP32,,,,,,,Pending,
 STL-10,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
 STL-10,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.4635,8000,86835,,Measured,stl10-simple_cnn-result.json
 STL-10,1,EfficientNet-B0,Dense baseline,0,FP32,,,,,,,Pending,
-STL-10,2,MobileNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
+STL-10,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.105625,8000,6980107,,Measured,stl10-mobilenet_v2-30-fp32-result.json
 STL-10,2,ResNet-18,Structured channel pruning,30,FP32,,,,,,,Pending,
 STL-10,2,ShuffleNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
 STL-10,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
 STL-10,2,SimpleCNN,Structured channel pruning,30,FP32,scratch parent,0.3020833333333333,0.2565,8000,46387,,Measured,stl10-simple_cnn-30-fp32-result.json
 STL-10,2,EfficientNet-B0,Structured channel pruning,30,FP32,,,,,,,Pending,
-STL-10,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+STL-10,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.103625,8000,2026647,,Measured,stl10-mobilenet_v2-30-int8-result.json
 STL-10,3,ResNet-18,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 STL-10,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 STL-10,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 STL-10,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,scratch parent,0.3020833333333333,0.255875,8000,18401,,Measured,stl10-simple_cnn-30-int8-result.json
 STL-10,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
-STL-10,4,MobileNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
+STL-10,4,MobileNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1,8000,1617495,,Measured,stl10-mobilenet_v2-50-int8-result.json
 STL-10,4,ResNet-18,High compression + quantization,50,Static INT8,,,,,,,Pending,
 STL-10,4,ShuffleNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
 STL-10,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
 STL-10,4,SimpleCNN,High compression + quantization,50,Static INT8,scratch parent,0.5,0.18925,8000,13473,,Measured,stl10-simple_cnn-50-int8-result.json
 STL-10,4,EfficientNet-B0,High compression + quantization,50,Static INT8,,,,,,,Pending,
-STL-10,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+STL-10,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499436936936937,0.162,8000,1949811,,Measured,stl10-mobilenet_v2-35-mixed_int8-result.json
 STL-10,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 STL-10,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 STL-10,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
@@ -214,28 +214,28 @@ BloodMNIST,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.7763811750950014
 BloodMNIST,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.8544285296696872,3421,5220379,,Measured,bloodmnist-shufflenet_v2_x1_0-result.json
 BloodMNIST,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
 BloodMNIST,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.7597193802981584,3421,86323,,Measured,bloodmnist-simple_cnn-result.json
-BloodMNIST,1,EfficientNet-B0,Dense baseline,0,FP32,,,,,,,Pending,
+BloodMNIST,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.8398129201987723,3421,16364015,,Measured,bloodmnist-efficientnet_b0-result.json
 BloodMNIST,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.3458053200818474,3421,6969867,,Measured,bloodmnist-mobilenet_v2-30-fp32-result.json
 BloodMNIST,2,ResNet-18,Structured channel pruning,30,FP32,scratch parent,0.3,0.7208418591055247,3421,31582795,,Measured,bloodmnist-resnet18-30-fp32-result.json
 BloodMNIST,2,ShuffleNetV2,Structured channel pruning,30,FP32,scratch parent,0.3007662835249042,0.377667348728442,3421,4365467,,Measured,bloodmnist-shufflenet_v2_x1_0-30-fp32-result.json
 BloodMNIST,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
 BloodMNIST,2,SimpleCNN,Structured channel pruning,30,FP32,scratch parent,0.3020833333333333,0.0935399006138556,3421,46003,,Measured,bloodmnist-simple_cnn-30-fp32-result.json
-BloodMNIST,2,EfficientNet-B0,Structured channel pruning,30,FP32,,,,,,,Pending,
+BloodMNIST,2,EfficientNet-B0,Structured channel pruning,30,FP32,scratch parent,0.30029121863799285,0.18795673779596608,3421,12005679,,Measured,bloodmnist-efficientnet_b0-30-fp32-result.json
 BloodMNIST,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.33966676410406316,3421,2024087,,Measured,bloodmnist-mobilenet_v2-30-int8-result.json
 BloodMNIST,3,ResNet-18,Structured pruning + quantization,30,Static INT8,scratch parent,0.3,0.7199649225372698,3421,7996575,,Measured,bloodmnist-resnet18-30-int8-result.json
 BloodMNIST,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.3007662835249042,0.37854428529669687,3421,1289383,,Measured,bloodmnist-shufflenet_v2_x1_0-30-int8-result.json
 BloodMNIST,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 BloodMNIST,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,scratch parent,0.3020833333333333,0.0914937152879275,3421,18273,,Measured,bloodmnist-simple_cnn-30-int8-result.json
-BloodMNIST,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+BloodMNIST,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,scratch parent,0.30029121863799285,0.1885413621748027,3421,3549143,,Measured,bloodmnist-efficientnet_b0-30-int8-result.json
 BloodMNIST,4,MobileNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1824028061970184,3421,1614935,,Measured,bloodmnist-mobilenet_v2-50-int8-result.json
 BloodMNIST,4,ResNet-18,High compression + quantization,50,Static INT8,scratch parent,0.5,0.41332943583747445,3421,5798559,,Measured,bloodmnist-resnet18-50-int8-result.json
 BloodMNIST,4,ShuffleNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.2823735749780766,3421,1134887,,Measured,bloodmnist-shufflenet_v2_x1_0-50-int8-result.json
 BloodMNIST,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
 BloodMNIST,4,SimpleCNN,High compression + quantization,50,Static INT8,scratch parent,0.5,0.16924875767319497,3421,13409,,Measured,bloodmnist-simple_cnn-50-int8-result.json
-BloodMNIST,4,EfficientNet-B0,High compression + quantization,50,Static INT8,,,,,,,Pending,
+BloodMNIST,4,EfficientNet-B0,High compression + quantization,50,Static INT8,scratch parent,0.5,0.16924875767319497,3421,2738327,,Measured,bloodmnist-efficientnet_b0-50-int8-result.json
 BloodMNIST,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499436936936937,0.24992692195264543,3421,1969531,,Measured,bloodmnist-mobilenet_v2-35-mixed_int8-result.json
 BloodMNIST,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35,0.3756211634025139,3421,22881919,,Measured,bloodmnist-resnet18-35-mixed_int8-result.json
 BloodMNIST,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35009578544061304,0.6749488453668518,3421,1324139,,Measured,bloodmnist-shufflenet_v2_x1_0-35-mixed_int8-result.json
 BloodMNIST,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 BloodMNIST,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.1356328558900906,3421,19053,,Measured,bloodmnist-simple_cnn-35-mixed_int8-result.json
-BloodMNIST,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+BloodMNIST,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35002240143369173,0.7199649225372698,3421,3194175,,Measured,bloodmnist-efficientnet_b0-35-mixed_int8-result.json

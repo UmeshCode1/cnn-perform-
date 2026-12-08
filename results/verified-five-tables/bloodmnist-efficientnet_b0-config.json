@@ -1,0 +1,18 @@
+{
+  "model": "efficientnet_b0",
+  "dataset": "bloodmnist",
+  "device": "cpu",
+  "epochs": 20,
+  "seed": 3407,
+  "image_size": 32,
+  "batch_size": 128,
+  "lr": 0.001,
+  "revision": "ab4f4af532c0caa88f42cc960c35804d417efcdc",
+  "split_sha256": "276576dbc2efd3c97031b5a2cf0c5062332a749ccd16a5ff4da68700c3037385",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cpu",
+  "torchvision": "0.26.0+cpu",
+  "cuda": null,
+  "gpu": null
+}
