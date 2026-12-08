@@ -1,0 +1,18 @@
+{
+  "model": "resnet18",
+  "dataset": "bloodmnist",
+  "device": "cuda",
+  "epochs": 20,
+  "seed": 3407,
+  "image_size": 32,
+  "batch_size": 128,
+  "lr": 0.001,
+  "revision": "ab4f4af532c0caa88f42cc960c35804d417efcdc",
+  "split_sha256": "276576dbc2efd3c97031b5a2cf0c5062332a749ccd16a5ff4da68700c3037385",
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}
