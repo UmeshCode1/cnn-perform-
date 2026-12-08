@@ -89,10 +89,10 @@ Fashion-MNIST,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,sc
 Fashion-MNIST,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499461206896552,0.1,10000,141244821,,Measured,fashion_mnist-vgg16-35-mixed_int8-result.json
 Fashion-MNIST,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.123,10000,19117,,Measured,fashion_mnist-simple_cnn-35-mixed_int8-result.json
 Fashion-MNIST,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35002240143369173,0.8945,10000,3304883,,Measured,fashion_mnist-efficientnet_b0-35-mixed_int8-result.json
-SVHN,1,MobileNetV2,Dense baseline,0,FP32,,,,,,,Pending,
-SVHN,1,ResNet-18,Dense baseline,0,FP32,,,,,,,Pending,
-SVHN,1,ShuffleNetV2,Dense baseline,0,FP32,,,,,,,Pending,
-SVHN,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
+SVHN,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.912838045482483,26032,9190859,,Measured,svhn-mobilenet_v2-result.json
+SVHN,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.9176398279041179,26032,44805259,,Measured,svhn-resnet18-result.json
+SVHN,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.8762676705593115,26032,5228571,,Measured,svhn-shufflenet_v2_x1_0-result.json
+SVHN,1,VGG-16,Dense baseline,0,FP32,scratch parent,0,0.19587430854333127,26032,537217411,,Measured,svhn-vgg16-result.json
 SVHN,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.5152120467117394,26032,86835,,Measured,svhn-simple_cnn-result.json
 SVHN,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.8940918869084203,26032,16379311,,Measured,svhn-efficientnet_b0-result.json
 SVHN,2,MobileNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
@@ -158,25 +158,25 @@ STL-10,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.3425,8000,1637
 STL-10,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.105625,8000,6980107,,Measured,stl10-mobilenet_v2-30-fp32-result.json
 STL-10,2,ResNet-18,Structured channel pruning,30,FP32,scratch parent,0.3,0.347875,8000,31586891,,Measured,stl10-resnet18-30-fp32-result.json
 STL-10,2,ShuffleNetV2,Structured channel pruning,30,FP32,scratch parent,0.3007662835249042,0.1585,8000,4373659,,Measured,stl10-shufflenet_v2_x1_0-30-fp32-result.json
-STL-10,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
+STL-10,2,VGG-16,Structured channel pruning,30,FP32,scratch parent,0.3003771551724138,0.1,8000,509133955,,Measured,stl10-vgg16-30-fp32-result.json
 STL-10,2,SimpleCNN,Structured channel pruning,30,FP32,scratch parent,0.3020833333333333,0.2565,8000,46387,,Measured,stl10-simple_cnn-30-fp32-result.json
 STL-10,2,EfficientNet-B0,Structured channel pruning,30,FP32,scratch parent,0.30029121863799285,0.128375,8000,12015919,,Measured,stl10-efficientnet_b0-30-fp32-result.json
 STL-10,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.103625,8000,2026647,,Measured,stl10-mobilenet_v2-30-int8-result.json
 STL-10,3,ResNet-18,Structured pruning + quantization,30,Static INT8,scratch parent,0.3,0.348375,8000,7997599,,Measured,stl10-resnet18-30-int8-result.json
 STL-10,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.3007662835249042,0.160875,8000,1291431,,Measured,stl10-shufflenet_v2_x1_0-30-int8-result.json
-STL-10,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+STL-10,3,VGG-16,Structured pruning + quantization,30,Static INT8,scratch parent,0.3003771551724138,0.1,8000,127523901,,Measured,stl10-vgg16-30-int8-result.json
 STL-10,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,scratch parent,0.3020833333333333,0.255875,8000,18401,,Measured,stl10-simple_cnn-30-int8-result.json
 STL-10,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,scratch parent,0.30029121863799285,0.127375,8000,3551703,,Measured,stl10-efficientnet_b0-30-int8-result.json
 STL-10,4,MobileNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1,8000,1617495,,Measured,stl10-mobilenet_v2-50-int8-result.json
 STL-10,4,ResNet-18,High compression + quantization,50,Static INT8,scratch parent,0.5,0.183875,8000,5799583,,Measured,stl10-resnet18-50-int8-result.json
 STL-10,4,ShuffleNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.10925,8000,1136935,,Measured,stl10-shufflenet_v2_x1_0-50-int8-result.json
-STL-10,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
+STL-10,4,VGG-16,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1,8000,124087357,,Measured,stl10-vgg16-50-int8-result.json
 STL-10,4,SimpleCNN,High compression + quantization,50,Static INT8,scratch parent,0.5,0.18925,8000,13473,,Measured,stl10-simple_cnn-50-int8-result.json
 STL-10,4,EfficientNet-B0,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1,8000,2740887,,Measured,stl10-efficientnet_b0-50-int8-result.json
 STL-10,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499436936936937,0.162,8000,1949811,,Measured,stl10-mobilenet_v2-35-mixed_int8-result.json
 STL-10,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35,0.441375,8000,7438407,,Measured,stl10-resnet18-35-mixed_int8-result.json
 STL-10,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35009578544061304,0.195375,8000,1388143,,Measured,stl10-shufflenet_v2_x1_0-35-mixed_int8-result.json
-STL-10,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+STL-10,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499461206896552,0.1,8000,141244821,,Measured,stl10-vgg16-35-mixed_int8-result.json
 STL-10,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.215375,8000,34599,,Measured,stl10-simple_cnn-35-mixed_int8-result.json
 STL-10,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35002240143369173,0.206625,8000,4210867,,Measured,stl10-efficientnet_b0-35-mixed_int8-result.json
 EuroSAT,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.7979629629629629,5400,9190859,,Measured,eurosat-mobilenet_v2-result.json

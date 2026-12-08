@@ -1,0 +1,18 @@
+{
+  "model": "resnet18",
+  "dataset": "svhn",
+  "device": "cuda",
+  "epochs": 20,
+  "seed": 3407,
+  "image_size": 32,
+  "batch_size": 128,
+  "lr": 0.001,
+  "revision": "910957b5947efe3774356f66d1d42e00d062cece",
+  "split_sha256": "210a8e2e32bd05198c862543187089af983968804b663b5a63cbd7d4172842a5",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4"
+}
