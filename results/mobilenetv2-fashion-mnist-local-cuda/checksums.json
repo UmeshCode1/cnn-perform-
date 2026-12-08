@@ -1,0 +1,11 @@
+{
+  "config.json": "845ad1345b8afcafa00948252ef8eda256ca023721f1b93595c96cafe116bb43",
+  "epoch-metrics.csv": "62a5cd10e24467af55daaa0882663eac0e80838aec95d44ab67115dcc896a224",
+  "learning-curves.png": "58f1df7edf14a27fb2aebc6a57d12becf0b860f8a95fad28b164111e32d92ae7",
+  "metrics.csv": "62a5cd10e24467af55daaa0882663eac0e80838aec95d44ab67115dcc896a224",
+  "resources.png": "d96b62acc004b23f3239afef262628f46f9867aff465c00828a3bb39ce81f42a",
+  "result.json": "3872f2e9c1cc3fe9133db8673f9ba5df32163757890b900bd015361e5ed5c9e0",
+  "results.md": "431ccde562161e8c2688875a3a6c0f154d50a0b4ac3ae733d1cc8af0ed6b6711",
+  "source-checksums.json": "1071f8315db51c86e1a3d3b33fb1396c18e9d7b39a6a283f1020ab208e753bda",
+  "splits.json": "fc7047d1b26af2faef0a96dc010ed49f68911c90f7a8e5173033025c82f96eb5"
+}
