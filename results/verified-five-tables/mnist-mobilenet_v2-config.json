@@ -1,0 +1,18 @@
+{
+  "model": "mobilenet_v2",
+  "dataset": "mnist",
+  "device": "cuda",
+  "epochs": 20,
+  "seed": 3407,
+  "image_size": 32,
+  "batch_size": 128,
+  "lr": 0.001,
+  "revision": "8e02955f3043ec2afee36827022ae384a08e7d68",
+  "split_sha256": "965c8cfa8f87234fcc33ebabe9a502fc7446b5bb98b5f3ab92002f225bb8081f",
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4"
+}

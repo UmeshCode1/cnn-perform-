@@ -35,11 +35,11 @@ def verified(folder):
         raise ValueError(f"Checksum mismatch in {folder}")
     result = json.loads((folder / "result.json").read_text(encoding="utf-8"))
     if result["status"] != "completed" or result["test"]["examples"] != 10_000:
-        raise ValueError(f"Incomplete CIFAR-10 official test result in {folder}")
+        raise ValueError(f"Incomplete 10,000-example official test result in {folder}")
     return result
 
 
-def collect(base, runs, output, resnet=None, compression_root=None):
+def collect(base, runs, output, resnet=None, compression_root=None, extra_baselines=()):
     baseline = verified(base)
     source = json.loads((base / "config.json").read_text())
     if (source["model"], source["dataset"]) != ("mobilenet_v2", "cifar10"):
@@ -119,6 +119,28 @@ def collect(base, runs, output, resnet=None, compression_root=None):
                 matrix[(dataset, architecture, index)] = observed, evidence
                 for name in ("result.json", "checksums.json"):
                     (output / f"{slug}-{name}").write_bytes((variant / name).read_bytes())
+    dataset_protocols = {
+        "cifar10": ("CIFAR-10", source["split_sha256"]),
+        "mnist": ("MNIST", mnist_config["split_sha256"] if mnist_result else None),
+    }
+    model_names = dict(zip(("mobilenet_v2", "resnet18", "shufflenet_v2_x1_0",
+                            "vgg16", "simple_cnn", "efficientnet_b0"), MODELS))
+    for folder in extra_baselines:
+        result = verified(folder)
+        config = json.loads((folder / "config.json").read_text())
+        dataset, split = dataset_protocols[config["dataset"]]
+        key = dataset, model_names[config["model"]], 1
+        if ((config["epochs"], config["seed"], config["image_size"], config["batch_size"],
+             config["lr"], config.get("recipe", "scratch"), config["split_sha256"])
+                != (20, 3407, 32, 128, 0.001, "scratch", split)
+                or key in matrix or key in {
+                    ("CIFAR-10", "MobileNetV2", 1), ("CIFAR-10", "ResNet-18", 1),
+                    ("MNIST", "SimpleCNN", 1)}):
+            raise ValueError(f"Unexpected or duplicate scratch baseline in {folder}")
+        prefix = f'{config["dataset"]}-{config["model"]}'
+        for name in ("config.json", "result.json", "checksums.json", "metrics.csv"):
+            (output / f"{prefix}-{name}").write_bytes((folder / name).read_bytes())
+        matrix[key] = result, f"{prefix}-result.json"
     rows = []
     for dataset in DATASETS:
         for number, (condition, requested, precision) in enumerate(TABLES, 1):
@@ -179,21 +201,22 @@ def render(rows, output):
     text(pdf,36,535,"Verified five-table report | Eight datasets, six architectures",13)
     available = [r for r in rows if r["status"] == "Measured"]
     text(pdf,36,501,f"{len(available)} measured rows across {len(rows)} protocol cells",12,True)
+    overview = available[:20]
     draw_table(pdf,36,480,[["Dataset","Architecture","Table","Official test","Weights (MiB)","Power"]] +
                [[r["dataset"],r["architecture"],f"T{r['table']}",accuracy(r),
-                 f"{r['serialized_weights_bytes']/2**20:.2f}","Unavailable"] for r in available],
-               [106,118,67,100,100,110],row_height=17)
+                 f"{r['serialized_weights_bytes']/2**20:.2f}","Unavailable"] for r in overview],
+               [106,118,67,100,100,110],row_height=13)
     notes = [
         "Evidence comes from the repository's independently recorded, checksum-verified runs.",
         "The source PDF supplies table names and layout. Historical figures require original run evidence.",
         "The measured baseline is the 20-epoch scratch track. Compression variants use that checkpoint without fine-tuning.",
-        "Measured accuracies use the 10,000 official test images of their respective datasets.",
+        "Dataset pages list all results. This overview shows up to 20 measurements.",
         "Pending means no verified run matches that dataset, architecture and protocol.",
         "Power requires whole-device telemetry. Weight size is serialized artifact size in MiB.",
         "Earlier 20% pruning with distillation is outside the 30%/50% protocols in these tables.",
     ]
     for i,line in enumerate(notes):
-        text(pdf,36,min(280, 480-21-len(available)*17-18)-i*18,line,9,color=GRAY)
+        text(pdf,36,min(280, 480-21-len(overview)*13-18)-i*18,line,9,color=GRAY)
     for page,dataset in enumerate(DATASETS,2):
         text(pdf,36,28,f"CNN Optimization Benchmark  |  {page-1:02d} / 09",8,color=GRAY)
         pdf.showPage()
@@ -225,9 +248,10 @@ def main():
     parser.add_argument("output",type=Path)
     parser.add_argument("--resnet",type=Path)
     parser.add_argument("--compression-root", type=Path)
+    parser.add_argument("--additional-baseline", action="append", type=Path, default=[])
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
-    rows=collect(args.baseline,args.runs,args.output,args.resnet,args.compression_root)
+    rows=collect(args.baseline,args.runs,args.output,args.resnet,args.compression_root,args.additional_baseline)
     with (args.output/"all-datasets-five-tables.csv").open("w",encoding="utf-8",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=rows[0].keys())
         writer.writeheader()

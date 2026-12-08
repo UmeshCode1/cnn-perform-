@@ -1,7 +1,7 @@
 dataset,table,architecture,condition,target_pruning_percent,precision,training_track,realized_channel_pruning,official_test_accuracy,test_examples,serialized_weights_bytes,whole_device_power_w,status,evidence
 CIFAR-10,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.6989000000000001,10000,9190859,,Measured,mobilenetv2-cifar10-kaggle-pilot
 CIFAR-10,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.7417,10000,44805259,,Measured,cifar10-resnet18-result.json
-CIFAR-10,1,ShuffleNetV2,Dense baseline,0,FP32,,,,,,,Pending,
+CIFAR-10,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.6346,10000,5228571,,Measured,cifar10-shufflenet_v2_x1_0-result.json
 CIFAR-10,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
 CIFAR-10,1,SimpleCNN,Dense baseline,0,FP32,,,,,,,Pending,
 CIFAR-10,1,EfficientNet-B0,Dense baseline,0,FP32,,,,,,,Pending,
@@ -29,12 +29,12 @@ CIFAR-10,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,P
 CIFAR-10,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 CIFAR-10,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 CIFAR-10,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
-MNIST,1,MobileNetV2,Dense baseline,0,FP32,,,,,,,Pending,
-MNIST,1,ResNet-18,Dense baseline,0,FP32,,,,,,,Pending,
-MNIST,1,ShuffleNetV2,Dense baseline,0,FP32,,,,,,,Pending,
+MNIST,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.9906,10000,9190859,,Measured,mnist-mobilenet_v2-result.json
+MNIST,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.9909,10000,44805259,,Measured,mnist-resnet18-result.json
+MNIST,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.9879,10000,5228571,,Measured,mnist-shufflenet_v2_x1_0-result.json
 MNIST,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
 MNIST,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.8831,10000,86835,,Measured,mnist-simplecnn-result.json
-MNIST,1,EfficientNet-B0,Dense baseline,0,FP32,,,,,,,Pending,
+MNIST,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.9689000000000001,10000,16379311,,Measured,mnist-efficientnet_b0-result.json
 MNIST,2,MobileNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
 MNIST,2,ResNet-18,Structured channel pruning,30,FP32,,,,,,,Pending,
 MNIST,2,ShuffleNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,

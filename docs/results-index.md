@@ -4,8 +4,8 @@ Verified snapshot for 8 December 2026. Results keep their original dataset, trai
 
 | Evidence | What is included |
 |---|---|
-| [Master CSV](../results/verified-five-tables/all-datasets-five-tables.csv) | 240 scratch-track protocol rows across eight datasets. 15 measured and 225 pending. |
-| [Master Excel workbook](../results/verified-five-tables/verified-results-15-measured.xlsx), [PDF](../results/verified-five-tables/verified-five-tables.pdf), [executed notebook](../notebooks/verified-five-tables.ipynb) | The same coverage with dataset tables and the workbook's accuracy and size charts. |
+| [Master CSV](../results/verified-five-tables/all-datasets-five-tables.csv) | 240 scratch-track protocol rows across eight datasets. 20 measured and 220 pending. |
+| [Master Excel workbook](../results/verified-five-tables/verified-results-20-measured.xlsx), [PDF](../results/verified-five-tables/verified-five-tables.pdf), [executed notebook](../notebooks/verified-five-tables.ipynb) | The same coverage with dataset tables and the workbook's accuracy and size charts. |
 | [ResNet-18 CIFAR-10](../results/resnet18-cifar10-kaggle-baseline) | Completed 20-epoch scratch run, 74.17% official test accuracy, raw metrics, learning curves, GPU telemetry, split indices and logs. |
 | [MobileNetV2 transfer learning](../results/mobilenetv2-cifar10-transfer) | 94.77% official test accuracy, 30 epochs, learning curves, configuration, exact splits and logs. |
 | [Transfer compression on CPU and RTX 4050](../results/mobilenetv2-transfer-compression) | 41 measured variants and 4,100 raw inference calls, plus layer sensitivity and the INT4 support check. |
@@ -19,6 +19,8 @@ Original training checkpoints are available in the corresponding [ResNet-18 Kagg
 
 ## Scratch protocol queue and latest measurements
 
-Table 2-5 compression tests completed for the verified ResNet-18/CIFAR-10 and SimpleCNN/MNIST parents. The table contains 15 verified and 225 pending rows. The 35% guided mixed-INT8 ResNet-18 run achieved 73.07% test accuracy with 7.06 MiB of serialized weights. The 35% SimpleCNN run achieved 39.36%. Both evaluated the full official test split.
+Table 2-5 compression tests completed for the verified ResNet-18/CIFAR-10 and SimpleCNN/MNIST parents. The table contains 20 verified and 220 pending rows. The 35% guided mixed-INT8 ResNet-18 run achieved 73.07% test accuracy with 7.06 MiB of serialized weights. The 35% SimpleCNN run achieved 39.36%. Both evaluated the full official test split.
 
 The local baseline sweep encountered Windows paging errors. The dataset packages now use Kaggle's free GPU workers. Kaggle permits two concurrent batch sessions on this account. The dispatcher submits the queued dataset packages as slots become available. Completed baselines require independent verification and provide the parents for remaining compression runs. Other architecture-specific adapters still require validation before their compression rows can be executed.
+
+Five additional scratch baselines were verified from Kaggle artifacts. CIFAR-10 ShuffleNetV2 achieved 63.46%. On MNIST, MobileNetV2 reached 99.06%, ResNet-18 99.09%, ShuffleNetV2 98.79%, and EfficientNet-B0 96.89%. Each covers 10,000 official test examples. The VGG-16 MNIST run stopped during CUDA backpropagation and has no measured result.

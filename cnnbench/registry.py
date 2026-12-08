@@ -13,6 +13,14 @@ CLASSES = dict(cifar10=10, cifar100=100, mnist=10, fashion_mnist=10, svhn=10,
 SPLIT_SEED = 90210
 
 
+class VGGAdaptivePool(nn.AdaptiveAvgPool2d):
+    def forward(self, inputs):
+        if inputs.shape[-2:] == (1, 1):
+            # Every adaptive pooling bin contains the same single value.
+            return inputs.expand(-1, -1, *self.output_size)
+        return super().forward(inputs)
+
+
 def model_for(name, classes):
     from .manifest import ARCHITECTURES
     if name not in ARCHITECTURES:
@@ -24,7 +32,10 @@ def model_for(name, classes):
             nn.Conv2d(32, 64, 3, padding=1), nn.BatchNorm2d(64), nn.ReLU(),
             nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(64, classes),
         )
-    return models.get_model(name, weights=None, num_classes=classes)
+    model = models.get_model(name, weights=None, num_classes=classes)
+    if name == "vgg16":
+        model.avgpool = VGGAdaptivePool(model.avgpool.output_size)
+    return model
 
 
 def stratified_indices(labels, *, test_fraction=0):
