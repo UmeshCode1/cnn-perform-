@@ -39,13 +39,15 @@ def main():
     p.add_argument("--existing-data", type=Path, required=True)
     p.add_argument("--revision", required=True)
     p.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    p.add_argument("--dataset", choices=DATASETS)
+    p.add_argument("--exclude-model", choices=ARCHITECTURES, action="append", default=[])
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     state = args.output / "queue.json"
     statuses = json.loads(state.read_text()) if state.exists() else {}
-    for dataset in DATASETS:
+    for dataset in ((args.dataset,) if args.dataset else DATASETS):
         for architecture in ARCHITECTURES:
-            if (dataset, architecture) in COMPLETED:
+            if (dataset, architecture) in COMPLETED or architecture in args.exclude_model:
                 continue
             key = f"{dataset}--{architecture}"
             folder = args.output / key

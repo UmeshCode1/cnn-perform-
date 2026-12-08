@@ -39,7 +39,7 @@ def verified(folder):
     return result
 
 
-def collect(base, runs, output, resnet=None):
+def collect(base, runs, output, resnet=None, compression_root=None):
     baseline = verified(base)
     source = json.loads((base / "config.json").read_text())
     if (source["model"], source["dataset"]) != ("mobilenet_v2", "cifar10"):
@@ -87,6 +87,35 @@ def collect(base, runs, output, resnet=None):
             raise ValueError("Unexpected ResNet-18 baseline protocol")
         for name in ("config.json", "result.json", "checksums.json", "metrics.csv"):
             (output / f"cifar10-resnet18-{name}").write_bytes((resnet / name).read_bytes())
+    matrix = {}
+    if compression_root is not None:
+        parents = [
+            ("MNIST", "SimpleCNN", "mnist-simplecnn", mnist),
+            ("CIFAR-10", "ResNet-18", "cifar10-resnet18", resnet),
+        ]
+        for dataset, architecture, key, folder in parents:
+            if folder is None or not (folder / "checksums.json").exists():
+                continue
+            parent_digest = digest(folder / "checksums.json")
+            parent_config = json.loads((folder / "config.json").read_text())
+            for index, ratio, precision in ((2, 30, "fp32"), (3, 30, "int8"), (4, 50, "int8")):
+                slug = f"{key}-{ratio}-{precision}"
+                variant = compression_root / slug
+                if not (variant / "checksums.json").exists():
+                    continue
+                observed = verified(variant)
+                config = observed["configuration"]
+                if (observed["source_checksums_sha256"] != parent_digest
+                        or observed["architecture"] != parent_config["model"]
+                        or observed["dataset"] != parent_config["dataset"]
+                        or observed["split_sha256"] != parent_config["split_sha256"]
+                        or (config["method"], config["fraction"], config["precision"], config["finetune_epochs"])
+                        != ("structured", ratio / 100, precision, 0)):
+                    raise ValueError(f"Unexpected protocol for {slug}")
+                evidence = f"{slug}-result.json"
+                matrix[(dataset, architecture, index)] = observed, evidence
+                for name in ("result.json", "checksums.json"):
+                    (output / f"{slug}-{name}").write_bytes((variant / name).read_bytes())
     rows = []
     for dataset in DATASETS:
         for number, (condition, requested, precision) in enumerate(TABLES, 1):
@@ -102,6 +131,8 @@ def collect(base, runs, output, resnet=None):
                     run, evidence = mnist_result, "mnist-simplecnn-result.json"
                 if (dataset, architecture, number) == ("CIFAR-10", "ResNet-18", 1) and resnet_result:
                     run, evidence = resnet_result, "cifar10-resnet18-result.json"
+                if (dataset, architecture, number) in matrix:
+                    run, evidence = matrix[(dataset, architecture, number)]
                 rows.append(dict(dataset=dataset, table=number, architecture=architecture, condition=condition,
                                  target_pruning_percent=requested, precision=precision,
                                  training_track="scratch parent" if run else None,
@@ -159,7 +190,7 @@ def render(rows, output):
         "Earlier 20% pruning with distillation is outside the 30%/50% protocols in these tables.",
     ]
     for i,line in enumerate(notes):
-        text(pdf,36,280-i*18,line,9,color=GRAY)
+        text(pdf,36,min(280, 480-21-len(available)*22-18)-i*18,line,9,color=GRAY)
     for page,dataset in enumerate(DATASETS,2):
         text(pdf,36,28,f"CNN Optimization Benchmark  |  {page-1:02d} / 09",8,color=GRAY)
         pdf.showPage()
@@ -190,9 +221,10 @@ def main():
     parser.add_argument("runs",type=Path)
     parser.add_argument("output",type=Path)
     parser.add_argument("--resnet",type=Path)
+    parser.add_argument("--compression-root", type=Path)
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
-    rows=collect(args.baseline,args.runs,args.output,args.resnet)
+    rows=collect(args.baseline,args.runs,args.output,args.resnet,args.compression_root)
     with (args.output/"all-datasets-five-tables.csv").open("w",encoding="utf-8",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=rows[0].keys())
         writer.writeheader()
