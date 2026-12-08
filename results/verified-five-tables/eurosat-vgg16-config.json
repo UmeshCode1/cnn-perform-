@@ -1,0 +1,18 @@
+{
+  "model": "vgg16",
+  "dataset": "eurosat",
+  "device": "cpu",
+  "epochs": 20,
+  "seed": 3407,
+  "image_size": 32,
+  "batch_size": 128,
+  "lr": 0.001,
+  "revision": "995037adafe5c02b2b710934d97b1434fd23bb80",
+  "split_sha256": "d99affe3f356b0165dbe1da82174f30e6a585125081abd8b8f85e0055a5ab0d0",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cpu",
+  "torchvision": "0.26.0+cpu",
+  "cuda": null,
+  "gpu": null
+}

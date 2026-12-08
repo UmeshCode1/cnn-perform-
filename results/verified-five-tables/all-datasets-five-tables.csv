@@ -95,30 +95,30 @@ SVHN,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.8762676705593115,26
 SVHN,1,VGG-16,Dense baseline,0,FP32,scratch parent,0,0.19587430854333127,26032,537217411,,Measured,svhn-vgg16-result.json
 SVHN,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.5152120467117394,26032,86835,,Measured,svhn-simple_cnn-result.json
 SVHN,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.8940918869084203,26032,16379311,,Measured,svhn-efficientnet_b0-result.json
-SVHN,2,MobileNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
+SVHN,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.4691533497234173,26032,6980107,,Measured,svhn-mobilenet_v2-30-fp32-result.json
 SVHN,2,ResNet-18,Structured channel pruning,30,FP32,,,,,,,Pending,
 SVHN,2,ShuffleNetV2,Structured channel pruning,30,FP32,,,,,,,Pending,
 SVHN,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
 SVHN,2,SimpleCNN,Structured channel pruning,30,FP32,scratch parent,0.3020833333333333,0.10560079901659496,26032,46387,,Measured,svhn-simple_cnn-30-fp32-result.json
-SVHN,2,EfficientNet-B0,Structured channel pruning,30,FP32,,,,,,,Pending,
-SVHN,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+SVHN,2,EfficientNet-B0,Structured channel pruning,30,FP32,scratch parent,0.30029121863799285,0.7827289489858635,26032,12015919,,Measured,svhn-efficientnet_b0-30-fp32-result.json
+SVHN,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.4666180086047941,26032,2026647,,Measured,svhn-mobilenet_v2-30-int8-result.json
 SVHN,3,ResNet-18,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 SVHN,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 SVHN,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
 SVHN,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,scratch parent,0.3020833333333333,0.1092501536570375,26032,18401,,Measured,svhn-simple_cnn-30-int8-result.json
-SVHN,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
-SVHN,4,MobileNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
+SVHN,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,scratch parent,0.30029121863799285,0.7765442532267978,26032,3551703,,Measured,svhn-efficientnet_b0-30-int8-result.json
+SVHN,4,MobileNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.23713122311001844,26032,1617495,,Measured,svhn-mobilenet_v2-50-int8-result.json
 SVHN,4,ResNet-18,High compression + quantization,50,Static INT8,,,,,,,Pending,
 SVHN,4,ShuffleNetV2,High compression + quantization,50,Static INT8,,,,,,,Pending,
 SVHN,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
 SVHN,4,SimpleCNN,High compression + quantization,50,Static INT8,scratch parent,0.5,0.07801936078672403,26032,13473,,Measured,svhn-simple_cnn-50-int8-result.json
-SVHN,4,EfficientNet-B0,High compression + quantization,50,Static INT8,,,,,,,Pending,
-SVHN,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+SVHN,4,EfficientNet-B0,High compression + quantization,50,Static INT8,scratch parent,0.5,0.3562538414259373,26032,2740887,,Measured,svhn-efficientnet_b0-50-int8-result.json
+SVHN,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499436936936937,0.9036570374923172,26032,1914355,,Measured,svhn-mobilenet_v2-35-mixed_int8-result.json
 SVHN,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 SVHN,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 SVHN,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
 SVHN,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.17013675476336818,26032,19117,,Measured,svhn-simple_cnn-35-mixed_int8-result.json
-SVHN,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+SVHN,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35002240143369173,0.8746926859250154,26032,3310659,,Measured,svhn-efficientnet_b0-35-mixed_int8-result.json
 CIFAR-100,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.3407,10000,9652043,,Measured,cifar100-mobilenet_v2-result.json
 CIFAR-100,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.42860000000000004,10000,44989963,,Measured,cifar100-resnet18-result.json
 CIFAR-100,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.3357,10000,5597595,,Measured,cifar100-shufflenet_v2_x1_0-result.json
@@ -182,7 +182,7 @@ STL-10,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,scratc
 EuroSAT,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.7979629629629629,5400,9190859,,Measured,eurosat-mobilenet_v2-result.json
 EuroSAT,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.8375925925925926,5400,44805259,,Measured,eurosat-resnet18-result.json
 EuroSAT,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.7398148148148148,5400,5223835,,Measured,eurosat-shufflenet_v2_x1_0-result.json
-EuroSAT,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
+EuroSAT,1,VGG-16,Dense baseline,0,FP32,scratch parent,0,0.8388888888888889,5400,537216963,,Measured,eurosat-vgg16-result.json
 EuroSAT,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.7642592592592593,5400,86835,,Measured,eurosat-simple_cnn-result.json
 EuroSAT,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.7585185185185185,5400,16379311,,Measured,eurosat-efficientnet_b0-result.json
 EuroSAT,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.23296296296296296,5400,6980107,,Measured,eurosat-mobilenet_v2-30-fp32-result.json
