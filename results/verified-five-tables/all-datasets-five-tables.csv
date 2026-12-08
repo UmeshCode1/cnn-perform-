@@ -68,7 +68,7 @@ Fashion-MNIST,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.8977,10
 Fashion-MNIST,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.3529,10000,6980107,,Measured,fashion_mnist-mobilenet_v2-30-fp32-result.json
 Fashion-MNIST,2,ResNet-18,Structured channel pruning,30,FP32,scratch parent,0.3,0.8877,10000,31586891,,Measured,fashion_mnist-resnet18-30-fp32-result.json
 Fashion-MNIST,2,ShuffleNetV2,Structured channel pruning,30,FP32,scratch parent,0.3007662835249042,0.713,10000,4373659,,Measured,fashion_mnist-shufflenet_v2_x1_0-30-fp32-result.json
-Fashion-MNIST,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
+Fashion-MNIST,2,VGG-16,Structured channel pruning,30,FP32,scratch parent,0.3003771551724138,0.1,10000,509133955,,Measured,fashion_mnist-vgg16-30-fp32-result.json
 Fashion-MNIST,2,SimpleCNN,Structured channel pruning,30,FP32,scratch parent,0.3020833333333333,0.1361,10000,46387,,Measured,fashion_mnist-simple_cnn-30-fp32-result.json
 Fashion-MNIST,2,EfficientNet-B0,Structured channel pruning,30,FP32,scratch parent,0.30029121863799285,0.7627,10000,12015919,,Measured,fashion_mnist-efficientnet_b0-30-fp32-result.json
 Fashion-MNIST,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.3522,10000,2026647,,Measured,fashion_mnist-mobilenet_v2-30-int8-result.json
