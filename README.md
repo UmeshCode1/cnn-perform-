@@ -1,6 +1,6 @@
 # CNN Optimization Benchmark
 
-Reproducible experiments for CNN training, pruning, quantization, optimizer screening, and hardware profiling. The five-table benchmark currently contains 33 measured rows from CIFAR-10, MNIST, and Fashion-MNIST across 240 protocol cells. The results index also links to the MobileNetV2 transfer-learning and hardware studies.
+Reproducible experiments for CNN training, pruning, quantization, optimizer screening, and hardware profiling. The five-table benchmark currently contains 50 measured rows from CIFAR-10, MNIST, and Fashion-MNIST across 240 protocol cells. The results index also links to the MobileNetV2 transfer-learning and hardware studies.
 
 [Find all datasets, graphs, notebooks, and checkpoint links](docs/results-index.md).
 
@@ -54,9 +54,9 @@ Use the official [Kaggle CLI authentication guide](https://github.com/Kaggle/kag
 
 ## Five-table report across eight datasets
 
-[Excel results and charts](results/verified-five-tables/verified-results-33-measured.xlsx) | [PDF](results/verified-five-tables/verified-five-tables.pdf) | [Executed notebook](notebooks/verified-five-tables.ipynb) | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv)
+[Excel results and charts](results/verified-five-tables/verified-results-50-measured.xlsx) | [PDF](results/verified-five-tables/verified-five-tables.pdf) | [Executed notebook](notebooks/verified-five-tables.ipynb) | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv)
 
-The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, with 33 measured rows and 207 pending. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
+The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, with 50 measured rows and 190 pending. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
 
 
 ## Transfer-learning result: 94.77%
