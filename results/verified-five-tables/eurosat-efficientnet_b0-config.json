@@ -1,0 +1,18 @@
+{
+  "model": "efficientnet_b0",
+  "dataset": "eurosat",
+  "device": "cuda",
+  "epochs": 20,
+  "seed": 3407,
+  "image_size": 32,
+  "batch_size": 128,
+  "lr": 0.001,
+  "revision": "67c444ad4a485eba5135a21f74f556f09433cf89",
+  "split_sha256": "d99affe3f356b0165dbe1da82174f30e6a585125081abd8b8f85e0055a5ab0d0",
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}
