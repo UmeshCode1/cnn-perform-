@@ -1,7 +1,7 @@
 {
-  "accuracy-and-weights.png": "5d37b5b54cc4a89cd18a02e4481f716d37b22a0c7f6ef5d0228bf139573d0490",
-  "coverage.png": "8a3e35a44ab5beed25f5e4f31ce5042d97c2b498357350084bea652ab0ee9c91",
-  "figures.pdf": "a86c51a18fe29902f238d638a5154ba182fdedb4a048dded36f54f5e8d09f2ab",
+  "accuracy-and-weights.png": "39badcd31db3cb8e3b1ad17b00c36aa06f9e3c2fbb536dec4a22ecb06ddd4312",
+  "coverage.png": "fea6de1a64db22c819bdb4addb1ab93486a7603c3a80795925ae677a4174eecd",
+  "figures.pdf": "aeaf276f8783b3bfd420e5787537f8aaf326e68cc4a36a87d44aabde483b3b0b",
   "mnist-layer-sensitivity.png": "8ff2d39a49769d8e91c660dcf3105c983ee1778210eb6f94be6be44ff8a33687",
-  "validation-curves.png": "6c4b2e1c132c38db96ee0d8a8d9c9b5fe342db6a4ab56e4343f8c7e4f5dbb47a"
+  "validation-curves.png": "5284f03abf5da6f5c9edbc978478d0e51c0ef3b8fe2add00701eb4c1ada9ac5e"
 }
