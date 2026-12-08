@@ -12,15 +12,16 @@ from .baseline import apply_transfer_preprocessing, epoch_pass, hashes, write_js
 from .compression import apply_channel_plan
 from .kaggle_runner import verify
 from .optimizer_pilot import write_csv
-from .registry import load_splits, model_for, split_digest
+from .registry import CLASSES, load_splits, model_for, split_digest
 
 
 def run(source, data, output, revision, threads):
     verify(source)
     config = json.loads((source / "config.json").read_text())
-    if (config["model"], config["dataset"]) != ("mobilenet_v2", "cifar10"):
-        raise ValueError("Expected a verified MobileNetV2 CIFAR-10 checkpoint")
-    splits, indices = load_splits("cifar10", data, config["image_size"], download=False)
+    if config["model"] != "mobilenet_v2":
+        raise ValueError("Expected a verified MobileNetV2 checkpoint")
+    dataset = config["dataset"]
+    splits, indices = load_splits(dataset, data, config["image_size"], download=False)
     if split_digest(indices) != config["split_sha256"]:
         raise ValueError("Checkpoint and validation split disagree")
     if config.get("recipe") == "imagenet-transfer":
@@ -28,7 +29,7 @@ def run(source, data, output, revision, threads):
     _, validation, _ = splits
     torch.set_num_threads(threads)
     device = torch.device("cpu")
-    model = model_for("mobilenet_v2", 10).eval()
+    model = model_for("mobilenet_v2", CLASSES[dataset]).eval()
     model.load_state_dict(torch.load(source / "weights.pt", map_location=device, weights_only=True))
     loader = DataLoader(validation, batch_size=128)
     loss = nn.CrossEntropyLoss()

@@ -51,7 +51,7 @@ def verified(folder, test_examples=10_000, required_files=("result.json",)):
     return result
 
 
-def collect(base, runs, output, resnet=None, compression_root=None, extra_baselines=()):
+def collect(base, runs, output, resnet=None, compression_roots=(), extra_baselines=()):
     baseline = verified(base)
     source = json.loads((base / "config.json").read_text())
     if (source["model"], source["dataset"]) != ("mobilenet_v2", "cifar10"):
@@ -100,42 +100,15 @@ def collect(base, runs, output, resnet=None, compression_root=None, extra_baseli
         for name in ("config.json", "result.json", "checksums.json", "metrics.csv"):
             (output / f"cifar10-resnet18-{name}").write_bytes((resnet / name).read_bytes())
     matrix = {}
-    if compression_root is not None:
-        parents = [
-            ("MNIST", "SimpleCNN", "mnist-simplecnn", mnist),
-            ("CIFAR-10", "ResNet-18", "cifar10-resnet18", resnet),
-        ]
-        for dataset, architecture, key, folder in parents:
-            if folder is None or not (folder / "checksums.json").exists():
-                continue
-            parent_digest = digest(folder / "checksums.json")
-            parent_config = json.loads((folder / "config.json").read_text())
-            for index, ratio, precision in ((2, 30, "fp32"), (3, 30, "int8"), (4, 50, "int8"),
-                                            (5, 35, "mixed_int8")):
-                slug = f"{key}-{ratio}-{precision}"
-                variant = compression_root / slug
-                if not (variant / "checksums.json").exists():
-                    continue
-                observed = verified(variant)
-                config = observed["configuration"]
-                if (observed["source_checksums_sha256"] != parent_digest
-                        or observed["architecture"] != parent_config["model"]
-                        or observed["dataset"] != parent_config["dataset"]
-                        or observed["split_sha256"] != parent_config["split_sha256"]
-                        or (config["method"], config["fraction"], config["precision"], config["finetune_epochs"])
-                        != ("sensitivity_guided" if index == 5 else "structured", ratio / 100, precision, 0)
-                        or (index == 5 and (not observed["quantized_conv_count"]
-                                            or not observed["floating_conv_count"]))):
-                    raise ValueError(f"Unexpected protocol for {slug}")
-                evidence = f"{slug}-result.json"
-                matrix[(dataset, architecture, index)] = observed, evidence
-                for name in ("result.json", "checksums.json"):
-                    (output / f"{slug}-{name}").write_bytes((variant / name).read_bytes())
     split_by_dataset = {"cifar10": source["split_sha256"]}
     if mnist_result:
         split_by_dataset["mnist"] = mnist_config["split_sha256"]
     model_names = dict(zip(("mobilenet_v2", "resnet18", "shufflenet_v2_x1_0",
                             "vgg16", "simple_cnn", "efficientnet_b0"), MODELS))
+    parents = [
+        ("MNIST", "SimpleCNN", "mnist-simplecnn", mnist),
+        ("CIFAR-10", "ResNet-18", "cifar10-resnet18", resnet),
+    ]
     for folder in extra_baselines:
         config = json.loads((folder / "config.json").read_text())
         dataset_key = config["dataset"]
@@ -160,6 +133,38 @@ def collect(base, runs, output, resnet=None, compression_root=None, extra_baseli
         for name in ("config.json", "result.json", "checksums.json", "metrics.csv", "splits.json"):
             (output / f"{prefix}-{name}").write_bytes((folder / name).read_bytes())
         matrix[key] = result, f"{prefix}-result.json"
+        parents.append((dataset, key[1], prefix, folder))
+    for dataset, architecture, key, folder in parents:
+        if folder is None or not (folder / "checksums.json").exists():
+            continue
+        parent_digest = digest(folder / "checksums.json")
+        parent_config = json.loads((folder / "config.json").read_text())
+        for index, ratio, precision in ((2, 30, "fp32"), (3, 30, "int8"), (4, 50, "int8"),
+                                        (5, 35, "mixed_int8")):
+            slug = f"{key}-{ratio}-{precision}"
+            candidates = [root / slug for root in compression_roots
+                          if (root / slug / "checksums.json").is_file()]
+            if not candidates:
+                continue
+            if len(candidates) != 1:
+                raise ValueError(f"Duplicate compression output for {slug}")
+            variant = candidates[0]
+            parent_test = json.loads((folder / "result.json").read_text())["test"]
+            observed = verified(variant, parent_test["examples"], ("result.json", "weights.pt"))
+            config = observed["configuration"]
+            if (observed["source_checksums_sha256"] != parent_digest
+                    or observed["architecture"] != parent_config["model"]
+                    or observed["dataset"] != parent_config["dataset"]
+                    or observed["split_sha256"] != parent_config["split_sha256"]
+                    or (config["method"], config["fraction"], config["precision"], config["finetune_epochs"])
+                    != ("sensitivity_guided" if index == 5 else "structured", ratio / 100, precision, 0)
+                    or (index == 5 and (not observed["quantized_conv_count"]
+                                        or not observed["floating_conv_count"]))):
+                raise ValueError(f"Unexpected protocol for {slug}")
+            evidence = f"{slug}-result.json"
+            matrix[(dataset, architecture, index)] = observed, evidence
+            for name in ("result.json", "checksums.json"):
+                (output / f"{slug}-{name}").write_bytes((variant / name).read_bytes())
     rows = []
     for dataset in DATASETS:
         for number, (condition, requested, precision) in enumerate(TABLES, 1):
@@ -266,7 +271,7 @@ def main():
     parser.add_argument("runs",type=Path)
     parser.add_argument("output",type=Path)
     parser.add_argument("--resnet",type=Path)
-    parser.add_argument("--compression-root", type=Path)
+    parser.add_argument("--compression-root", action="append", type=Path, default=[])
     parser.add_argument("--additional-baseline", action="append", type=Path, default=[])
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)

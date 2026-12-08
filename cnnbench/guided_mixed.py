@@ -15,7 +15,7 @@ from .baseline import apply_transfer_preprocessing, epoch_pass, hashes, write_js
 from .compression import apply_channel_plan
 from .inference import benchmark
 from .kaggle_runner import verify
-from .registry import load_splits, model_for, split_digest
+from .registry import CLASSES, load_splits, model_for, split_digest
 
 
 def run(source, layers, data, output, revision):
@@ -24,10 +24,13 @@ def run(source, layers, data, output, revision):
     if hashes(layers) != expected:
         raise ValueError("Layer evidence checksum mismatch")
     config = json.loads((source / "config.json").read_text())
+    if config["model"] != "mobilenet_v2":
+        raise ValueError("Expected a verified MobileNetV2 checkpoint")
+    dataset = config["dataset"]
     protocol = json.loads((layers / "protocol.json").read_text())
     if protocol["parent"] != hashes(source) or config["split_sha256"] != protocol["split_sha256"]:
         raise ValueError("Layer analysis belongs to a different checkpoint or split")
-    splits, indices = load_splits("cifar10", data, config["image_size"], download=False)
+    splits, indices = load_splits(dataset, data, config["image_size"], download=False)
     if split_digest(indices) != config["split_sha256"]:
         raise ValueError("Dataset split mismatch")
     if config.get("recipe") == "imagenet-transfer":
@@ -48,7 +51,7 @@ def run(source, layers, data, output, revision):
     keep_fp32 = [r["layer"] for r in ordered[-4:]]
     torch.set_num_threads(4)
     cpu = torch.device("cpu")
-    parent = model_for("mobilenet_v2", 10).eval()
+    parent = model_for("mobilenet_v2", CLASSES[dataset]).eval()
     parent.load_state_dict(torch.load(source / "weights.pt", map_location=cpu, weights_only=True))
     model, pruning = apply_channel_plan(parent, plan)
     engine = next((e for e in ("x86", "fbgemm", "onednn")
@@ -80,7 +83,7 @@ def run(source, layers, data, output, revision):
     output.mkdir(parents=True, exist_ok=False)
     torch.save(mixed.state_dict(), output / "weights.pt")
     write_json(output / "result.json", dict(
-        status="completed", architecture="mobilenet_v2", dataset="cifar10", test=measured,
+        status="completed", architecture="mobilenet_v2", dataset=dataset, test=measured,
         source_recipe=config.get("recipe", "scratch"), input_size=config["image_size"],
         configuration=dict(method="sensitivity_guided", fraction=0.35, precision="mixed_int8", finetune_epochs=0),
         source_checksums_sha256=hashlib.sha256((source/"checksums.json").read_bytes()).hexdigest(),
