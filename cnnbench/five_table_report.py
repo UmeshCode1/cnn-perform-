@@ -217,6 +217,18 @@ def accuracy(row):
     return f"{row['official_test_accuracy']:.2%}" if row["status"] == "Measured" else "Pending"
 
 
+def collected_baselines(root):
+    """Find completed scratch outputs from the dataset batches and single-run retries."""
+    excluded = {("cifar10", "mobilenet_v2"), ("cifar10", "resnet18"), ("mnist", "simple_cnn")}
+    candidates = sorted(root.glob("cnn-master-*/baselines/*/checksums.json"))
+    candidates.extend(sorted(root.glob("cnn-*/baseline/checksums.json")))
+    for manifest in candidates:
+        folder = manifest.parent
+        config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
+        if (config["dataset"], config["model"]) not in excluded:
+            yield folder
+
+
 def render(rows, output):
     pdf = canvas.Canvas(str(output), pagesize=landscape(letter))
     pdf.setTitle("CNN Optimization Benchmark | Verified five-table report")
@@ -273,9 +285,13 @@ def main():
     parser.add_argument("--resnet",type=Path)
     parser.add_argument("--compression-root", action="append", type=Path, default=[])
     parser.add_argument("--additional-baseline", action="append", type=Path, default=[])
+    parser.add_argument("--collected-root", type=Path, help="Dispatcher output directory")
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
-    rows=collect(args.baseline,args.runs,args.output,args.resnet,args.compression_root,args.additional_baseline)
+    extra = args.additional_baseline
+    if args.collected_root:
+        extra = [*extra, *collected_baselines(args.collected_root)]
+    rows=collect(args.baseline,args.runs,args.output,args.resnet,args.compression_root,extra)
     with (args.output/"all-datasets-five-tables.csv").open("w",encoding="utf-8",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=rows[0].keys())
         writer.writeheader()
