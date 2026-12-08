@@ -1,0 +1,401 @@
+{
+  "status": "completed",
+  "evidence": "measured",
+  "history": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 2.1386623510147307,
+        "accuracy": 0.24043318014287665,
+        "examples": 65931,
+        "seconds": 77.363971832,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 2.0729950757225843,
+        "accuracy": 0.28255528255528256,
+        "examples": 7326,
+        "seconds": 3.8754358460000162,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 1.9931648687642216,
+        "accuracy": 0.30096616159318074,
+        "examples": 65931,
+        "seconds": 78.20552376,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 2.0470079301713824,
+        "accuracy": 0.28992628992628994,
+        "examples": 7326,
+        "seconds": 3.851534895000043,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 1.8947899700344795,
+        "accuracy": 0.3419635679725774,
+        "examples": 65931,
+        "seconds": 77.37525452599994,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.8841881716866458,
+        "accuracy": 0.34752934752934755,
+        "examples": 7326,
+        "seconds": 3.9050752639999473,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "loss": 1.8401119234318515,
+        "accuracy": 0.3665195431587569,
+        "examples": 65931,
+        "seconds": 76.93776941300007,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.8412553317033298,
+        "accuracy": 0.3656838656838657,
+        "examples": 7326,
+        "seconds": 3.8197184910000033,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "loss": 1.7888437244705562,
+        "accuracy": 0.38855773460132564,
+        "examples": 65931,
+        "seconds": 76.86470857899997,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.8423454218017512,
+        "accuracy": 0.3615888615888616,
+        "examples": 7326,
+        "seconds": 3.859387384999991,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 6,
+      "train": {
+        "loss": 1.748906312159008,
+        "accuracy": 0.40851799608681805,
+        "examples": 65931,
+        "seconds": 76.20840689500005,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.8452314761633304,
+        "accuracy": 0.35353535353535354,
+        "examples": 7326,
+        "seconds": 3.789438017000066,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 7,
+      "train": {
+        "loss": 1.7083509678969446,
+        "accuracy": 0.42418589131061263,
+        "examples": 65931,
+        "seconds": 75.89865256600001,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.8652312622153626,
+        "accuracy": 0.3834288834288834,
+        "examples": 7326,
+        "seconds": 3.8183522669999093,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 8,
+      "train": {
+        "loss": 1.6677435011264217,
+        "accuracy": 0.4404453140404362,
+        "examples": 65931,
+        "seconds": 76.09858412099993,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.7191301939951538,
+        "accuracy": 0.42164892164892165,
+        "examples": 7326,
+        "seconds": 3.78277339400006,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 9,
+      "train": {
+        "loss": 1.6262505667236131,
+        "accuracy": 0.4581304697335093,
+        "examples": 65931,
+        "seconds": 76.69776672699993,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.8989111306463602,
+        "accuracy": 0.37005187005187007,
+        "examples": 7326,
+        "seconds": 3.7467641659999344,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 10,
+      "train": {
+        "loss": 1.58829277553403,
+        "accuracy": 0.47636165081676296,
+        "examples": 65931,
+        "seconds": 75.87587853899993,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.601715280552103,
+        "accuracy": 0.444990444990445,
+        "examples": 7326,
+        "seconds": 3.7786817520000113,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 11,
+      "train": {
+        "loss": 1.5522870640360464,
+        "accuracy": 0.4917717007174167,
+        "examples": 65931,
+        "seconds": 76.15217727599997,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.763529824130105,
+        "accuracy": 0.39161889161889163,
+        "examples": 7326,
+        "seconds": 3.771515982999972,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 12,
+      "train": {
+        "loss": 1.5236600058683862,
+        "accuracy": 0.503556748722149,
+        "examples": 65931,
+        "seconds": 76.05162754000003,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.943163842084855,
+        "accuracy": 0.3471198471198471,
+        "examples": 7326,
+        "seconds": 3.818112865000103,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 13,
+      "train": {
+        "loss": 1.483926153517842,
+        "accuracy": 0.519998179915366,
+        "examples": 65931,
+        "seconds": 76.16517599500003,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.7338692953831962,
+        "accuracy": 0.4275184275184275,
+        "examples": 7326,
+        "seconds": 3.757999056000017,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 14,
+      "train": {
+        "loss": 1.4648195613935087,
+        "accuracy": 0.527672870121794,
+        "examples": 65931,
+        "seconds": 75.27340336800012,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.5073477973906746,
+        "accuracy": 0.4954954954954955,
+        "examples": 7326,
+        "seconds": 3.801769533999959,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 15,
+      "train": {
+        "loss": 1.430027693222117,
+        "accuracy": 0.5414903459677541,
+        "examples": 65931,
+        "seconds": 75.68989950700006,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.4528123395806807,
+        "accuracy": 0.5117390117390117,
+        "examples": 7326,
+        "seconds": 3.792749330999868,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 16,
+      "train": {
+        "loss": 1.4089382808975928,
+        "accuracy": 0.547390453656095,
+        "examples": 65931,
+        "seconds": 75.79979875699996,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.47131883098947,
+        "accuracy": 0.5085995085995086,
+        "examples": 7326,
+        "seconds": 3.7956936200000655,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 17,
+      "train": {
+        "loss": 1.3866310093013798,
+        "accuracy": 0.5559903535514401,
+        "examples": 65931,
+        "seconds": 75.96604693099994,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.440397484915002,
+        "accuracy": 0.5253890253890254,
+        "examples": 7326,
+        "seconds": 3.7822379340000225,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 18,
+      "train": {
+        "loss": 1.3682155351369316,
+        "accuracy": 0.5621938086787702,
+        "examples": 65931,
+        "seconds": 75.22611690600002,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.373076704203871,
+        "accuracy": 0.5506415506415506,
+        "examples": 7326,
+        "seconds": 3.7502375960000336,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 19,
+      "train": {
+        "loss": 1.3479441795523277,
+        "accuracy": 0.5693224734950175,
+        "examples": 65931,
+        "seconds": 75.99903054300012,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.3990675717665464,
+        "accuracy": 0.5630630630630631,
+        "examples": 7326,
+        "seconds": 3.7874248310001803,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    },
+    {
+      "epoch": 20,
+      "train": {
+        "loss": 1.3265118267189335,
+        "accuracy": 0.5808951782924573,
+        "examples": 65931,
+        "seconds": 75.5193556019999,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      },
+      "validation": {
+        "loss": 1.6067108786434805,
+        "accuracy": 0.46996996996997,
+        "examples": 7326,
+        "seconds": 3.7898917740001252,
+        "gpu_only_energy_j": null,
+        "peak_cuda_allocated_bytes": null
+      }
+    }
+  ],
+  "test": {
+    "loss": 1.5129825856396957,
+    "accuracy": 0.5152120467117394,
+    "examples": 26032,
+    "seconds": 13.441994364000038,
+    "gpu_only_energy_j": null,
+    "peak_cuda_allocated_bytes": null
+  },
+  "test_checkpoint_epoch": 20,
+  "serialized_weights_bytes": 86835,
+  "gpu_only_energy_source": "NVML cumulative GPU-device counter; null when unavailable",
+  "whole_device_energy_j": {
+    "status": "pending",
+    "value": null
+  }
+}

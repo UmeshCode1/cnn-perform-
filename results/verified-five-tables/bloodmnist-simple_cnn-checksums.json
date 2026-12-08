@@ -1,0 +1,8 @@
+{
+  "checkpoint.pt": "8b2f5ee6a65a4732055fcccdda13c922acaf4a74bfb8fa714fe2aee324b30513",
+  "config.json": "0a8878dc84c79b33203676c170f4a16b86d7ca190d5fa0e5fe00378adcaf2e86",
+  "metrics.csv": "560f0362fb6fb6ec54a6f6bf05b1e269c78a797f9738e3471a4b314825bee8cd",
+  "result.json": "3f404dc28837ad860568dbf4c8aaacf9c2db2a1e45c45c5831c798cadaed57df",
+  "splits.json": "a7c1e43dad0d07781b0eef4fa7f359394f6c495828bd90cb797c39e27207f0f7",
+  "weights.pt": "ab1adc6d28166a89cf4c2f785e680cfc76882895078b395ce6243cf45e8de411"
+}
