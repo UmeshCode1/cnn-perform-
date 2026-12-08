@@ -3,6 +3,7 @@ import unittest
 import torch
 
 from cnnbench.compression import materialize_masks, prune_mobilenet, prune_registered_channels
+from cnnbench.inference import prepare_precision
 from cnnbench.registry import model_for
 
 
@@ -57,3 +58,15 @@ class CompressionTests(unittest.TestCase):
         self.assertEqual(project[0].out_channels, source.features[2][0].block[-1][0].out_channels)
         with torch.inference_mode():
             self.assertEqual(variant(torch.zeros(2, 3, 32, 32)).shape, (2, 10))
+
+    def test_shufflenet_quantized_pool_can_feed_linear_classifier(self):
+        if not {"x86", "fbgemm", "onednn"}.intersection(torch.backends.quantized.supported_engines):
+            self.skipTest("Static INT8 backend unavailable")
+        torch.set_num_threads(1)
+        arch = "shufflenet_v2_x1_0"
+        source = model_for(arch, 10).eval()
+        variant, _, _ = prune_registered_channels(source, arch, 0.3)
+        images = torch.randn(2, 3, 32, 32)
+        converted = prepare_precision(variant, "int8", torch.device("cpu"), [images])
+        with torch.inference_mode():
+            self.assertEqual(converted(images).shape, (2, 10))

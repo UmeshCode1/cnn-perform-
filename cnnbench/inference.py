@@ -3,6 +3,7 @@ import statistics
 import time
 
 import torch
+from torchvision.models.shufflenetv2 import ShuffleNetV2
 
 from .baseline import sync
 from .telemetry import gpu_energy_counter
@@ -10,6 +11,27 @@ from .telemetry import gpu_energy_counter
 
 class UnsupportedPrecision(ValueError):
     pass
+
+
+def preserve_shufflenet_pool_rank(graph_model):
+    """Keep the quantized spatial mean 4-D until the classifier flatten."""
+    for node in graph_model.graph.nodes:
+        if node.op != "call_method" or node.target != "mean" or len(node.args) != 2:
+            continue
+        if not isinstance(node.args[1], (list, tuple)) or tuple(node.args[1]) != (2, 3):
+            continue
+        consumers = list(node.users)
+        node.kwargs = {**node.kwargs, "keepdim": True}
+        with graph_model.graph.inserting_after(node):
+            flattened = graph_model.graph.call_method("flatten", (node, 1))
+        for consumer in consumers:
+            consumer.replace_input_with(node, flattened)
+        break
+    else:
+        raise UnsupportedPrecision("Could not identify ShuffleNetV2 spatial pooling in the quantized graph")
+    graph_model.graph.lint()
+    graph_model.recompile()
+    return graph_model
 
 
 def prepare_precision(model, precision, device, calibration=None):
@@ -37,7 +59,10 @@ def prepare_precision(model, precision, device, calibration=None):
             with torch.inference_mode():
                 for images in calibration:
                     prepared(images)
-            return convert_fx(prepared)
+            converted = convert_fx(prepared)
+            if isinstance(model, ShuffleNetV2):
+                return preserve_shufflenet_pool_rank(converted)
+            return converted
         finally:
             torch.backends.quantized.engine = previous
     if precision == "int4":

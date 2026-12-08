@@ -12,7 +12,7 @@ from torch.utils.data import DataLoader
 
 from .baseline import epoch_pass, hashes, write_json
 from .compression import prune_registered_channels, registered_channel_groups
-from .inference import benchmark
+from .inference import benchmark, preserve_shufflenet_pool_rank
 from .kaggle_runner import verify
 from .registry import CLASSES, load_splits, model_for, split_digest
 
@@ -70,6 +70,8 @@ def run(source, data, output, revision, batch_size):
             prepared(images)
             calibrated += len(images)
     model = convert_fx(prepared)
+    if arch == "shufflenet_v2_x1_0":
+        preserve_shufflenet_pool_rank(model)
     invoked = {str(node.target) for node in model.graph.nodes if node.op == "call_module"}
     conv = {name: type(module).__module__ for name, module in model.named_modules()
             if name in invoked and "Conv" in type(module).__name__}
