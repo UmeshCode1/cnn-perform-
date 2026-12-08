@@ -1,6 +1,6 @@
 dataset,table,architecture,condition,target_pruning_percent,precision,training_track,realized_channel_pruning,official_test_accuracy,test_examples,serialized_weights_bytes,whole_device_power_w,status,evidence
 CIFAR-10,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.6989000000000001,10000,9190859,,Measured,mobilenetv2-cifar10-kaggle-pilot
-CIFAR-10,1,ResNet-18,Dense baseline,0,FP32,,,,,,,Pending,
+CIFAR-10,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.7417,10000,44805259,,Measured,cifar10-resnet18-result.json
 CIFAR-10,1,ShuffleNetV2,Dense baseline,0,FP32,,,,,,,Pending,
 CIFAR-10,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
 CIFAR-10,1,SimpleCNN,Dense baseline,0,FP32,,,,,,,Pending,

@@ -39,7 +39,7 @@ def verified(folder):
     return result
 
 
-def collect(base, runs, output):
+def collect(base, runs, output, resnet=None):
     baseline = verified(base)
     source = json.loads((base / "config.json").read_text())
     if (source["model"], source["dataset"]) != ("mobilenet_v2", "cifar10"):
@@ -77,6 +77,16 @@ def collect(base, runs, output):
             raise ValueError("Unexpected MNIST baseline protocol")
         for name in ("config.json", "result.json", "checksums.json", "metrics.csv"):
             (output / f"mnist-simplecnn-{name}").write_bytes((mnist / name).read_bytes())
+    resnet_result = None
+    if resnet is not None:
+        resnet_result = verified(resnet)
+        config = json.loads((resnet / "config.json").read_text())
+        if (config["dataset"], config["model"], config["epochs"], config["image_size"],
+                config["split_sha256"], config.get("recipe", "scratch")) != (
+                "cifar10", "resnet18", 20, 32, source["split_sha256"], "scratch"):
+            raise ValueError("Unexpected ResNet-18 baseline protocol")
+        for name in ("config.json", "result.json", "checksums.json", "metrics.csv"):
+            (output / f"cifar10-resnet18-{name}").write_bytes((resnet / name).read_bytes())
     rows = []
     for dataset in DATASETS:
         for number, (condition, requested, precision) in enumerate(TABLES, 1):
@@ -90,6 +100,8 @@ def collect(base, runs, output):
                         evidence = f"{PILOTS[number-2]}.json"
                 if (dataset, architecture, number) == ("MNIST", "SimpleCNN", 1) and mnist_result:
                     run, evidence = mnist_result, "mnist-simplecnn-result.json"
+                if (dataset, architecture, number) == ("CIFAR-10", "ResNet-18", 1) and resnet_result:
+                    run, evidence = resnet_result, "cifar10-resnet18-result.json"
                 rows.append(dict(dataset=dataset, table=number, architecture=architecture, condition=condition,
                                  target_pruning_percent=requested, precision=precision,
                                  training_track="scratch parent" if run else None,
@@ -147,7 +159,7 @@ def render(rows, output):
         "Earlier 20% pruning with distillation is outside the 30%/50% protocols in these tables.",
     ]
     for i,line in enumerate(notes):
-        text(pdf,36,303-i*18,line,9,color=GRAY)
+        text(pdf,36,280-i*18,line,9,color=GRAY)
     for page,dataset in enumerate(DATASETS,2):
         text(pdf,36,28,f"CNN Optimization Benchmark  |  {page-1:02d} / 09",8,color=GRAY)
         pdf.showPage()
@@ -177,9 +189,10 @@ def main():
     parser.add_argument("baseline",type=Path)
     parser.add_argument("runs",type=Path)
     parser.add_argument("output",type=Path)
+    parser.add_argument("--resnet",type=Path)
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
-    rows=collect(args.baseline,args.runs,args.output)
+    rows=collect(args.baseline,args.runs,args.output,args.resnet)
     with (args.output/"all-datasets-five-tables.csv").open("w",encoding="utf-8",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=rows[0].keys())
         writer.writeheader()

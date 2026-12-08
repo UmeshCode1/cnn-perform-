@@ -1,5 +1,5 @@
 {
-  "all-datasets-five-tables.csv": "052950a9c691a0d1046f06e100921fb77e06e467088e1aa06c310b68ab258007",
+  "all-datasets-five-tables.csv": "4c2e818c3b188e58fa2449d83f9a80c63c20e1348817fce622130e67bd9bd6fd",
   "guided35-mixed-checksums.json": "66aac40ab2da81bf0da595078ee3d31b6dabd374eda15f858d6c4792de6152b7",
   "guided35-mixed-result.json": "23d8fb2833cfc8c2481db50ca3bbba3a7cdd8260487f5e5df22c1543eca6e73c",
   "mnist-simplecnn-checksums.json": "d2f077254f772550354faf4d3179267f4e94a2fd8605c91e53b904dfcf53c152",
@@ -12,7 +12,12 @@
   "structured30-int8.json": "98ff5b109ef55c9f1081d192cabe942d8d41c9b4afe27bd5ea97d19d89461f1a",
   "structured50-int8-source-checksums.json": "8e45e576b108fb80aa3bd3b7d4310647cecb818906332c659e470beacf706d53",
   "structured50-int8.json": "8b8e370de3f39d88f5f9dd621ee26a8a6d9a7917ecc85397d4215f8e247b16dd",
-  "verified-five-tables.pdf": "e23c794dfe2f287452fe909e85cf2d36c7c16d5147640c64308467d6ddb81768",
+  "verified-five-tables.pdf": "9f41b23c7d880c5fccda699dac1ac85a7f0a4367ff95b07f8735b5c9a181c40d",
   "verified-results-with-mnist.xlsx": "f31626ccf4e68074cb8133b156af815d285c5e7c996c0ba8f8cac63e6a6341d5",
-  "verified-results.xlsx": "82210f93e4ff5e2d371f311b251d1c39eb1a487639ef5c8b34a0a1842ce44a20"
+  "verified-results.xlsx": "82210f93e4ff5e2d371f311b251d1c39eb1a487639ef5c8b34a0a1842ce44a20",
+  "cifar10-resnet18-checksums.json": "1f60789adb027224a68994b13c4e5539ab7cf8440a964b9abae6816b4badb867",
+  "cifar10-resnet18-config.json": "9cbb420fcbd1f7867235d1d1dbded896b6266d86ec77f9214915157bf2fa8120",
+  "cifar10-resnet18-metrics.csv": "b340bd199a45c3d8234e7d15c3870c60ca8582d9640e6320a4ff6476b1c77026",
+  "cifar10-resnet18-result.json": "2d3b7393c9f73f8c3c3e5dc2abdeabbf680c18760b8ec61c1298e81a95a94662",
+  "verified-results-with-resnet18.xlsx": "44f328018d9573ade0bf655d20c9cc7b5129b2a4c553355fc27c62513b91f04c"
 }

@@ -2,6 +2,8 @@
 
 Reproducible experiments for CNN training, pruning, quantization, optimizer screening, and hardware profiling. The current measured study uses MobileNetV2 and CIFAR-10. The expanded protocol documents the planned cross-dataset and cross-architecture matrix.
 
+[Find all datasets, graphs, notebooks, and checkpoint links](docs/results-index.md).
+
 ## Executed notebooks
 
 | Notebook | What it contains |
@@ -51,9 +53,9 @@ Use the official [Kaggle CLI authentication guide](https://github.com/Kaggle/kag
 
 ## Five-table report across eight datasets
 
-[Excel results and charts](results/verified-five-tables/verified-results-with-mnist.xlsx) | [PDF](results/verified-five-tables/verified-five-tables.pdf) | [Executed notebook](notebooks/verified-five-tables.ipynb) | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv)
+[Excel results and charts](results/verified-five-tables/verified-results-with-resnet18.xlsx) | [PDF](results/verified-five-tables/verified-five-tables.pdf) | [Executed notebook](notebooks/verified-five-tables.ipynb) | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv)
 
-The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, including five measured MobileNetV2/CIFAR-10 rows and the verified SimpleCNN/MNIST baseline. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
+The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, with seven measured rows and 233 pending. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
 
 
 ## Transfer-learning result: 94.77%

@@ -1,0 +1,14 @@
+{
+  "config.json": "9cbb420fcbd1f7867235d1d1dbded896b6266d86ec77f9214915157bf2fa8120",
+  "epoch-metrics.csv": "b340bd199a45c3d8234e7d15c3870c60ca8582d9640e6320a4ff6476b1c77026",
+  "executed-results.ipynb": "99b9e275426c6ae0af4c3f3cdb75c07789a5b4d2249ad55a85b157bbfb08d63c",
+  "execution.log": "bc15aa976414f423ce96a4713ef9b2632827e7b54805c710bf5b55cf84b76119",
+  "learning-curves.png": "38239098157cb48b6048ae3552eee5c66a7da49efb057983dfdcc99266344c8b",
+  "learning-curves.svg": "90eaf5f34fb9a6350efac8700f741ad6cb0919803f6bc8eaecc3cb796f929b08",
+  "resources.png": "689149bc78930008aaa9cf58ad97aeceb0d40f4ee8e55458f5ca1c999a1736b9",
+  "resources.svg": "0f979bd0c27e2d6c9b7750a81a42a4e93231aeb0843e4816f3e3925227c639f9",
+  "result.json": "2d3b7393c9f73f8c3c3e5dc2abdeabbf680c18760b8ec61c1298e81a95a94662",
+  "results.md": "b8fd67be01f3779368bd1d74850e0dd338aa387c8dfdd3cd47b4b334037aa7df",
+  "source-checksums.json": "ea95e24d7088c3c047ccd3c040a32f859b6e36c44d1ac30b33e4d78680236884",
+  "splits.json": "024bb5501fd279a93b2f6571b137bbadfca55a74c87490c0391fdc0e6e31f91d"
+}
