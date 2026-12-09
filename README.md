@@ -94,6 +94,17 @@ Each run above evaluated all 10,000 official test images. The compression pilot 
 
 The expanded matrix contains 56,160 primary specifications before compatibility exclusions. The expanded matrix has a separate execution status from the completed five-table benchmark. GPU counter energy is reported separately from whole-device energy. Physical edge measurements and full factorial execution remain pending.
 
+## Repository layout
+
+| Location | Contents |
+|---|---|
+| [cnnbench/](cnnbench) | Model and dataset registries, training, compression, profiling, and benchmark execution |
+| [scripts/](scripts) | Experiment orchestration and report generation |
+| [notebooks/](notebooks) | Reproduction notebooks and executed analysis |
+| [results/](results) | Result catalogue, raw evidence, workbooks, figures, and PDF |
+| [docs/](docs) | Experiment protocols, verification boundaries, and source index |
+| [tests/](tests) | Unit and regression tests for the benchmark code |
+
 ## Reproduce the study
 
 Install a compatible PyTorch build for your device and the dependencies in [requirements.txt](requirements.txt). Install [report dependencies](requirements-report.txt) for the executed exports. The optimizer runtime is specified in [requirements-search.txt](requirements-search.txt) and the factorial protocol.
