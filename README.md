@@ -6,7 +6,7 @@
 
 | Resource | Contents |
 |---|---|
-| [Detailed research report](results/research-report/cnn-optimization-research-report.pdf) | Methods, workflow, labeled graphs, all 240 result records, the Kaggle notebook index, and full supplementary tables for transfer compression, optimizer outcomes, and layer sensitivity |
+| [150-page research report](results/research-report/cnn-optimization-research-report.pdf) | 40 dataset/protocol tables, 48 model profiles, 10 optimizer screening profiles, 23 saved notebook outputs, and Kaggle provenance |
 | [Research evidence workbook](results/research-report/cnn-research-evidence.xlsx) | All 240 evidence rows, matched Kaggle notebooks, transfer variants, optimizer winners, Pareto data, and MNIST sensitivity. |
 | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv) and [Excel workbook](results/verified-five-tables/verified-results-240-measured.xlsx) | All 240 measured cells with protocol, accuracy, weight size, and evidence references |
 | [Executed benchmark notebook](notebooks/verified-five-tables.ipynb) and [figure plates](results/verified-five-table-figures/figures.pdf) | Saved tables and plots |

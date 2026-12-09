@@ -1,4 +1,7 @@
-import csv, statistics as st
+import base64
+import csv
+import json
+import statistics as st
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
@@ -90,6 +93,7 @@ img(tmp/"workflow.png",490,105)
 p("Figure 1. Workflow for the scratch baseline and compression study.")
 p("Training used 20 epochs, 32-pixel inputs, seed 3407, batch size 128 and a learning rate of 0.001 under the recorded scratch protocol. Compression used frozen parents and zero fine-tuning epochs. The guided pipeline selects layer settings using validation data and uses training-only quantization calibration. The final evaluations use recorded held-out splits.")
 table([["ID","Protocol","Target"],["T1","Dense FP32 baseline","0%"],["T2","Structured pruning, FP32","30%"],["T3","Structured pruning, static INT8","30%"],["T4","Structured pruning, static INT8","50%"],["T5","Sensitivity-guided pruning, mixed INT8","35%"]],[47,330,90])
+p("Reading guide. Pages 2-29 cover methods, verified results, Kaggle provenance and supplementary studies. Pages 30-69 reproduce the five-table layout for every dataset. Pages 70-117 profile each model and dataset. Pages 118-127 cover the ten optimizer searches. Pages 128-150 reproduce saved notebook outputs.")
 p("Target pruning denotes a requested configuration. The realized fraction and implementation depend on the model and eligible layers. The CSV records realized channel pruning separately.")
 
 page("Baseline accuracy and learning curves")
@@ -277,6 +281,125 @@ for path,label in [
     if path.is_file():
         source_link(path,label)
 p("Reported accuracy, artifact size and timing come from experiment records. Missing power, physical-edge and life-cycle measurements remain unavailable. The numeric break-even equations in the methods section require measured energy and documented scenario inputs before they yield results.")
+
+
+
+# Dataset tables follow the supplied column sequence and retain measurement status.
+protocol_labels = (
+    "Dense FP32 baseline", "Structured channel pruning and FP32",
+    "Structured pruning and static INT8", "High-ratio structured pruning and static INT8",
+    "Sensitivity-guided pruning and mixed INT8",
+)
+provenance_by_key = {(r["dataset"],r["architecture"],int(r["table"])): r for r in provenance}
+for dataset in datasets:
+    for t, label in enumerate(protocol_labels,1):
+        page(f"{dataset} | Table {t}")
+        p(label,"Heading2")
+        detail=[["No.","Architecture","Accuracy","Power (W)","Target","Realized","Precision","MiB"]]
+        for i, model in enumerate(models,1):
+            r=index[dataset,model,t]
+            power=formatted(r,"whole_device_power_w",".2f")
+            detail.append([i,model,f"{acc(dataset,model,t):.2f}%",power,
+                           f'{r["target_pruning_percent"]}%',formatted(r,"realized_channel_pruning",".2%"),
+                           r["precision"],f"{size(dataset,model,t):.3f}"])
+        table(detail,[29,112,60,67,47,60,73,55],8,6)
+        best=max(models,key=lambda m:acc(dataset,m,t))
+        smallest=min(models,key=lambda m:size(dataset,m,t))
+        p(f"Within this table, {best} had the highest observed test accuracy ({acc(dataset,best,t):.2f}%). {smallest} had the smallest serialized weights ({size(dataset,smallest,t):.3f} MiB).")
+        p("Power denotes whole-device watts. A missing observation is shown as n/a. Realized pruning describes the fraction recorded for eligible channels. Device-dependent execution and a single scratch seed limit direct performance and generalization claims.")
+        detail=[["Architecture","Held-out n","Change vs T1 (pp)","Size ratio vs T1","Evidence"]]
+        for model in models:
+            r=provenance_by_key[dataset,model,t]
+            detail.append([model,f'{int(r["test_examples"]):,}',f"{acc(dataset,model,t)-acc(dataset,model,1):+.2f}",
+                           f"{size(dataset,model,1)/size(dataset,model,t):.2f}x",
+                           Paragraph(f'<link href="{r["result_json_url"]}" color="#254b75">Result JSON</link>',cell_style)])
+        table(detail,[115,92,111,111,74],8,5)
+
+for number,(dataset,model) in enumerate(pairs,1):
+    page(f"Model profile | {dataset} / {model}")
+    ts=range(1,6)
+    accuracies=[acc(dataset,model,t) for t in ts]
+    sizes=[size(dataset,model,t) for t in ts]
+    fig,axes=plt.subplots(1,2,figsize=(8.4,2.8),layout="constrained")
+    labels=[f"T{t}" for t in ts]
+    for ax,values,unit in zip(axes,(accuracies,sizes),("Held-out accuracy (%)","Serialized weights (MiB)")):
+        ax.bar(labels,values,color=palette)
+        ax.set_ylabel(unit)
+        ax.grid(axis="y",alpha=.18)
+    axes[0].set_ylim(0,101)
+    path=tmp/f"pair-{number:02}.png"
+    fig.savefig(path,dpi=145)
+    plt.close(fig)
+    img(path,485,205)
+    p("The plots show the five observed results from the same dataset and architecture. Accuracy uses a common 0-100% axis. Size uses a zero-based axis in MiB.")
+    detail=[["Protocol","Accuracy","Test n","Weights (MiB)","Change (pp)","Evidence"]]
+    for t in ts:
+        r=provenance_by_key[dataset,model,t]
+        refs=f'<link href="{r["result_json_url"]}" color="#254b75">JSON</link>'
+        if r["kaggle_output"]:
+            href=r["kaggle_output"].split(" | ")[0]
+            refs+=f'  <link href="{href}" color="#254b75">Kaggle</link>'
+        detail.append([f"T{t}",f"{accuracies[t-1]:.2f}%",f'{int(r["test_examples"]):,}',
+                       f"{sizes[t-1]:.3f}",f"{accuracies[t-1]-accuracies[0]:+.2f}",Paragraph(refs,cell_style)])
+    table(detail,[66,74,65,98,98,98],8,5)
+    best=max(range(1,5),key=accuracies.__getitem__)
+    compact=min(range(1,5),key=sizes.__getitem__)
+    p(f"Among the four compressed variants, T{best+1} had the highest measured accuracy ({accuracies[best]:.2f}%). T{compact+1} had the smallest serialized weights ({sizes[compact]:.3f} MiB). Its accuracy changed by {accuracies[compact]-accuracies[0]:+.2f} percentage points relative to T1.")
+
+convergence=source_rows(screen/"convergence.csv")
+for algorithm in ("ALO","WOA","MGO","GOA","GWO","GMO","MVO","MFO","SCA","AOA"):
+    page(f"Optimizer profile | {algorithm}")
+    group=[r for r in winners if r["algorithm"]==algorithm]
+    assert len(group)==5
+    fig,ax=plt.subplots(figsize=(8.1,3.2),layout="constrained")
+    for r in group:
+        seed=r["seed"]
+        curve=[point for point in convergence if (point["algorithm"],point["seed"])==(algorithm,seed)]
+        assert len(curve)==int(r["evaluations"])
+        ax.step([int(point["evaluation"]) for point in curve],
+                [float(point["best_objective"]) for point in curve],where="post",label=seed,lw=1)
+    ax.set(xlabel="Measured-catalogue lookups",ylabel="Best observed objective (lower is better)",xscale="log")
+    ax.legend(title="Seed",ncol=5,fontsize=8)
+    ax.grid(alpha=.18)
+    path=tmp/f"optimizer-{algorithm}.png"
+    fig.savefig(path,dpi=150)
+    plt.close(fig)
+    img(path,485,236)
+    detail=[["Seed","Lookups","Selected candidate","Score","Validation acc."]]
+    for r in group:
+        detail.append([r["seed"],r["evaluations"],Paragraph(r["candidate_id"],cell_style),formatted(r,"objective",".5f"),formatted(r,"validation_accuracy",".2%")])
+    table(detail,[60,65,185,76,110],8,5)
+    p(f"Mean terminal objective across the five recorded seeds was {st.mean(float(r['objective']) for r in group):.5f}. The curves reuse a catalogue of 18 measured candidates. Each algorithm profile covers MobileNetV2 and CIFAR-10 validation screening. The full 480-combination optimizer campaign remains a separate execution scope.")
+    source_link(screen/"convergence.csv","Full lookup-by-lookup screening records")
+
+notebook_paths=[
+    Path("notebooks/verified-five-tables.ipynb"),
+    Path("notebooks/transfer-compression-cpu-results.ipynb"),
+    Path("notebooks/transfer-compression-kaggle-t4-results.ipynb"),
+    Path("notebooks/layerwise-and-ablation-results.ipynb"),
+    root/"mobilenetv2-cifar10-kaggle-pilot"/"executed-results.ipynb",
+    root/"mobilenetv2-cifar10-transfer"/"executed-results.ipynb",
+    screen/"executed-results.ipynb",
+    root/"simplecnn-mnist-cpu-baseline"/"executed-results.ipynb",
+]
+notebook_count=0
+for notebook_path in notebook_paths:
+    notebook=json.loads(notebook_path.read_text(encoding="utf-8"))
+    for cell_number,cell in enumerate(notebook["cells"],1):
+        for output_number,output in enumerate(cell.get("outputs",[]),1):
+            png=output.get("data",{}).get("image/png")
+            if not png:
+                continue
+            notebook_count+=1
+            page(f"Executed notebook output | {notebook_count:02}")
+            label=(notebook_path.stem if notebook_path.parent.name=="notebooks" else notebook_path.parent.name)
+            p(label.replace("-"," "),"Heading2")
+            p(f"Notebook cell {cell_number}, output {output_number}. The image below comes directly from the saved executed notebook output.")
+            path=tmp/f"saved-notebook-output-{notebook_count:02}.png"
+            path.write_bytes(base64.b64decode("".join(png)))
+            img(path,500,485)
+            source_link(notebook_path,"Open the executed notebook and its saved outputs")
+assert notebook_count==23
 
 
 def footer(canvas,doc):

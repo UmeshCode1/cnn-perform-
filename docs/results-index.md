@@ -6,7 +6,7 @@ The master tables cover 48 dense baseline cells and 192 compression cells. 48 de
 
 | Evidence | What is included |
 |---|---|
-| [Detailed research report](../results/research-report/cnn-optimization-research-report.pdf) | Methods, workflow diagram, comparison graphs, measurement boundaries, and complete dataset tables. |
+| [150-page research report](../results/research-report/cnn-optimization-research-report.pdf) | Dataset tables, model profiles, ten optimizer screening profiles, Kaggle evidence, and saved notebook outputs. |
 | [Research evidence workbook](../results/research-report/cnn-research-evidence.xlsx) and [provenance CSV](../results/research-report/experiment-provenance.csv) | Per-cell result links and SHA-256 digests, matched Kaggle outputs, and selected supplementary data. |
 | [Master CSV](../results/verified-five-tables/all-datasets-five-tables.csv) | 240 scratch-track protocol rows across eight datasets. 240 measured and 0 pending. |
 | [Master Excel workbook](../results/verified-five-tables/verified-results-240-measured.xlsx), [PDF](../results/verified-five-tables/verified-five-tables.pdf), [executed notebook](../notebooks/verified-five-tables.ipynb) | The same coverage with dataset tables and the workbook's accuracy and size charts. |
