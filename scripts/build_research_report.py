@@ -76,7 +76,8 @@ def page(title):
     if story: story.append(PageBreak())
     p(title,"Heading1")
 def link(path,label):
-    return f'<link href="https://github.com/UmeshCode1/cnn-perform-/blob/1101428a23ab662e28a6765853e128b00884cbc7/{path}" color="#254b75">{label}</link>'
+    revision = "main" if path.startswith(("docs/", "results/research-report/")) else "1101428a23ab662e28a6765853e128b00884cbc7"
+    return f'<link href="https://github.com/UmeshCode1/cnn-perform-/blob/{revision}/{path}" color="#254b75">{label}</link>'
 figures=root/"verified-five-table-figures"
 transfer=root/"mobilenetv2-transfer-compression-kaggle-t4"
 screen=root/"mobilenetv2-ten-optimizer-screening"
@@ -191,6 +192,92 @@ for dataset in datasets:
         proof.append([r["architecture"],"T"+r["table"],f'{float(r["official_test_accuracy"]):.2%}',
                       f'{int(r["test_examples"]):,}',f'{int(r["serialized_weights_bytes"]):,}',Paragraph(links,cell_style)])
     table(proof,[115,51,67,66,93,94],8,3)
+
+
+def source_rows(path):
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def source_link(path, label):
+    p(link(path.as_posix(), label))
+
+
+def formatted(record, field, pattern, scale=1):
+    value = record.get(field)
+    return format(float(value)*scale, pattern) if value not in ("", None) else "n/a"
+
+
+for directory, platform in ((transfer, "Kaggle Tesla T4"),
+                            (root/"mobilenetv2-transfer-compression", "CPU and RTX 4050")):
+    path = directory/"variants.csv"
+    variants = source_rows(path)
+    for start in range(0, len(variants), 22):
+        page(f"Transfer compression data | {platform}")
+        p(f"Rows {start+1} to {min(start+22,len(variants))} of {len(variants)}. CIFAR-10 official test accuracy. Latency is batch-1. Target and realized values use the eligible channels or weights defined by each method. GPU energy is the recorded profiling-window total in joules.")
+        detail=[["Device / method","Prec.","Target","Realized","Accuracy","MiB","p50 ms","p95 ms","GPU J"]]
+        for r in variants[start:start+22]:
+            label=Paragraph(f'{r["device"]} / {r["method"]}',cell_style)
+            detail.append([label,r["precision"],formatted(r,"target_percent",".1f")+"%",
+                           formatted(r,"achieved_fraction",".1%",1),formatted(r,"test_accuracy",".2%"),
+                           formatted(r,"weights_bytes",".3f",2**-20),formatted(r,"median_ms",".3f"),
+                           formatted(r,"p95_ms",".3f"),formatted(r,"gpu_energy_j",".3f")])
+        table(detail,[110,47,47,53,55,50,45,45,52],8,4)
+        source_link(path,"Full-precision variant data")
+        source_link(directory/"raw-latency.csv","Raw per-inference latency observations")
+
+winners_path = screen/"winners.csv"
+winners = source_rows(winners_path)
+for start in range(0,len(winners),25):
+    page("Optimizer screening | Seed-level outcomes")
+    p(f"Rows {start+1} to {min(start+25,len(winners))} of {len(winners)}. The objective is the recorded screening score, with smaller values preferred. Accuracy uses the validation split. Each search used 660 catalogue lookups.")
+    detail=[["Algorithm","Seed","Lookups","Candidate selected","Score","Val. acc.","p50 ms","MiB"]]
+    for r in winners[start:start+25]:
+        detail.append([r["algorithm"],r["seed"],r["evaluations"],Paragraph(r["candidate_id"],cell_style),
+                       formatted(r,"objective",".5f"),formatted(r,"validation_accuracy",".2%"),
+                       formatted(r,"latency_s",".3f",1000),formatted(r,"weights_bytes",".3f",2**-20)])
+    table(detail,[58,42,45,135,60,56,52,56],8,3)
+    source_link(winners_path,"Seed-level source CSV")
+    source_link(screen/"convergence.csv","Full recorded convergence data")
+    source_link(screen/"candidates.csv","Measured candidate catalogue")
+
+page("Optimizer screening | Exact Pareto archive")
+pareto_path=screen/"pareto.csv"
+p("Each row is a nondominated measured catalogue candidate for validation error, latency and serialized weight size. Latency is shown in milliseconds. The Pareto set applies to this measured screening catalogue.")
+detail=[["Candidate","Target","Realized","Prec.","Val. acc.","p50 ms","MiB"]]
+for r in source_rows(pareto_path):
+    detail.append([Paragraph(r["candidate_id"],cell_style),formatted(r,"target_fraction",".1%"),
+                   formatted(r,"achieved_fraction",".1%"),r["precision"],formatted(r,"validation_accuracy",".2%"),
+                   formatted(r,"latency_s",".3f",1000),formatted(r,"weights_bytes",".3f",2**-20)])
+table(detail,[137,59,62,48,69,62,67],8,4)
+source_link(pareto_path,"Full-precision Pareto CSV")
+
+page("Layer sensitivity | MobileNetV2 on MNIST")
+layer_path=root/"mnist-mobilenetv2-layer-results"/"layers.csv"
+p("Each FP32 probe independently prunes an eligible block and evaluates validation accuracy. Accuracy change is measured relative to the unpruned parent. The guided ratio records the allocation selected by the guided procedure.")
+detail=[["Layer","Channels","Target","Realized","Validation","Change (pp)","Guided ratio"]]
+for r in source_rows(layer_path):
+    detail.append([r["layer"],r["original_channels"],formatted(r,"target_ratio",".1%"),
+                   formatted(r,"realized_ratio",".1%"),formatted(r,"validation_accuracy",".2%"),
+                   formatted(r,"validation_accuracy_impact_pp","+.3f"),formatted(r,"guided_ratio",".1%")])
+table(detail,[86,64,62,62,75,76,79],8,4)
+source_link(layer_path,"Full-precision layer sensitivity CSV")
+
+page("Raw data and reproducibility")
+p("The PDF presents the complete five-table result register and the supplementary tables above. The linked machine-readable files preserve full precision, individual timing samples, epoch metrics and screening histories.")
+for path,label in [
+    (source/"all-datasets-five-tables.csv","240-cell master CSV"),
+    (out/"experiment-provenance.csv","Per-cell Kaggle and GitHub evidence links"),
+    (Path("notebooks/verified-five-tables.ipynb"),"Executed benchmark notebook"),
+    (root/"mobilenetv2-cifar10-transfer"/"results.md","Transfer training results and source records"),
+    (root/"mobilenetv2-transfer-compression-cpu"/"results.md","CPU compression grid and INT8 evidence"),
+    (screen/"protocol.json","Optimizer screening configuration"),
+    (Path("docs/experiment-evidence.md"),"Verification and reproduction commands"),
+]:
+    if path.is_file():
+        source_link(path,label)
+p("Reported accuracy, artifact size and timing come from experiment records. Missing power, physical-edge and life-cycle measurements remain unavailable. The numeric break-even equations in the methods section require measured energy and documented scenario inputs before they yield results.")
+
 
 def footer(canvas,doc):
     canvas.setStrokeColor(colors.HexColor("#cbd7e4"))

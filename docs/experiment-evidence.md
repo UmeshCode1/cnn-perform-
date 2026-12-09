@@ -45,7 +45,7 @@ Reproduce the training diagnostic with the pinned revision recorded in the publi
 
 [Executed GPU notebook](../results/mobilenetv2-cifar10-kaggle-pilot/executed-results.ipynb) | [Results and graphs](../results/mobilenetv2-cifar10-kaggle-pilot/results.md) | [Raw metrics](../results/mobilenetv2-cifar10-kaggle-pilot/epoch-metrics.csv)
 
-The 20-epoch from-scratch baseline completed and passed artifact verification. It achieved 69.89% accuracy on the official test set. An accuracy above 92% remains a target for a separate training protocol. GPU counter energy and CUDA allocation are available for this pilot. Whole-device energy and physical edge performance remain pending.
+The 20-epoch from-scratch baseline completed and passed artifact verification. It achieved 69.89% accuracy on the official test set. The separate MobileNetV2 CIFAR-10 transfer protocol achieved 94.77% on the official test set. [Transfer run evidence](../results/mobilenetv2-cifar10-transfer/results.md) GPU counter energy and CUDA allocation are available for this pilot. Whole-device energy and physical edge performance remain pending.
 
 ## Evidence audit
 
