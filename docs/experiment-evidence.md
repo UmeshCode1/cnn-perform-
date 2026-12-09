@@ -45,7 +45,7 @@ Reproduce the training diagnostic with the pinned revision recorded in the publi
 
 [Executed GPU notebook](../results/mobilenetv2-cifar10-kaggle-pilot/executed-results.ipynb) | [Results and graphs](../results/mobilenetv2-cifar10-kaggle-pilot/results.md) | [Raw metrics](../results/mobilenetv2-cifar10-kaggle-pilot/epoch-metrics.csv)
 
-The 20-epoch from-scratch baseline completed and passed artifact verification. It achieved 69.89% accuracy on the official test set. The separate MobileNetV2 CIFAR-10 transfer protocol achieved 94.77% on the official test set. [Transfer run evidence](../results/mobilenetv2-cifar10-transfer/results.md) GPU counter energy and CUDA allocation are available for this pilot. Whole-device energy and physical edge performance remain pending.
+The 20-epoch from-scratch baseline completed and passed artifact verification. It achieved 69.89% accuracy on the official test set. The separate MobileNetV2 CIFAR-10 transfer protocol achieved 94.77% on the official test set. GPU counter energy and CUDA allocation are available for the scratch pilot. Whole-device energy and physical edge performance remain pending. [Transfer run evidence](../results/mobilenetv2-cifar10-transfer/results.md)
 
 ## Evidence audit
 
@@ -53,7 +53,7 @@ Recomputed checksums for all three published bundles and compared the published 
 
 For both executed notebooks, verified the notebook schema, execution counts, test value agreement with the raw CSV, and byte-for-byte agreement between embedded PNGs and published figures. The INT8 pilot records the verified dense parent's bundle digest. Its saved state contains 52 signed INT8 tensors. Runtime operator-by-operator coverage has not been profiled.
 
-The published results comprise one CPU diagnostic, one GPU baseline, and one compression pilot. They do not establish optimizer rankings, reproducibility across seeds, a causal compression speedup, physical-edge performance, or a life-cycle carbon total. The expanded matrix contains 56,160 unique primary and 5,616 unique supplementary specifications.
+The pilot audit above covers one CPU diagnostic, one GPU baseline, and one compression pilot. The subsequent five-table campaign published 240 measured cells. [Complete research package](../results/research-report/README.md) They do not establish optimizer rankings, reproducibility across seeds, a causal compression speedup, physical-edge performance, or a life-cycle carbon total. The expanded matrix contains 56,160 unique primary and 5,616 unique supplementary specifications.
 
 ## Layer-wise and architecture results
 

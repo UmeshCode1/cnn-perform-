@@ -2,6 +2,8 @@
 
 Verified snapshot published 9 December 2026. Results keep their original dataset, training track, precision, and device labels.
 
+See the [report downloads and page guide](../results/research-report/README.md) for the PDF, Excel workbook, and integrity manifest.
+
 The master tables cover 48 dense baseline cells and 192 compression cells. 48 dense baselines and 192 compression variants have measurements. The 480-combination optimizer benchmark is a separate experiment manifest.
 
 | Evidence | What is included |

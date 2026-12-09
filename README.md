@@ -4,6 +4,8 @@
 
 ## Start here
 
+[Report downloads and page guide](results/research-report/README.md) · [Direct PDF download](https://raw.githubusercontent.com/UmeshCode1/cnn-perform-/main/results/research-report/cnn-optimization-research-report.pdf)
+
 | Resource | Contents |
 |---|---|
 | [150-page research report](results/research-report/cnn-optimization-research-report.pdf) | 40 dataset/protocol tables, 48 model profiles, 10 optimizer screening profiles, 23 saved notebook outputs, and Kaggle provenance |
