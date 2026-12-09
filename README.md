@@ -1,5 +1,9 @@
 # CNN Optimization Benchmark
 
+![Animated workflow for the CNN benchmark by Umesh Patel. 240 verified results across 8 datasets and 6 architectures.](docs/assets/benchmark-overview.gif)
+
+**Research project by [Umesh Patel](https://github.com/UmeshCode1).** [Static overview](docs/assets/benchmark-overview.png) · [How to cite](CITATION.cff) · [MIT license](LICENSE)
+
 A reproducible study of how pruning and quantization affect CNN accuracy and serialized weight size, with separate experiments for transfer learning, hardware profiling, and optimizer screening.
 
 [Download the 150-page PDF](https://raw.githubusercontent.com/UmeshCode1/cnn-perform-/main/results/research-report/cnn-optimization-research-report.pdf) · [Download Excel](https://raw.githubusercontent.com/UmeshCode1/cnn-perform-/main/results/research-report/cnn-research-evidence.xlsx) · [Open the executed notebook](notebooks/verified-five-tables.ipynb)
@@ -83,3 +87,9 @@ The PDF builder reads the committed evidence and regenerates the report in `resu
 | [results/](results) | Reports, tables, figures, and original result bundles |
 | [docs/](docs) | Methodology, evidence index, and measurement boundaries |
 | [tests/](tests) | Benchmark code checks |
+
+## Citation and license
+
+Cite Umesh Patel and the [CNN Optimization Benchmark](CITATION.cff) when using the project. Include the commit or artifact revision used in your analysis.
+
+The repository's original software is released under the [MIT License](LICENSE). Third-party datasets, pretrained model weights, packages, and hosted notebook artifacts remain subject to their applicable terms.
