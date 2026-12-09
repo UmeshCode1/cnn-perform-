@@ -8,6 +8,8 @@ A reproducible study of how pruning and quantization affect CNN accuracy and ser
 
 [Download the 150-page PDF](https://raw.githubusercontent.com/UmeshCode1/cnn-perform-/main/results/research-report/cnn-optimization-research-report.pdf) · [Download Excel](https://raw.githubusercontent.com/UmeshCode1/cnn-perform-/main/results/research-report/cnn-research-evidence.xlsx) · [Open the executed notebook](notebooks/verified-five-tables.ipynb)
 
+[Protocol](#five-table-protocol) · [Figures](#figures-and-analyses) · [Kaggle evidence](#kaggle-evidence-and-measurement-scope) · [Reproduce](#reproduce-the-analysis) · [Citation and license](#citation-and-license)
+
 ## Results at a glance
 
 | Study | Verified result | Evidence |
@@ -48,6 +50,10 @@ flowchart LR
 ```
 
 ## Figures and analyses
+
+![Kaggle T4 comparison of held-out accuracy, median latency, and serialized weights for dense FP32, dense FP16, and 40% unstructured FP16](docs/assets/t4-transfer-comparison.png)
+
+Dense FP16 retained **94.74%** held-out accuracy and reduced serialized weights from **8.77 MiB to 4.43 MiB**. Median batch-1 latency increased from **4.51 ms to 5.49 ms** on the T4. [Full T4 variant table](results/mobilenetv2-transfer-compression-kaggle-t4/variants.csv)
 
 ![Held-out accuracy and serialized weight size across five protocols](results/verified-five-table-figures/accuracy-and-weights.png)
 
