@@ -54,6 +54,7 @@ axes[0].axhline(0,color="#24354a",ls="--",lw=.8)
 fig.savefig(tmp/"paired.png",dpi=210); plt.close(fig)
 
 styles = getSampleStyleSheet()
+cell_style = styles['BodyText'].clone('EvidenceCell',fontSize=8,leading=9,spaceBefore=0)
 styles["Normal"].fontSize=10
 styles["Normal"].leading=15
 styles["Heading1"].textColor=colors.HexColor("#152b46")
@@ -61,9 +62,9 @@ styles["Heading2"].textColor=colors.HexColor("#254b75")
 story=[]
 def p(s,style="Normal"):
     story.extend([Paragraph(s,styles[style]),Spacer(1,8)])
-def table(data,widths,fs=9):
+def table(data,widths,fs=9,padding=7):
     t=Table(data,colWidths=widths,repeatRows=1)
-    t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#254b75")),("TEXTCOLOR",(0,0),(-1,0),colors.white),("FONTNAME",(0,0),(-1,0),"Helvetica-Bold"),("FONTSIZE",(0,0),(-1,-1),fs),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.HexColor("#eef3f8"),colors.white]),("TOPPADDING",(0,0),(-1,-1),7),("BOTTOMPADDING",(0,0),(-1,-1),7)]))
+    t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#254b75")),("TEXTCOLOR",(0,0),(-1,0),colors.white),("FONTNAME",(0,0),(-1,0),"Helvetica-Bold"),("FONTSIZE",(0,0),(-1,-1),fs),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.HexColor("#eef3f8"),colors.white]),("TOPPADDING",(0,0),(-1,-1),padding),("BOTTOMPADDING",(0,0),(-1,-1),padding)]))
     story.extend([t,Spacer(1,13)])
 def img(path,w=490,max_height=300):
     item=Image(str(path))
@@ -149,6 +150,47 @@ for start in range(0,8,2):
     for d in datasets[start:start+2]:
         p(d,"Heading2")
         table([["Architecture","T1","T2","T3","T4","T5"]]+[[m]+[f"{acc(d,m,t):.2f} / {size(d,m,t):.3f}" for t in range(1,6)] for m in models],[108,76,76,76,76,76],8.3)
+
+
+provenance = list(csv.DictReader((out / "experiment-provenance.csv").open(encoding="utf-8")))
+assert {(r["dataset"], r["architecture"], int(r["table"]), r["official_test_accuracy"])
+        for r in provenance} == {(r["dataset"], r["architecture"], int(r["table"]), r["official_test_accuracy"])
+                                  for r in rows}
+cloud = {}
+for r in provenance:
+    for slug in filter(None, r["kaggle_runs"].split(" | ")):
+        cloud.setdefault(slug, []).append(r)
+page("Kaggle execution and artifact verification")
+p(f"The evidence index links {sum(bool(r['kaggle_runs']) for r in provenance)} of the 240 cells to {len(cloud)} Kaggle notebooks. For archived cloud bundles, the published result JSON hash matches the archived manifest. The MobileNetV2 and ResNet-18 CIFAR-10 pilot links come from their published experiment documentation.")
+p("The remaining cells retain their individual result JSON links. A missing Kaggle link alone cannot establish where the job ran. Private notebook output may require signing in with the owner account.")
+p("Kaggle GPU workers ran baseline batches where available. CPU notebooks handled platform-compatible compression and selected checkpointed VGG-16 runs. Each resumed stage consumed the preceding stage checkpoint after verifying its SHA-256 digest. The final stage produced the baseline bundle and the compression run recorded the source checksum.")
+p("Audit trail","Heading2")
+p("1. Find the dataset, architecture and protocol in the master CSV or the Excel workbook. 2. Open the linked result JSON to inspect metrics, environment and lineage. 3. For a linked cloud run, use the corresponding Kaggle output to locate original artifacts. 4. Compare the downloaded files with the manifest before reproducing a result.")
+p("The Kaggle index lists notebooks associated with verified cells. Intermediate checkpoint notebooks are described as stages of a baseline and do not add result cells. Supplementary MobileNetV2 transfer and T4 notebooks are linked separately in the GitHub research index.")
+p(link("docs/results-index.md","Research index and supplementary Kaggle runs"))
+
+for offset in range(0,len(cloud),18):
+    page(f"Kaggle notebook index {offset//18+1}")
+    mapped = [["Kaggle output", "Dataset", "Linked cells"]]
+    for slug in sorted(cloud)[offset:offset+18]:
+        group=cloud[slug]
+        mapped.append([Paragraph(f'<link href="https://www.kaggle.com/code/ummeshpatel/{slug}/output" color="#254b75">{slug}</link>',styles["BodyText"]),
+                       ", ".join(sorted({r["dataset"] for r in group})),str(len(group))])
+    table(mapped,[307,105,72],8)
+    p("Counts show result cells linked to each notebook. A result may have more than one archived match.")
+
+for dataset in datasets:
+    page(f"Evidence register | {dataset}")
+    p("All 30 result cells for this dataset. Accuracy is held-out. Weight values are the measured serialized byte counts. Select JSON to see the result record and Kaggle to see the linked notebook output where identified.")
+    proof=[["Architecture","Table","Accuracy","Test n","Weight bytes","Evidence"]]
+    for r in (row for row in provenance if row["dataset"] == dataset):
+        links = f'<link href="{r["result_json_url"]}" color="#254b75">JSON</link>'
+        if r["kaggle_output"]:
+            url = r["kaggle_output"].split(" | ")[0]
+            links += f'  <link href="{url}" color="#254b75">Kaggle</link>'
+        proof.append([r["architecture"],"T"+r["table"],f'{float(r["official_test_accuracy"]):.2%}',
+                      f'{int(r["test_examples"]):,}',f'{int(r["serialized_weights_bytes"]):,}',Paragraph(links,cell_style)])
+    table(proof,[115,51,67,66,93,94],8,3)
 
 def footer(canvas,doc):
     canvas.setStrokeColor(colors.HexColor("#cbd7e4"))

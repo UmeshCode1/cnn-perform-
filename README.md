@@ -7,11 +7,57 @@
 | Resource | Contents |
 |---|---|
 | [Detailed research report](results/research-report/cnn-optimization-research-report.pdf) | Methods, experiment workflow, accuracy heatmap, learning curves, compression trade-offs, hardware evidence, and tables for all eight datasets |
+| [Research evidence workbook](results/research-report/cnn-research-evidence.xlsx) | All 240 evidence rows, matched Kaggle notebooks, transfer variants, optimizer winners, Pareto data, and MNIST sensitivity. |
 | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv) and [Excel workbook](results/verified-five-tables/verified-results-240-measured.xlsx) | All 240 measured cells with protocol, accuracy, weight size, and evidence references |
 | [Executed benchmark notebook](notebooks/verified-five-tables.ipynb) and [figure plates](results/verified-five-table-figures/figures.pdf) | Saved tables and plots |
 | [Research data index](docs/results-index.md) | Raw records, run provenance, checkpoint links, and separate studies |
 
 The separate MobileNetV2 CIFAR-10 transfer study achieved **94.77% held-out accuracy** in FP32. On Kaggle T4, dense FP16 achieved **94.74%** and 40% unstructured FP16 achieved **92.27%**. The five-table benchmark uses the scratch protocol described below.
+
+## Experiment workflow
+
+```mermaid
+flowchart LR
+    A["Dataset and recorded split"] --> B["20-epoch FP32 baseline"]
+    B --> C["Verify parent checkpoint"]
+    C --> D["Four frozen compression protocols"]
+    B --> E["Held-out baseline evaluation"]
+    D --> F["Held-out compression evaluation"]
+    E --> G["Verify checksums and protocol"]
+    F --> G
+    G --> H["CSV, Excel, executed notebook, PDF"]
+```
+
+| Table | Protocol | Nominal pruning target |
+|---|---|---:|
+| T1 | Dense FP32 baseline | 0% |
+| T2 | Structured pruning with FP32 | 30% |
+| T3 | Structured pruning with static INT8 | 30% |
+| T4 | Structured pruning with static INT8 | 50% |
+| T5 | Sensitivity-guided pruning with mixed INT8 | 35% |
+
+## Measured graphs
+
+**Figure 1.** Held-out accuracy in percent and serialized weight size in MiB across the five-table benchmark.
+
+![Held-out test accuracy and serialized weight size](results/verified-five-table-figures/accuracy-and-weights.png)
+
+**Figure 2.** MobileNetV2 CIFAR-10 transfer variants on Kaggle Tesla T4. The horizontal axis shows batch-1 median latency in milliseconds. Accuracy uses the full official test split.
+
+![Kaggle Tesla T4 latency and accuracy](results/mobilenetv2-transfer-compression-kaggle-t4/latency-accuracy.png)
+
+[Coverage](results/verified-five-table-figures/coverage.png) · [Validation curves](results/verified-five-table-figures/validation-curves.png) · [Layer sensitivity](results/verified-five-table-figures/mnist-layer-sensitivity.png) · [Optimizer convergence](results/mobilenetv2-ten-optimizer-screening/convergence.png) · [Pareto archive](results/mobilenetv2-ten-optimizer-screening/pareto.png)
+
+## Kaggle run evidence
+
+The [per-cell provenance CSV](results/research-report/experiment-provenance.csv) links all 240 rows to the published result JSON and its SHA-256 digest. It also links 162 cells to 35 Kaggle notebooks using archived result matches and the documented CIFAR-10 pilot links. Private Kaggle outputs may require owner sign-in. Each cell retains its GitHub evidence link.
+
+| Evidence | Source |
+|---|---|
+| CIFAR-10 scratch pilot | [Kaggle output](https://www.kaggle.com/code/ummeshpatel/cnn-cifar10-pilot-913ac4f/output) |
+| CIFAR-10 MobileNetV2 transfer training | [Kaggle output](https://www.kaggle.com/code/ummeshpatel/cnn-mobilenetv2-cifar10-transfer/output) |
+| Kaggle T4 compression variants | [Kaggle output](https://www.kaggle.com/code/ummeshpatel/cnn-transfer-compression-fp16/output) |
+| All linked Kaggle runs | [Excel Kaggle Runs tab](results/research-report/cnn-research-evidence.xlsx) and the notebook index in the [PDF](results/research-report/cnn-optimization-research-report.pdf) |
 
 ## Executed notebooks
 
