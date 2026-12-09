@@ -32,7 +32,7 @@ CIFAR-10,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,scra
 MNIST,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.9906,10000,9190859,,Measured,mnist-mobilenet_v2-result.json
 MNIST,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.9909,10000,44805259,,Measured,mnist-resnet18-result.json
 MNIST,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.9879,10000,5228571,,Measured,mnist-shufflenet_v2_x1_0-result.json
-MNIST,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
+MNIST,1,VGG-16,Dense baseline,0,FP32,scratch parent,0,0.1135,10000,537216963,,Measured,mnist-vgg16-result.json
 MNIST,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.8831,10000,86835,,Measured,mnist-simplecnn-result.json
 MNIST,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.9689000000000001,10000,16379311,,Measured,mnist-efficientnet_b0-result.json
 MNIST,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.4507,10000,6980107,,Measured,mnist-mobilenet_v2-30-fp32-result.json
