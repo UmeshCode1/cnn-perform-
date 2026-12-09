@@ -122,7 +122,7 @@ SVHN,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,scratch 
 CIFAR-100,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.3407,10000,9652043,,Measured,cifar100-mobilenet_v2-result.json
 CIFAR-100,1,ResNet-18,Dense baseline,0,FP32,scratch parent,0,0.42860000000000004,10000,44989963,,Measured,cifar100-resnet18-result.json
 CIFAR-100,1,ShuffleNetV2,Dense baseline,0,FP32,scratch parent,0,0.3357,10000,5597595,,Measured,cifar100-shufflenet_v2_x1_0-result.json
-CIFAR-100,1,VGG-16,Dense baseline,0,FP32,,,,,,,Pending,
+CIFAR-100,1,VGG-16,Dense baseline,0,FP32,scratch parent,0,0.01,10000,538691907,,Measured,cifar100-vgg16-result.json
 CIFAR-100,1,SimpleCNN,Dense baseline,0,FP32,scratch parent,0,0.2874,10000,110451,,Measured,cifar100-simple_cnn-result.json
 CIFAR-100,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.3395,10000,16840495,,Measured,cifar100-efficientnet_b0-result.json
 CIFAR-100,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.0106,10000,7441291,,Measured,cifar100-mobilenet_v2-30-fp32-result.json

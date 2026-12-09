@@ -1,0 +1,18 @@
+{
+  "model": "vgg16",
+  "dataset": "cifar100",
+  "device": "cpu",
+  "epochs": 20,
+  "seed": 3407,
+  "image_size": 32,
+  "batch_size": 128,
+  "lr": 0.001,
+  "revision": "995037adafe5c02b2b710934d97b1434fd23bb80",
+  "split_sha256": "894c79ab25aec0179fa97464b06fa35b9225fcfa8b5c03ebfa1530f6780e3482",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.11.0+cpu",
+  "torchvision": "0.26.0+cpu",
+  "cuda": null,
+  "gpu": null
+}
