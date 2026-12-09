@@ -1,11 +1,12 @@
 # Research data index
 
-Verified snapshot for 8 December 2026. Results keep their original dataset, training track, precision, and device labels.
+Verified snapshot published 9 December 2026. Results keep their original dataset, training track, precision, and device labels.
 
 The master tables cover 48 dense baseline cells and 192 compression cells. 48 dense baselines and 192 compression variants have measurements. The 480-combination optimizer benchmark is a separate experiment manifest.
 
 | Evidence | What is included |
 |---|---|
+| [Detailed research report](../results/research-report/cnn-optimization-research-report.pdf) | Methods, workflow diagram, comparison graphs, measurement boundaries, and complete dataset tables. |
 | [Master CSV](../results/verified-five-tables/all-datasets-five-tables.csv) | 240 scratch-track protocol rows across eight datasets. 240 measured and 0 pending. |
 | [Master Excel workbook](../results/verified-five-tables/verified-results-240-measured.xlsx), [PDF](../results/verified-five-tables/verified-five-tables.pdf), [executed notebook](../notebooks/verified-five-tables.ipynb) | The same coverage with dataset tables and the workbook's accuracy and size charts. |
 | [Figure plates PDF](../results/verified-five-table-figures/figures.pdf) | Four pages covering protocol coverage, held-out accuracy and weight size, validation learning curves, and MNIST MobileNetV2 pruning sensitivity. |
@@ -20,15 +21,11 @@ The master tables cover 48 dense baseline cells and 192 compression cells. 48 de
 
 Original training checkpoints are available in the corresponding [ResNet-18 Kaggle output](https://www.kaggle.com/code/ummeshpatel/cnn-resnet18-cifar10-20ep/output), [MobileNetV2 scratch output](https://www.kaggle.com/code/ummeshpatel/cnn-cifar10-pilot-913ac4f/output), and [transfer output](https://www.kaggle.com/code/ummeshpatel/cnn-mobilenetv2-cifar10-transfer/output). The [Kaggle compression output](https://www.kaggle.com/code/ummeshpatel/cnn-transfer-compression-fp16/output) retains the T4 variants. Each published result bundle includes a checksum manifest.
 
-## Scratch protocol queue and latest measurements
+## Completed scratch protocol
 
-Table 2-5 compression tests completed for the verified ResNet-18/CIFAR-10 and SimpleCNN/MNIST parents. The table contains 240 verified and 0 pending rows. The 35% guided mixed-INT8 ResNet-18 run achieved 73.07% test accuracy with 7.06 MiB of serialized weights. The 35% SimpleCNN run achieved 39.36%. Both evaluated the full official test split.
+The final snapshot contains 48 trained dense baselines and 192 compression measurements. Runs used recorded local CUDA, Kaggle GPU, or Kaggle CPU environments. The remaining VGG-16 baselines completed through checkpointed stages that preserved the 20-epoch schedule. Their dependent compression runs used the verified parent checkpoints.
 
-The local baseline sweep encountered Windows paging errors. The dataset packages now use Kaggle's free GPU workers. Kaggle permits two concurrent batch sessions on this account. The dispatcher submits the queued dataset packages as slots become available. Completed baselines require independent verification and provide the parents for remaining compression runs. Other architecture-specific adapters still require validation before their compression rows can be executed.
-
-Five additional scratch baselines were verified from Kaggle artifacts. CIFAR-10 ShuffleNetV2 achieved 63.46%. On MNIST, MobileNetV2 reached 99.06%, ResNet-18 99.09%, ShuffleNetV2 98.79%, and EfficientNet-B0 96.89%. Each covers 10,000 official test examples. The VGG-16 MNIST run stopped during CUDA backpropagation and has no measured result.
-
-The VGG-16 retry uses the same 20-epoch scratch protocol and the deterministic pooling fix. The training notebook supports a Colab GPU runtime and writes raw artifacts and plots after execution. [GitHub training notebook](../notebooks/vgg16-mnist-training.ipynb) · [Open in Colab](https://colab.research.google.com/github/UmeshCode1/cnn-perform-/blob/main/notebooks/vgg16-mnist-training.ipynb)
+The master CSV points to evidence for each cell. Consult the recorded split and test count when reproducing a result. For example, 35% guided mixed INT8 achieved 73.07% for CIFAR-10 ResNet-18 and 39.36% for MNIST SimpleCNN, each on its full official test split.
 
 ## MNIST compression results
 

@@ -1,8 +1,17 @@
 # CNN Optimization Benchmark
 
-Reproducible experiments for CNN training, pruning, quantization, optimizer screening, and hardware profiling. The five-table benchmark currently contains 240 measured rows from CIFAR-10, MNIST, Fashion-MNIST, EuroSAT, BloodMNIST, SVHN, and STL-10 across 240 protocol cells. The results index also links to the MobileNetV2 transfer-learning and hardware studies.
+**The five-table benchmark is complete.** All 240 protocol cells are measured across eight datasets, six CNN architectures, and five protocols. The datasets are CIFAR-10, CIFAR-100, MNIST, Fashion-MNIST, SVHN, STL-10, EuroSAT, and BloodMNIST.
 
-[Find all datasets, graphs, notebooks, and checkpoint links](docs/results-index.md).
+## Start here
+
+| Resource | Contents |
+|---|---|
+| [Detailed research report](results/research-report/cnn-optimization-research-report.pdf) | Methods, experiment workflow, accuracy heatmap, learning curves, compression trade-offs, hardware evidence, and tables for all eight datasets |
+| [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv) and [Excel workbook](results/verified-five-tables/verified-results-240-measured.xlsx) | All 240 measured cells with protocol, accuracy, weight size, and evidence references |
+| [Executed benchmark notebook](notebooks/verified-five-tables.ipynb) and [figure plates](results/verified-five-table-figures/figures.pdf) | Saved tables and plots |
+| [Research data index](docs/results-index.md) | Raw records, run provenance, checkpoint links, and separate studies |
+
+The separate MobileNetV2 CIFAR-10 transfer study achieved **94.77% held-out accuracy** in FP32. On Kaggle T4, dense FP16 achieved **94.74%** and 40% unstructured FP16 achieved **92.27%**. The five-table benchmark uses the scratch protocol described below.
 
 ## Executed notebooks
 
@@ -25,7 +34,7 @@ The executed notebooks include saved tables and figures. To rerun the cells, clo
 | [Dense FP32, Kaggle T4, 20 epochs](results/mobilenetv2-cifar10-kaggle-pilot/results.md) | 69.89% | 8.77 MiB |
 | [Structured pruning, distillation, static INT8](results/mobilenetv2-cifar10-structured-int8-pilot/results.md) | 70.41% | 2.13 MiB |
 
-Each run above evaluated all 10,000 official test images. The compression pilot combined three interventions. The layer and optimizer tables use validation data. Above 92% test accuracy remains a research target.
+Each run above evaluated all 10,000 official test images. The compression pilot combined three interventions. The layer and optimizer tables use validation data. The transfer study below documents the measured configurations above 92%.
 
 ## Data and documentation
 
@@ -35,7 +44,7 @@ Each run above evaluated all 10,000 official test images. The compression pilot 
 - [Research scope and acceptance criteria](RESEARCH_PROMPT.md)
 - [Core manifest](manifest.json), [completed MobileNetV2 Kaggle run](https://www.kaggle.com/code/ummeshpatel/cnn-cifar10-pilot-913ac4f), and [ResNet-18 Kaggle run](https://www.kaggle.com/code/ummeshpatel/cnn-resnet18-cifar10-20ep)
 
-The expanded matrix contains 56,160 primary specifications before compatibility exclusions. Architecture rows without verified artifacts stay pending. GPU counter energy is reported separately from whole-device energy. Physical edge measurements and full factorial execution remain pending.
+The expanded matrix contains 56,160 primary specifications before compatibility exclusions. The expanded matrix has a separate execution status from the completed five-table benchmark. GPU counter energy is reported separately from whole-device energy. Physical edge measurements and full factorial execution remain pending.
 
 ## Reproduce the study
 
@@ -50,13 +59,15 @@ python -m cnnbench.optimizer_pilot --help
 python -m cnnbench.factorial runs/full-factorial.csv
 ```
 
+Regenerate the detailed PDF from the repository root with `python scripts/build_research_report.py`. The source data and plotted evidence are committed alongside the report.
+
 Use the official [Kaggle CLI authentication guide](https://github.com/Kaggle/kaggle-cli/blob/main/docs/authentication.md) for automated submission. Use the [experiment evidence guide](docs/experiment-evidence.md) to verify and export completed runs.
 
 ## Five-table report across eight datasets
 
 [Excel results and charts](results/verified-five-tables/verified-results-240-measured.xlsx) | [PDF](results/verified-five-tables/verified-five-tables.pdf) | [Executed notebook](notebooks/verified-five-tables.ipynb) | [Master CSV](results/verified-five-tables/all-datasets-five-tables.csv)
 
-The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 protocol cells, with 50 measured rows and 0 pending. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
+The report follows the five-table template: dense, 30% structured FP32, 30% structured static INT8, 50% structured static INT8, and sensitivity-guided mixed INT8. It contains 240 measured protocol cells with zero pending. See the [evidence guide](docs/experiment-evidence.md#five-table-report) for the exact run conditions.
 
 
 ## Transfer-learning result: 94.77%
