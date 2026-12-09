@@ -98,25 +98,25 @@ SVHN,1,EfficientNet-B0,Dense baseline,0,FP32,scratch parent,0,0.8940918869084203
 SVHN,2,MobileNetV2,Structured channel pruning,30,FP32,scratch parent,0.30011261261261263,0.4691533497234173,26032,6980107,,Measured,svhn-mobilenet_v2-30-fp32-result.json
 SVHN,2,ResNet-18,Structured channel pruning,30,FP32,scratch parent,0.3,0.869199446834665,26032,31586891,,Measured,svhn-resnet18-30-fp32-result.json
 SVHN,2,ShuffleNetV2,Structured channel pruning,30,FP32,scratch parent,0.3007662835249042,0.5991472034419176,26032,4373659,,Measured,svhn-shufflenet_v2_x1_0-30-fp32-result.json
-SVHN,2,VGG-16,Structured channel pruning,30,FP32,,,,,,,Pending,
+SVHN,2,VGG-16,Structured channel pruning,30,FP32,scratch parent,0.3003771551724138,0.1958743085433313,26032,509133955,,Measured,svhn-vgg16-30-fp32-result.json
 SVHN,2,SimpleCNN,Structured channel pruning,30,FP32,scratch parent,0.3020833333333333,0.10560079901659496,26032,46387,,Measured,svhn-simple_cnn-30-fp32-result.json
 SVHN,2,EfficientNet-B0,Structured channel pruning,30,FP32,scratch parent,0.30029121863799285,0.7827289489858635,26032,12015919,,Measured,svhn-efficientnet_b0-30-fp32-result.json
 SVHN,3,MobileNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.30011261261261263,0.4666180086047941,26032,2026647,,Measured,svhn-mobilenet_v2-30-int8-result.json
 SVHN,3,ResNet-18,Structured pruning + quantization,30,Static INT8,scratch parent,0.3,0.8691226183159189,26032,7997599,,Measured,svhn-resnet18-30-int8-result.json
 SVHN,3,ShuffleNetV2,Structured pruning + quantization,30,Static INT8,scratch parent,0.3007662835249042,0.5963045482483098,26032,1291431,,Measured,svhn-shufflenet_v2_x1_0-30-int8-result.json
-SVHN,3,VGG-16,Structured pruning + quantization,30,Static INT8,,,,,,,Pending,
+SVHN,3,VGG-16,Structured pruning + quantization,30,Static INT8,scratch parent,0.3003771551724138,0.1958743085433313,26032,127523901,,Measured,svhn-vgg16-30-int8-result.json
 SVHN,3,SimpleCNN,Structured pruning + quantization,30,Static INT8,scratch parent,0.3020833333333333,0.1092501536570375,26032,18401,,Measured,svhn-simple_cnn-30-int8-result.json
 SVHN,3,EfficientNet-B0,Structured pruning + quantization,30,Static INT8,scratch parent,0.30029121863799285,0.7765442532267978,26032,3551703,,Measured,svhn-efficientnet_b0-30-int8-result.json
 SVHN,4,MobileNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.23713122311001844,26032,1617495,,Measured,svhn-mobilenet_v2-50-int8-result.json
 SVHN,4,ResNet-18,High compression + quantization,50,Static INT8,scratch parent,0.5,0.6258066994468346,26032,5799583,,Measured,svhn-resnet18-50-int8-result.json
 SVHN,4,ShuffleNetV2,High compression + quantization,50,Static INT8,scratch parent,0.5,0.3032421634910879,26032,1136935,,Measured,svhn-shufflenet_v2_x1_0-50-int8-result.json
-SVHN,4,VGG-16,High compression + quantization,50,Static INT8,,,,,,,Pending,
+SVHN,4,VGG-16,High compression + quantization,50,Static INT8,scratch parent,0.5,0.1958743085433313,26032,124087357,,Measured,svhn-vgg16-50-int8-result.json
 SVHN,4,SimpleCNN,High compression + quantization,50,Static INT8,scratch parent,0.5,0.07801936078672403,26032,13473,,Measured,svhn-simple_cnn-50-int8-result.json
 SVHN,4,EfficientNet-B0,High compression + quantization,50,Static INT8,scratch parent,0.5,0.3562538414259373,26032,2740887,,Measured,svhn-efficientnet_b0-50-int8-result.json
 SVHN,5,MobileNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499436936936937,0.9036570374923172,26032,1914355,,Measured,svhn-mobilenet_v2-35-mixed_int8-result.json
 SVHN,5,ResNet-18,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35,0.9089197910264291,26032,7012995,,Measured,svhn-resnet18-35-mixed_int8-result.json
 SVHN,5,ShuffleNetV2,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35009578544061304,0.8198755377996312,26032,1326187,,Measured,svhn-shufflenet_v2_x1_0-35-mixed_int8-result.json
-SVHN,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,,,,,,,Pending,
+SVHN,5,VGG-16,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3499461206896552,0.1958743085433313,26032,141244821,,Measured,svhn-vgg16-35-mixed_int8-result.json
 SVHN,5,SimpleCNN,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.3541666666666667,0.17013675476336818,26032,19117,,Measured,svhn-simple_cnn-35-mixed_int8-result.json
 SVHN,5,EfficientNet-B0,Sensitivity-guided mixed precision,35,Mixed INT8,scratch parent,0.35002240143369173,0.8746926859250154,26032,3310659,,Measured,svhn-efficientnet_b0-35-mixed_int8-result.json
 CIFAR-100,1,MobileNetV2,Dense baseline,0,FP32,scratch parent,0,0.3407,10000,9652043,,Measured,cifar100-mobilenet_v2-result.json
